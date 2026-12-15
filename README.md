@@ -58,3 +58,17 @@ The verified engine comes from [ConLeche](https://github.com/leanprover/con-lech
 ## Website
 
 The static site lives in site/. Preview with `python3 -m http.server 8977 --directory site`. Run `python3 scripts/guide.py` to rebuild the field guide. The included ci/build.yml is a reference build matrix. It is not active on this repository.
+
+### Reproduce the benchmark
+
+With the source build complete, run one of these commands. Each downloads its pinned compressed solution export from [MIT](https://math.mit.edu/~drew/exotic4sphere/) unless already present. You need curl, zstd, and up to 5 GB of temporary disk space for one case. Use `--file /path/to/export.ndjson` to run on an existing decompressed file or `--worker /path/to/hyperlean-worker` to test a packaged binary.
+
+```sh
+python3 scripts/replay.py openai
+python3 scripts/replay.py anthropic
+python3 scripts/replay.py alpoge
+```
+
+[Source URLs](site/data/sources.json) include the anonymized rational ABC solution from project 11. The script checks the uncompressed size, SHA-256 and expected record count. It times only the fresh worker process. The [post-packaging test](site/data/release-replay.jsonl) confirmed all three inputs with the same Apple Silicon worker digest as the original matched benchmark. Its single-run times are reported separately.
+
+See the [measurement guide](BENCHMARKS.md) for the protocols, hardware tests and limits.

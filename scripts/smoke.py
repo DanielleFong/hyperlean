@@ -1,4 +1,5 @@
 """Check one-shot refusal, branch isolation and client operation."""
+
 import asyncio
 import hashlib
 import json
@@ -47,7 +48,9 @@ async def main():
             key = hashlib.sha256(path.read_bytes()).hexdigest()
             async with start(path, 2, sock, key):
                 await asyncio.to_thread(checks, sock, path == BASE)
-    print("PASS base check, context swap, bad proof, duplicate, fork, drop and stale handle")
+    print(
+        "PASS base check, context swap, bad proof, duplicate, fork, drop and stale handle"
+    )
 
 
 if __name__ == "__main__":

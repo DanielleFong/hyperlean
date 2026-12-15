@@ -2,9 +2,14 @@
 // filament traces a path across the same surface.
 const canvas = document.getElementById('knot')
 const panel = canvas.parentElement
-const gl = canvas.getContext('webgl2', {alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true})
-function renderKnot(){
- const vs = `#version 300 es
+const gl = canvas.getContext('webgl2', {
+  alpha: true,
+  antialias: true,
+  premultipliedAlpha: false,
+  preserveDrawingBuffer: true,
+})
+function renderKnot() {
+  const vs = `#version 300 es
  precision highp float;
  in vec2 st;
  out vec2 uv;
@@ -36,7 +41,7 @@ function renderKnot(){
    float w=1.-pos.z*.043;
    gl_Position=vec4(scale*(pos.xy+vec2(.01,.18))*vec2(1./aspect,1.),-.20*pos.z,w);
  }`
- const fs=`#version 300 es
+  const fs = `#version 300 es
  precision highp float;
  in vec2 uv;in vec3 pos;in vec3 norm;
  out vec4 col;
@@ -75,69 +80,149 @@ function renderKnot(){
    rgb+=vec3(.7,.98,1.)*(spec*.33+point*.34+edge*.10)*strand;
    col=vec4(rgb,1.);
  }`
- function shader(kind,src){
-   const s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s)
-   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s
- }
- const prog=gl.createProgram()
- gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog)
- if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
- gl.useProgram(prog)
- const coords=[],ids=[],U=576,V=80
- for(let i=0;i<=U;i++)for(let j=0;j<=V;j++){
-   coords.push(i/U,j/V)
-   const a=i*(V+1)+j,b=a+V+1
-   if(i<U&&j<V)ids.push(a,a+1,b,b,a+1,b+1)
- }
- const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b)
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(coords),gl.STATIC_DRAW)
- const loc=gl.getAttribLocation(prog,'st');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
- gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ids),gl.STATIC_DRAW)
- gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST)
- const uniforms=Object.fromEntries(['rx','ry','rz','scale','tick','filaments','spread','aspect'].map(k=>[k,gl.getUniformLocation(prog,k)]))
- const set=(n,v)=>gl.uniform1f(uniforms[n],v)
- let x=-.29,y=.24,z=.29,drag,clock=0,last=0,visible=true,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,frame=0
- function draw(){
-   const aspect=canvas.width/canvas.height
-   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-   set('aspect',aspect);set('scale',Math.min(.229,.225*aspect));set('spread',1.05)
-   set('rx',x+.14*Math.sin(clock*.21));set('ry',y+.21*Math.sin(clock*.17));set('rz',z+.064*Math.sin(clock*.12));set('tick',clock)
-   set('filaments',32)
-   gl.drawElements(gl.TRIANGLES,ids.length,gl.UNSIGNED_SHORT,0)
- }
- function resize(){
-   const r=canvas.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1)
-   canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d))
-   draw()
- }
- function loop(now){
-   frame=0
-   if(paused||!visible||document.hidden)return
-   if(now-last>=32){clock+=Math.min(.07,(now-last)/1000);last=now;draw()}
-   frame=requestAnimationFrame(loop)
- }
- function resume(){if(!frame&&!paused&&visible&&!document.hidden)frame=requestAnimationFrame(loop)}
- const btn=document.querySelector('#play')
- function sync(){
-   btn.setAttribute('aria-label',paused?'Play animation':'Pause animation')
-   btn.title=btn.getAttribute('aria-label')
-   btn.classList.toggle('paused',paused)
- }
- btn.onclick=()=>{paused=!paused;sync();resume()}
- document.querySelector('#reset').onclick=()=>{x=-.29;y=.24;z=.29;clock=0;draw()}
- canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}
- canvas.onpointermove=e=>{
-   if(!drag)return
-   y+=(e.clientX-drag[0])*.008;x-=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];draw()
- }
- canvas.onlostpointercapture=()=>{drag=null}
- canvas.onkeydown=e=>{
-   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
-   e.preventDefault();y+=e.key==='ArrowRight'?.12:e.key==='ArrowLeft'?-.12:0;x+=e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0;draw()
- }
- document.addEventListener('visibilitychange',resume)
- new ResizeObserver(resize).observe(canvas)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(panel)
- resize();panel.classList.add('active');sync();resume()
+  function shader(kind, src) {
+    const s = gl.createShader(kind)
+    gl.shaderSource(s, src)
+    gl.compileShader(s)
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw Error(gl.getShaderInfoLog(s))
+    return s
+  }
+  const prog = gl.createProgram()
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs))
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs))
+  gl.linkProgram(prog)
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+    throw Error(gl.getProgramInfoLog(prog))
+  gl.useProgram(prog)
+  const coords = [],
+    ids = [],
+    U = 576,
+    V = 80
+  for (let i = 0; i <= U; i++)
+    for (let j = 0; j <= V; j++) {
+      coords.push(i / U, j / V)
+      const a = i * (V + 1) + j,
+        b = a + V + 1
+      if (i < U && j < V) ids.push(a, a + 1, b, b, a + 1, b + 1)
+    }
+  const b = gl.createBuffer()
+  gl.bindBuffer(gl.ARRAY_BUFFER, b)
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(coords), gl.STATIC_DRAW)
+  const loc = gl.getAttribLocation(prog, 'st')
+  gl.enableVertexAttribArray(loc)
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer())
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ids), gl.STATIC_DRAW)
+  gl.clearColor(0, 0, 0, 0)
+  gl.enable(gl.DEPTH_TEST)
+  const uniforms = Object.fromEntries(
+    ['rx', 'ry', 'rz', 'scale', 'tick', 'filaments', 'spread', 'aspect'].map(
+      (k) => [k, gl.getUniformLocation(prog, k)],
+    ),
+  )
+  const set = (n, v) => gl.uniform1f(uniforms[n], v)
+  let x = -0.29,
+    y = 0.24,
+    z = 0.29,
+    drag,
+    clock = 0,
+    last = 0,
+    visible = true,
+    paused = matchMedia('(prefers-reduced-motion:reduce)').matches,
+    frame = 0
+  function draw() {
+    const aspect = canvas.width / canvas.height
+    gl.viewport(0, 0, canvas.width, canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+    set('aspect', aspect)
+    set('scale', Math.min(0.229, 0.225 * aspect))
+    set('spread', 1.05)
+    set('rx', x + 0.14 * Math.sin(clock * 0.21))
+    set('ry', y + 0.21 * Math.sin(clock * 0.17))
+    set('rz', z + 0.064 * Math.sin(clock * 0.12))
+    set('tick', clock)
+    set('filaments', 32)
+    gl.drawElements(gl.TRIANGLES, ids.length, gl.UNSIGNED_SHORT, 0)
+  }
+  function resize() {
+    const r = canvas.getBoundingClientRect(),
+      d = Math.min(2, devicePixelRatio || 1)
+    canvas.width = Math.max(1, Math.round(r.width * d))
+    canvas.height = Math.max(1, Math.round(r.height * d))
+    draw()
+  }
+  function loop(now) {
+    frame = 0
+    if (paused || !visible || document.hidden) return
+    if (now - last >= 32) {
+      clock += Math.min(0.07, (now - last) / 1000)
+      last = now
+      draw()
+    }
+    frame = requestAnimationFrame(loop)
+  }
+  function resume() {
+    if (!frame && !paused && visible && !document.hidden)
+      frame = requestAnimationFrame(loop)
+  }
+  const btn = document.querySelector('#play')
+  function sync() {
+    btn.setAttribute(
+      'aria-label',
+      paused ? 'Play animation' : 'Pause animation',
+    )
+    btn.title = btn.getAttribute('aria-label')
+    btn.classList.toggle('paused', paused)
+  }
+  btn.onclick = () => {
+    paused = !paused
+    sync()
+    resume()
+  }
+  document.querySelector('#reset').onclick = () => {
+    x = -0.29
+    y = 0.24
+    z = 0.29
+    clock = 0
+    draw()
+  }
+  canvas.onpointerdown = (e) => {
+    drag = [e.clientX, e.clientY]
+    canvas.setPointerCapture(e.pointerId)
+  }
+  canvas.onpointermove = (e) => {
+    if (!drag) return
+    y += (e.clientX - drag[0]) * 0.008
+    x -= (e.clientY - drag[1]) * 0.008
+    drag = [e.clientX, e.clientY]
+    draw()
+  }
+  canvas.onlostpointercapture = () => {
+    drag = null
+  }
+  canvas.onkeydown = (e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key))
+      return
+    e.preventDefault()
+    y += e.key === 'ArrowRight' ? 0.12 : e.key === 'ArrowLeft' ? -0.12 : 0
+    x += e.key === 'ArrowUp' ? 0.12 : e.key === 'ArrowDown' ? -0.12 : 0
+    draw()
+  }
+  document.addEventListener('visibilitychange', resume)
+  new ResizeObserver(resize).observe(canvas)
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    resume()
+  }).observe(panel)
+  resize()
+  panel.classList.add('active')
+  sync()
+  resume()
 }
-if(gl)try{renderKnot()}catch(e){console.warn('Static trefoil',e)}
+if (gl)
+  try {
+    renderKnot()
+  } catch (e) {
+    console.warn('Static trefoil', e)
+  }

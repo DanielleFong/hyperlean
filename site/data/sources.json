@@ -1,0 +1,5 @@
+{
+  "openai": "https://math.mit.edu/~drew/exotic4sphere/openai-solution.ndjson.zst",
+  "anthropic": "https://math.mit.edu/~drew/exotic4sphere/anthropic-solution.ndjson.zst",
+  "alpoge": "https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/AbcInequalityRationalsProved.solution.ndjson.zst"
+}

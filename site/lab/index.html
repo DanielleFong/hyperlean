@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hyperlean · Substitution lab</title>
+<title>HyperLean · Substitution lab</title>
 <style>
 body{max-width:920px;padding:0 5%;margin:auto;background:#f9f6ee;color:#201d30;font:17px/1.5 system-ui}
 header{font-weight:900;border-bottom:2px solid;padding:22px 0}
@@ -14,8 +14,9 @@ td:first-child,th:first-child{text-align:left}
 th{font:650 14px system-ui}section{overflow:auto}small{color:#585361;display:block;padding:16px 0}
 footer{border-top:1px solid;margin-top:30px;padding:16px 0;font-size:14px}
 @media(max-width:580px){body{font-size:15px}h1{font-size:35px}table{font-size:11px;table-layout:fixed}th{font-size:11px}td,th{padding:10px 2px;overflow-wrap:anywhere}th:first-child{width:24%}th:nth-child(2),th:nth-child(3){width:10%}button{padding:11px 12px}}@media(max-width:340px){td,th{font-size:10px}}
+@font-face{font-family:Manrope;src:url('/fonts/manrope.woff2')}body{background:#080e12;color:#f3f7f5;font-family:Manrope,system-ui}header{border-color:#27343b}h1{letter-spacing:-.064em}em{color:#d2fa59}p,small{color:#b2bfc4}button{background:#d2fa59;color:#080e12;border-radius:8px}button:hover{background:#a6f7d6}#status{background:#0d191f;border-color:#6df5c6;color:#fff}td,th,footer{border-color:#27343b}summary{cursor:pointer;color:#6df5c6}a{color:#d2fa59}
 </style></head>
-<body><header>Hyperlean<em> / device</em></header>
+<body><header><a href="/" style="color:inherit;text-decoration:none">← HyperLean</a><em> / device</em></header>
 <h1>Substitute <em>under binders.</em></h1>
 <p>Run a substitution pass over four fixed Lean proof slices. Each producer proposes which variables to replace, how far to lift the argument, and which outer indices to decrement.</p>
 <button id="wasm">Run WASM</button><button id="gpu">Run WebGPU</button><button hidden id="save">Save proposals ↓</button>
