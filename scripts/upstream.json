@@ -1,0 +1,7 @@
+{
+  "upstream": "https://github.com/leanprover/con-leche",
+  "commit": "442df7edad19516790536bd8b7d495c2ad08b884",
+  "sha256": "99595dc3abf55edcad98616379f19f8ffadd4b69133a405e1ccc341f0270701e",
+  "lean": "leanprover/lean4:v4.36.0",
+  "license": "Apache-2.0"
+}

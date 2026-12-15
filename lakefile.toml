@@ -1,0 +1,27 @@
+name = "hyperlean"
+version = "0.1.0"
+defaultTargets = ["hyperlean-worker","hyperlean-module","HyperLean.Sound","HyperLean.Provenance","HyperLean.Binder","HyperLean.Force"]
+
+[[require]]
+name = "con-leche"
+path = ".build/kernel-proof/con-leche-442df7edad19516790536bd8b7d495c2ad08b884"
+
+[[lean_lib]]
+name = "HyperLean"
+
+[[lean_lib]]
+name = "LeanSquared"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "ProofGate"
+
+[[lean_exe]]
+name = "hyperlean-worker"
+root = "Main"
+
+[[lean_exe]]
+name = "hyperlean-module"
+root = "ModuleWorker"

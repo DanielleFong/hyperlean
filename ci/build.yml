@@ -1,0 +1,53 @@
+name: Build and test
+on:
+  workflow_dispatch:
+  push:
+    paths: ['**.lean', 'lakefile.toml', 'scripts/**', 'ci/build.yml', 'swarm.py', 'client.py']
+permissions:
+  contents: read
+jobs:
+  build:
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+            lean: linux
+            sha: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+          - runner: ubuntu-24.04-arm
+            platform: linux-arm64
+            lean: linux_aarch64
+            sha: 35471998152191ef809418ce5bf61f8fc5f209e5e3be05b48bdc4949fdb3e726
+          - runner: macos-15-intel
+            platform: macos-x86_64
+            lean: darwin
+            sha: 476f9dcf7bee6a070e39a6b15cab7ada48b0086bd91d6e61aa1a454d3da409ce
+          - runner: macos-15
+            platform: macos-arm64
+            lean: darwin_aarch64
+            sha: 49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd
+    runs-on: ${{ matrix.runner }}
+    env:
+      LEAN_NUM_THREADS: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Fetch pinned toolchain
+        run: |
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-${{ matrix.lean }}.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${{ matrix.sha }}  $RUNNER_TEMP/lean.tar.zst" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          zstd -dc "$RUNNER_TEMP/lean.tar.zst" | tar -xf - -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - run: scripts/build.sh
+      - run: scripts/package.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyperlean-${{ matrix.platform }}
+          path: dist/*.tar.gz

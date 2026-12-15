@@ -1,0 +1,15 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "«con-leche»",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir":
+   ".build/kernel-proof/con-leche-442df7edad19516790536bd8b7d495c2ad08b884",
+   "copy": false,
+   "configFile": "lakefile.lean"}],
+ "name": "hyperlean",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
