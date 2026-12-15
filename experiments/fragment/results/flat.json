@@ -1,0 +1,502 @@
+{
+  "binary": {
+    "release": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+    "p64-6": "d93e76d246515bf9a642820b18c1004aa595821d6ecba94dfe8ed89d61643f93",
+    "asm-p64-6": "d9296564411bcb38191da2187b09bcb8fc91aa26880ec56cda0bda5c81f7da17",
+    "slean": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+    "nano": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714"
+  },
+  "inputs": {
+    "alpoge": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+    "openai": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+    "anthropic": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597"
+  },
+  "trials": [
+    {
+      "case": "alpoge",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 39125636167,
+      "peakRSS": 2170109952,
+      "load": [
+        27.7802734375,
+        23.59228515625,
+        18.79443359375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2509867333,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 36506597833
+    },
+    {
+      "case": "alpoge",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 37369552041,
+      "peakRSS": 2186559488,
+      "load": [
+        55.52294921875,
+        30.71875,
+        21.5927734375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2364293417,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 34667824041
+    },
+    {
+      "case": "alpoge",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 46816879625,
+      "peakRSS": 2197766144,
+      "load": [
+        69.2861328125,
+        36.6484375,
+        24.10693359375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3131433250,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 43342712042
+    },
+    {
+      "case": "alpoge",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 7518215459,
+      "peakRSS": 2679242752,
+      "load": [
+        101.13037109375,
+        50.52685546875,
+        29.97021484375
+      ]
+    },
+    {
+      "case": "alpoge",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 8537131791,
+      "peakRSS": 6229983232,
+      "load": [
+        111.12939453125,
+        53.43994140625,
+        31.11865234375
+      ]
+    },
+    {
+      "case": "alpoge",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 6159439916,
+      "peakRSS": 6228393984,
+      "load": [
+        107.70703125,
+        54.63623046875,
+        31.80517578125
+      ]
+    },
+    {
+      "case": "alpoge",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 5318800542,
+      "peakRSS": 2666266624,
+      "load": [
+        107.41015625,
+        55.45556640625,
+        32.22802734375
+      ]
+    },
+    {
+      "case": "alpoge",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 59508453667,
+      "peakRSS": 2147762176,
+      "load": [
+        114.6640625,
+        57.82177734375,
+        33.19921875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2508066875,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 56904518583
+    },
+    {
+      "case": "alpoge",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 48966477917,
+      "peakRSS": 2180956160,
+      "load": [
+        146.84326171875,
+        77.11767578125,
+        42.0869140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3022393792,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 45664325875
+    },
+    {
+      "case": "alpoge",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 29098967083,
+      "peakRSS": 2156199936,
+      "load": [
+        157.76123046875,
+        90.32958984375,
+        48.94482421875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2449235167,
+      "prepared": 131892,
+      "records": 131892,
+      "status": "ready",
+      "verifyNs": 26401125833
+    },
+    {
+      "case": "openai",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 32827495250,
+      "peakRSS": 1910046720,
+      "load": [
+        144.89453125,
+        93.8828125,
+        51.6796875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2035972833,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 30732963250
+    },
+    {
+      "case": "openai",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 37236280833,
+      "peakRSS": 1926889472,
+      "load": [
+        162.8544921875,
+        102.9775390625,
+        56.6337890625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2155805625,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 35016079292
+    },
+    {
+      "case": "openai",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 34905728667,
+      "peakRSS": 1908146176,
+      "load": [
+        148.8681640625,
+        106.88330078125,
+        59.97216796875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 1844966042,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 32868243750
+    },
+    {
+      "case": "openai",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 4959431583,
+      "peakRSS": 2403926016,
+      "load": [
+        126.111328125,
+        105.46142578125,
+        61.32373046875
+      ]
+    },
+    {
+      "case": "openai",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 4322729958,
+      "peakRSS": 5740904448,
+      "load": [
+        139.95556640625,
+        108.67431640625,
+        62.71630859375
+      ]
+    },
+    {
+      "case": "openai",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 6647991542,
+      "peakRSS": 5941035008,
+      "load": [
+        136.8359375,
+        108.546875,
+        62.9404296875
+      ]
+    },
+    {
+      "case": "openai",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 4760692041,
+      "peakRSS": 2444525568,
+      "load": [
+        132.9248046875,
+        108.20556640625,
+        63.0869140625
+      ]
+    },
+    {
+      "case": "openai",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 63261101291,
+      "peakRSS": 1897807872,
+      "load": [
+        135.2529296875,
+        109.0986328125,
+        63.666015625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 1911897416,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 61269920709
+    },
+    {
+      "case": "openai",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 63575407625,
+      "peakRSS": 1885421568,
+      "load": [
+        271.04736328125,
+        147.32666015625,
+        80.93310546875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3601367792,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 59715013417
+    },
+    {
+      "case": "openai",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 44179250209,
+      "peakRSS": 1904443392,
+      "load": [
+        156.23046875,
+        138.9482421875,
+        82.74658203125
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3090741083,
+      "prepared": 129923,
+      "records": 129923,
+      "status": "ready",
+      "verifyNs": 40842423667
+    },
+    {
+      "case": "anthropic",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 110360030667,
+      "peakRSS": 4308680704,
+      "load": [
+        112.3388671875,
+        129.62255859375,
+        82.19677734375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 8229083667,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 102000017166
+    },
+    {
+      "case": "anthropic",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 92951520000,
+      "peakRSS": 4173217792,
+      "load": [
+        150.1806640625,
+        135.3955078125,
+        90.03466796875
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 4799562042,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 87904498083
+    },
+    {
+      "case": "anthropic",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 97109334917,
+      "peakRSS": 4153917440,
+      "load": [
+        102.91064453125,
+        125.1845703125,
+        90.97509765625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 5402611500,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 91594276041
+    },
+    {
+      "case": "anthropic",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 20019105625,
+      "peakRSS": 6871318528,
+      "load": [
+        77.087890625,
+        109.90283203125,
+        88.62548828125
+      ]
+    },
+    {
+      "case": "anthropic",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 21950530542,
+      "peakRSS": 9182429184,
+      "load": [
+        77.47265625,
+        108.0478515625,
+        88.46484375
+      ]
+    },
+    {
+      "case": "anthropic",
+      "arm": "nano",
+      "threads": 14,
+      "wallNs": 25821851250,
+      "peakRSS": 9038446592,
+      "load": [
+        68.31591796875,
+        103.93994140625,
+        87.44384765625
+      ]
+    },
+    {
+      "case": "anthropic",
+      "arm": "slean",
+      "threads": 14,
+      "wallNs": 20320498584,
+      "peakRSS": 6798901248,
+      "load": [
+        68.767578125,
+        100.63623046875,
+        86.8154296875
+      ]
+    },
+    {
+      "case": "anthropic",
+      "arm": "asm-p64-6",
+      "threads": 14,
+      "wallNs": 95006410459,
+      "peakRSS": 4158095360,
+      "load": [
+        65.0244140625,
+        97.72607421875,
+        86.0927734375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 5723477375,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 88906660875
+    },
+    {
+      "case": "anthropic",
+      "arm": "p64-6",
+      "threads": 14,
+      "wallNs": 128114392750,
+      "peakRSS": 4164304896,
+      "load": [
+        54.828125,
+        86.18212890625,
+        82.9072265625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 5019093959,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 122847804250
+    },
+    {
+      "case": "anthropic",
+      "arm": "release",
+      "threads": 14,
+      "wallNs": 104885069042,
+      "peakRSS": 4153507840,
+      "load": [
+        104.98486328125,
+        88.27587890625,
+        83.765625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 5482754167,
+      "prepared": 190391,
+      "records": 190391,
+      "status": "ready",
+      "verifyNs": 99139380291
+    }
+  ]
+}

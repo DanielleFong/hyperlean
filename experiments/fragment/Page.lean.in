@@ -1,0 +1,48 @@
+/- Each table lives inside one walk. The parameter s fixes the exact operation
+   and its substitution arguments. The entry, never a hash, justifies reuse. -/
+inductive Page (s : Expr → Nat → Expr) where
+  | empty
+  | branch (key : Nat) (node value : Expr) (depth : Nat)
+      (valid : value = s node depth) (tail : Page s)
+  | overflow (index : Std.HashMap PKey (PEnt s))
+
+variable {s : Expr → Nat → Expr}
+
+def Page.collect (acc : Std.HashMap PKey (PEnt s)) :
+    Page s → Std.HashMap PKey (PEnt s)
+  | .empty => acc
+  | .branch key node value depth valid tail =>
+    tail.collect (acc.insert ⟨key⟩ ⟨node,value,depth,valid⟩)
+  | .overflow index => index
+
+def Page.full : Page s → Bool
+  | @PATTERN@ => true
+  | _ => false
+
+def Page.promote (p : Page s) (key : Nat) (v : PEnt s) : Page s :=
+  .overflow ((p.collect {}).insert ⟨key⟩ v)
+
+@[inline] def Page.put (p : Page s) (key : Nat) (v : PEnt s) : Page s :=
+  match p with
+  | .overflow h => .overflow (h.insert ⟨key⟩ v)
+  | _ =>
+    if p.full then p.promote key v
+    else .branch key v.node v.val v.depth v.eq p
+
+def Page.lookup (key : Nat) : Page s → Option (PEnt s)
+  | .empty => none
+  | .branch k node value depth valid tail =>
+    if k == key then some ⟨node,value,depth,valid⟩ else tail.lookup key
+  | .overflow h => h[(⟨key⟩ : PKey)]?
+
+abbrev HTab (s : Expr → Nat → Expr) := Array (Page s)
+
+@[inline] def pageIndex (key : Nat) : Nat :=
+  ((hash64 (UInt64.ofNat key)) >>> @SHIFT@).toNat
+
+@[inline] def findPage (m : HTab s) (key : Nat) : Option (PEnt s) :=
+  let i := pageIndex key
+  if h : i < m.size then m[i].lookup key else none
+
+@[inline] def putPage (m : HTab s) (key : Nat) (p : PEnt s) : HTab s :=
+  m.modify (pageIndex key) (fun prior => prior.put key p)

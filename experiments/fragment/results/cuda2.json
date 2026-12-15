@@ -1,0 +1,737 @@
+[
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 262144,
+    "hits": 111549,
+    "setupNs": 103638419,
+    "uploadNs": 2196868,
+    "transposeNs": 359301,
+    "trials": [
+      {
+        "cpuNs": 1354052,
+        "rows": {
+          "residentNs": 57247,
+          "readbackTotalNs": 223970
+        },
+        "columns": {
+          "residentNs": 47321,
+          "readbackTotalNs": 203578
+        }
+      },
+      {
+        "cpuNs": 1297513,
+        "columns": {
+          "residentNs": 58671,
+          "readbackTotalNs": 256527
+        },
+        "rows": {
+          "residentNs": 53140,
+          "readbackTotalNs": 214844
+        }
+      },
+      {
+        "cpuNs": 1269981,
+        "rows": {
+          "residentNs": 55165,
+          "readbackTotalNs": 214469
+        },
+        "columns": {
+          "residentNs": 49188,
+          "readbackTotalNs": 202847
+        }
+      },
+      {
+        "cpuNs": 1219793,
+        "columns": {
+          "residentNs": 51151,
+          "readbackTotalNs": 203800
+        },
+        "rows": {
+          "residentNs": 49299,
+          "readbackTotalNs": 197548
+        }
+      },
+      {
+        "cpuNs": 1431611,
+        "rows": {
+          "residentNs": 22268,
+          "readbackTotalNs": 164421
+        },
+        "columns": {
+          "residentNs": 20370,
+          "readbackTotalNs": 184526
+        }
+      },
+      {
+        "cpuNs": 1529568,
+        "columns": {
+          "residentNs": 54284,
+          "readbackTotalNs": 183407
+        },
+        "rows": {
+          "residentNs": 20446,
+          "readbackTotalNs": 166329
+        }
+      },
+      {
+        "cpuNs": 1500382,
+        "rows": {
+          "residentNs": 46953,
+          "readbackTotalNs": 176154
+        },
+        "columns": {
+          "residentNs": 29348,
+          "readbackTotalNs": 165768
+        }
+      },
+      {
+        "cpuNs": 1287088,
+        "columns": {
+          "residentNs": 41900,
+          "readbackTotalNs": 171288
+        },
+        "rows": {
+          "residentNs": 71108,
+          "readbackTotalNs": 197903
+        }
+      },
+      {
+        "cpuNs": 1278993,
+        "rows": {
+          "residentNs": 46775,
+          "readbackTotalNs": 179393
+        },
+        "columns": {
+          "residentNs": 29687,
+          "readbackTotalNs": 164672
+        }
+      },
+      {
+        "cpuNs": 1294227,
+        "columns": {
+          "residentNs": 42412,
+          "readbackTotalNs": 170674
+        },
+        "rows": {
+          "residentNs": 31870,
+          "readbackTotalNs": 167689
+        }
+      },
+      {
+        "cpuNs": 1312967,
+        "rows": {
+          "residentNs": 45943,
+          "readbackTotalNs": 180860
+        },
+        "columns": {
+          "residentNs": 31688,
+          "readbackTotalNs": 170900
+        }
+      },
+      {
+        "cpuNs": 1185453,
+        "columns": {
+          "residentNs": 36777,
+          "readbackTotalNs": 171590
+        },
+        "rows": {
+          "residentNs": 17533,
+          "readbackTotalNs": 151136
+        }
+      },
+      {
+        "cpuNs": 1166095,
+        "rows": {
+          "residentNs": 53339,
+          "readbackTotalNs": 181682
+        },
+        "columns": {
+          "residentNs": 26591,
+          "readbackTotalNs": 173963
+        }
+      },
+      {
+        "cpuNs": 1239456,
+        "columns": {
+          "residentNs": 29617,
+          "readbackTotalNs": 167086
+        },
+        "rows": {
+          "residentNs": 22418,
+          "readbackTotalNs": 158922
+        }
+      },
+      {
+        "cpuNs": 1183391,
+        "rows": {
+          "residentNs": 70526,
+          "readbackTotalNs": 198216
+        },
+        "columns": {
+          "residentNs": 28629,
+          "readbackTotalNs": 164204
+        }
+      },
+      {
+        "cpuNs": 1196186,
+        "columns": {
+          "residentNs": 32410,
+          "readbackTotalNs": 164023
+        },
+        "rows": {
+          "residentNs": 28627,
+          "readbackTotalNs": 167501
+        }
+      },
+      {
+        "cpuNs": 1166764,
+        "rows": {
+          "residentNs": 44977,
+          "readbackTotalNs": 174221
+        },
+        "columns": {
+          "residentNs": 36090,
+          "readbackTotalNs": 174927
+        }
+      },
+      {
+        "cpuNs": 1134313,
+        "columns": {
+          "residentNs": 48434,
+          "readbackTotalNs": 170290
+        },
+        "rows": {
+          "residentNs": 19437,
+          "readbackTotalNs": 156648
+        }
+      },
+      {
+        "cpuNs": 1233782,
+        "rows": {
+          "residentNs": 23116,
+          "readbackTotalNs": 157197
+        },
+        "columns": {
+          "residentNs": 29475,
+          "readbackTotalNs": 174699
+        }
+      },
+      {
+        "cpuNs": 1230617,
+        "columns": {
+          "residentNs": 55242,
+          "readbackTotalNs": 183294
+        },
+        "rows": {
+          "residentNs": 17514,
+          "readbackTotalNs": 145024
+        }
+      },
+      {
+        "cpuNs": 1153558,
+        "rows": {
+          "residentNs": 45914,
+          "readbackTotalNs": 174548
+        },
+        "columns": {
+          "residentNs": 27709,
+          "readbackTotalNs": 168234
+        }
+      }
+    ],
+    "rejected": 128,
+    "case": "abc",
+    "sha256": "23b0971586c0c20b99cb05d0afa84074b27f2ec1c00938c846c90ab4454cf8ca",
+    "utilizationBefore": 28
+  },
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 198466,
+    "hits": 89695,
+    "setupNs": 96885715,
+    "uploadNs": 1506767,
+    "transposeNs": 164040,
+    "trials": [
+      {
+        "cpuNs": 1000347,
+        "rows": {
+          "residentNs": 68523,
+          "readbackTotalNs": 188160
+        },
+        "columns": {
+          "residentNs": 19388,
+          "readbackTotalNs": 133709
+        }
+      },
+      {
+        "cpuNs": 916511,
+        "columns": {
+          "residentNs": 44906,
+          "readbackTotalNs": 152939
+        },
+        "rows": {
+          "residentNs": 28710,
+          "readbackTotalNs": 151321
+        }
+      },
+      {
+        "cpuNs": 968284,
+        "rows": {
+          "residentNs": 18305,
+          "readbackTotalNs": 138122
+        },
+        "columns": {
+          "residentNs": 17245,
+          "readbackTotalNs": 136218
+        }
+      },
+      {
+        "cpuNs": 947233,
+        "columns": {
+          "residentNs": 44967,
+          "readbackTotalNs": 148974
+        },
+        "rows": {
+          "residentNs": 28620,
+          "readbackTotalNs": 151402
+        }
+      },
+      {
+        "cpuNs": 989785,
+        "rows": {
+          "residentNs": 37860,
+          "readbackTotalNs": 176742
+        },
+        "columns": {
+          "residentNs": 29677,
+          "readbackTotalNs": 156780
+        }
+      },
+      {
+        "cpuNs": 890682,
+        "columns": {
+          "residentNs": 45878,
+          "readbackTotalNs": 148122
+        },
+        "rows": {
+          "residentNs": 27612,
+          "readbackTotalNs": 153367
+        }
+      },
+      {
+        "cpuNs": 886979,
+        "rows": {
+          "residentNs": 45043,
+          "readbackTotalNs": 145838
+        },
+        "columns": {
+          "residentNs": 23665,
+          "readbackTotalNs": 135865
+        }
+      },
+      {
+        "cpuNs": 952503,
+        "columns": {
+          "residentNs": 39733,
+          "readbackTotalNs": 147047
+        },
+        "rows": {
+          "residentNs": 27598,
+          "readbackTotalNs": 152429
+        }
+      },
+      {
+        "cpuNs": 922852,
+        "rows": {
+          "residentNs": 48072,
+          "readbackTotalNs": 153121
+        },
+        "columns": {
+          "residentNs": 29694,
+          "readbackTotalNs": 147173
+        }
+      },
+      {
+        "cpuNs": 897515,
+        "columns": {
+          "residentNs": 46296,
+          "readbackTotalNs": 151130
+        },
+        "rows": {
+          "residentNs": 34813,
+          "readbackTotalNs": 154474
+        }
+      },
+      {
+        "cpuNs": 893981,
+        "rows": {
+          "residentNs": 44162,
+          "readbackTotalNs": 147546
+        },
+        "columns": {
+          "residentNs": 29643,
+          "readbackTotalNs": 145660
+        }
+      },
+      {
+        "cpuNs": 913591,
+        "columns": {
+          "residentNs": 19603,
+          "readbackTotalNs": 131384
+        },
+        "rows": {
+          "residentNs": 18390,
+          "readbackTotalNs": 131996
+        }
+      },
+      {
+        "cpuNs": 1069515,
+        "rows": {
+          "residentNs": 46621,
+          "readbackTotalNs": 167140
+        },
+        "columns": {
+          "residentNs": 19118,
+          "readbackTotalNs": 144653
+        }
+      },
+      {
+        "cpuNs": 1042038,
+        "columns": {
+          "residentNs": 47969,
+          "readbackTotalNs": 153159
+        },
+        "rows": {
+          "residentNs": 27435,
+          "readbackTotalNs": 144589
+        }
+      },
+      {
+        "cpuNs": 912542,
+        "rows": {
+          "residentNs": 31571,
+          "readbackTotalNs": 144750
+        },
+        "columns": {
+          "residentNs": 27497,
+          "readbackTotalNs": 146402
+        }
+      },
+      {
+        "cpuNs": 895768,
+        "columns": {
+          "residentNs": 18527,
+          "readbackTotalNs": 135753
+        },
+        "rows": {
+          "residentNs": 34809,
+          "readbackTotalNs": 149817
+        }
+      },
+      {
+        "cpuNs": 1047894,
+        "rows": {
+          "residentNs": 44927,
+          "readbackTotalNs": 147644
+        },
+        "columns": {
+          "residentNs": 28625,
+          "readbackTotalNs": 142357
+        }
+      },
+      {
+        "cpuNs": 956259,
+        "columns": {
+          "residentNs": 30677,
+          "readbackTotalNs": 143098
+        },
+        "rows": {
+          "residentNs": 29674,
+          "readbackTotalNs": 143182
+        }
+      },
+      {
+        "cpuNs": 899952,
+        "rows": {
+          "residentNs": 44950,
+          "readbackTotalNs": 148755
+        },
+        "columns": {
+          "residentNs": 28592,
+          "readbackTotalNs": 147047
+        }
+      },
+      {
+        "cpuNs": 921374,
+        "columns": {
+          "residentNs": 39826,
+          "readbackTotalNs": 153143
+        },
+        "rows": {
+          "residentNs": 18362,
+          "readbackTotalNs": 143602
+        }
+      },
+      {
+        "cpuNs": 947286,
+        "rows": {
+          "residentNs": 48031,
+          "readbackTotalNs": 158551
+        },
+        "columns": {
+          "residentNs": 26619,
+          "readbackTotalNs": 145667
+        }
+      }
+    ],
+    "rejected": 128,
+    "case": "anthropic-sphere",
+    "sha256": "25c8aa779178cdd1921b3c2fd5d7e48b6bd43d08076d8c235e67ff4a895e4acf",
+    "utilizationBefore": 4
+  },
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 262144,
+    "hits": 105048,
+    "setupNs": 105395206,
+    "uploadNs": 1607173,
+    "transposeNs": 194767,
+    "trials": [
+      {
+        "cpuNs": 1514491,
+        "rows": {
+          "residentNs": 46947,
+          "readbackTotalNs": 177396
+        },
+        "columns": {
+          "residentNs": 18377,
+          "readbackTotalNs": 157738
+        }
+      },
+      {
+        "cpuNs": 1254069,
+        "columns": {
+          "residentNs": 37802,
+          "readbackTotalNs": 174419
+        },
+        "rows": {
+          "residentNs": 19369,
+          "readbackTotalNs": 156092
+        }
+      },
+      {
+        "cpuNs": 1294808,
+        "rows": {
+          "residentNs": 43914,
+          "readbackTotalNs": 171153
+        },
+        "columns": {
+          "residentNs": 28608,
+          "readbackTotalNs": 161869
+        }
+      },
+      {
+        "cpuNs": 1268429,
+        "columns": {
+          "residentNs": 38963,
+          "readbackTotalNs": 168774
+        },
+        "rows": {
+          "residentNs": 35821,
+          "readbackTotalNs": 175633
+        }
+      },
+      {
+        "cpuNs": 1273706,
+        "rows": {
+          "residentNs": 21863,
+          "readbackTotalNs": 157055
+        },
+        "columns": {
+          "residentNs": 22464,
+          "readbackTotalNs": 162293
+        }
+      },
+      {
+        "cpuNs": 1340838,
+        "columns": {
+          "residentNs": 18243,
+          "readbackTotalNs": 154318
+        },
+        "rows": {
+          "residentNs": 29654,
+          "readbackTotalNs": 164451
+        }
+      },
+      {
+        "cpuNs": 1280711,
+        "rows": {
+          "residentNs": 43875,
+          "readbackTotalNs": 180732
+        },
+        "columns": {
+          "residentNs": 29648,
+          "readbackTotalNs": 167800
+        }
+      },
+      {
+        "cpuNs": 1238684,
+        "columns": {
+          "residentNs": 42915,
+          "readbackTotalNs": 174860
+        },
+        "rows": {
+          "residentNs": 30795,
+          "readbackTotalNs": 167213
+        }
+      },
+      {
+        "cpuNs": 1195217,
+        "rows": {
+          "residentNs": 55202,
+          "readbackTotalNs": 180467
+        },
+        "columns": {
+          "residentNs": 27503,
+          "readbackTotalNs": 177768
+        }
+      },
+      {
+        "cpuNs": 1236282,
+        "columns": {
+          "residentNs": 32686,
+          "readbackTotalNs": 161382
+        },
+        "rows": {
+          "residentNs": 30412,
+          "readbackTotalNs": 159509
+        }
+      },
+      {
+        "cpuNs": 1159484,
+        "rows": {
+          "residentNs": 76593,
+          "readbackTotalNs": 221510
+        },
+        "columns": {
+          "residentNs": 29612,
+          "readbackTotalNs": 165102
+        }
+      },
+      {
+        "cpuNs": 1134901,
+        "columns": {
+          "residentNs": 18251,
+          "readbackTotalNs": 158867
+        },
+        "rows": {
+          "residentNs": 19304,
+          "readbackTotalNs": 157073
+        }
+      },
+      {
+        "cpuNs": 1296808,
+        "rows": {
+          "residentNs": 23226,
+          "readbackTotalNs": 157255
+        },
+        "columns": {
+          "residentNs": 31702,
+          "readbackTotalNs": 166171
+        }
+      },
+      {
+        "cpuNs": 1223296,
+        "columns": {
+          "residentNs": 30658,
+          "readbackTotalNs": 158820
+        },
+        "rows": {
+          "residentNs": 28380,
+          "readbackTotalNs": 170269
+        }
+      },
+      {
+        "cpuNs": 1155148,
+        "rows": {
+          "residentNs": 55064,
+          "readbackTotalNs": 204124
+        },
+        "columns": {
+          "residentNs": 28587,
+          "readbackTotalNs": 167538
+        }
+      },
+      {
+        "cpuNs": 1327118,
+        "columns": {
+          "residentNs": 44046,
+          "readbackTotalNs": 175781
+        },
+        "rows": {
+          "residentNs": 28652,
+          "readbackTotalNs": 179928
+        }
+      },
+      {
+        "cpuNs": 1373381,
+        "rows": {
+          "residentNs": 47829,
+          "readbackTotalNs": 179553
+        },
+        "columns": {
+          "residentNs": 29840,
+          "readbackTotalNs": 164731
+        }
+      },
+      {
+        "cpuNs": 1322041,
+        "columns": {
+          "residentNs": 48031,
+          "readbackTotalNs": 176535
+        },
+        "rows": {
+          "residentNs": 30681,
+          "readbackTotalNs": 170518
+        }
+      },
+      {
+        "cpuNs": 1257811,
+        "rows": {
+          "residentNs": 20395,
+          "readbackTotalNs": 159690
+        },
+        "columns": {
+          "residentNs": 47835,
+          "readbackTotalNs": 183340
+        }
+      },
+      {
+        "cpuNs": 1243060,
+        "columns": {
+          "residentNs": 42930,
+          "readbackTotalNs": 169428
+        },
+        "rows": {
+          "residentNs": 30676,
+          "readbackTotalNs": 165578
+        }
+      },
+      {
+        "cpuNs": 1180127,
+        "rows": {
+          "residentNs": 45949,
+          "readbackTotalNs": 169257
+        },
+        "columns": {
+          "residentNs": 29726,
+          "readbackTotalNs": 174453
+        }
+      }
+    ],
+    "rejected": 128,
+    "case": "four-sphere",
+    "sha256": "abb94dafac705b70e4da9a5580064e29b883922ae0340c6dce687009ae01c893",
+    "utilizationBefore": 0
+  }
+]

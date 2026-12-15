@@ -16,6 +16,10 @@ Pinned [Arena entries](https://github.com/leanprover/lean-kernel-arena/tree/70b7
 
 The independent verifier uses the [ConLeche parallel parser and job pool](https://github.com/leanprover/con-leche/tree/442df7edad19516790536bd8b7d495c2ad08b884/ConLeche/Driver). Its strongest peers in the main comparison remained about 4.8–7.0 times faster. Every HyperLean process in that set had a lower peak RSS than the compared peers on its input.
 
+## New experiments on the same exports
+
+The [fragment study](experiments/fragment/) separates a structural census, fresh verification, repeated branches and device-only lookup timings. The later 30-run series was collected on a busy machine with overlapping jobs. The earlier comparison above remains the source of the homepage numbers. Hashes and per-trial timings are available for each series.
+
 ## Four distinct questions
 
 1. **Fresh process.** How long does a complete check take with no prior verified base? The homepage uses this measurement.

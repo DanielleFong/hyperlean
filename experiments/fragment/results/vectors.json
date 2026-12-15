@@ -1,0 +1,29 @@
+{
+  "sha256": "fbd13e602af98fa38c0c1513efb74c300e620e3478b3b4933b52068e395daa33",
+  "results": {
+    "metal": {
+      "device": "Apple M4 Max",
+      "rows": 384,
+      "hits": 321,
+      "rejected": 128
+    },
+    "cuda": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "rows": 384,
+      "hits": 321,
+      "rejected": 128
+    },
+    "compact": {
+      "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "rows": 384,
+      "hits": 321,
+      "rejected": 128
+    },
+    "xla": {
+      "device": "cpu",
+      "rows": 384,
+      "hits": 321,
+      "rejected": 128
+    }
+  }
+}

@@ -34,7 +34,7 @@
 <div class="pitch">
 <div class="kicker"><span class="pulse"></span>Lean 4.36.0 <span class="dot">/</span> Research preview</div>
 <h1>Lean at<br><em>swarm speed.</em></h1>
-<p>Verify a Lean environment once. Let a swarm of AI agents explore independent proof branches on the same checked base.</p>
+<p>Check a whole mathematical development in parallel. Keep the verified base in memory so every agent can start from the last proved result.</p>
 <div class="actions"><a href="#downloads" class="btn solid">Get HyperLean <svg><use href="#down"/></svg></a><a href="#benchmarks" class="btn">Explore benchmarks <svg><use href="#arr"/></svg></a></div>
 </div>
 <div class="instrument">
@@ -58,20 +58,25 @@
 <section id="benchmarks" class="area">
 <div class="wrap">
 <div class="sectiontag">01 &nbsp; / &nbsp; Benchmarks</div>
-<div class="split introtext"><h2>Three projects.<br>Every declaration.</h2><p>We replayed 8.25 GB of original proof exports. Every run started a fresh process and checked the full development. No saved proof verdicts.</p></div>
+<div class="split introtext"><h2>From 32 minutes<br>to 65 seconds.</h2><p>We replayed Anthropic’s four-sphere proof on an M4 Max. Stock Lean took 32 minutes on one thread. HyperLean checked the same 194,969 declarations from scratch in 65 seconds with 14 workers.</p></div>
 <div class="panel" id="chart">
 <div class="topbar">
-<div class="choose" aria-label="Development" role="group"><button data-case="openai" aria-pressed="true">OpenAI</button><button data-case="anthropic" aria-pressed="false">Anthropic</button><button data-case="alpoge" aria-pressed="false">Alpöge</button></div>
-<div class="choose small" role="group" aria-label="Metric"><button data-metric="time" aria-pressed="true">Wall time</button><button data-metric="ram" aria-pressed="false">Peak RAM</button></div>
+<div class="choose" aria-label="Development" role="group"><button data-case="openai" aria-pressed="false">OpenAI</button><button data-case="anthropic" aria-pressed="true">Anthropic</button><button data-case="alpoge" aria-pressed="false">Alpöge</button></div>
+<div class="choose small" role="group" aria-label="Metric"><button data-metric="progress" aria-pressed="true">Progress</button><button data-metric="time" aria-pressed="false">Peers</button><button data-metric="ram" aria-pressed="false">Peak RAM</button></div>
 </div>
 <div class="chartbody">
-<div class="caseinfo"><div class="eyebrow" id="workload"></div><h3 id="project">OpenAI four-sphere</h3><div class="readout" id="headline"></div><p id="delta"></p><a href="/compare/" class="textlink">Full comparison <svg><use href="#go"/></svg></a></div>
-<div class="plot"><div class="chartsub"><span>14 workers</span><span id="units">Seconds · lower is better</span></div><div id="bars"></div><div class="note" id="note"></div></div>
+<div class="caseinfo"><div class="eyebrow" id="workload"></div><h3 id="project">Anthropic four-sphere</h3><div class="readout" id="headline" aria-live="polite"></div><p id="delta"></p><a href="/compare/" class="textlink">Full comparison <svg><use href="#go"/></svg></a></div>
+<div class="plot"><div class="chartsub"><span id="scheme">Fresh replay</span><span id="units">Seconds · lower is better</span></div><div id="bars"></div><div class="note" id="note"></div></div>
 </div>
 <div class="panelbottom"><span id="versus"></span><button class="textlink" id="detailsBtn" aria-expanded="false" aria-controls="samples">View samples <span>+</span></button></div>
 <div id="samples" hidden></div>
 </div>
-<div class="caption"><p>Apple M4 Max · Lean 4.36.0 · Two trials per configuration, reverse order on the second pass. Stock Lean ran earlier on one thread. Speedups include parsing, parallelism and implementation differences. Background load varied.</p><a class="textlink" href="/data/matched.json" download>Raw JSON <svg><use href="#down"/></svg></a></div>
+<div class="caption"><p>Apple M4 Max · Lean 4.36.0 · All 8.25 GB across three exports. Each 14-worker configuration ran twice in opposite orders. Stock ran earlier on one thread. The ratios include parsing, parallelism and different implementations. Machine load varied.</p><a class="textlink" href="/data/matched.json" download>Raw JSON <svg><use href="#down"/></svg></a></div>
+<div class="story">
+<article><span class="eyebrow">01 &nbsp; / &nbsp; Read once</span><h3>Keep the order.</h3><p>One proof can depend on thousands of earlier definitions. ConLeche indexes them in declaration order. Each checking job can see exactly what was available at that point in the file.</p></article>
+<article><span class="eyebrow">02 &nbsp; / &nbsp; Check in parallel</span><h3>Share the index.</h3><p>With that boundary in place, 14 workers can check different declarations against one index. HyperLean used the least peak memory of the four configurations we measured on all three files.</p></article>
+<article><span class="eyebrow">03 &nbsp; / &nbsp; Keep the work</span><h3>Try the next proof.</h3><p>When an agent changes one lemma, starting over wastes the work we just did. We kept the verified base alive and proved in Lean how a new branch inherits its parent’s history.</p></article>
+</div>
 </div>
 </section>
 <section class="area swarm">
@@ -89,13 +94,16 @@
 </section>
 <section id="methods" class="area"><div class="wrap">
 <div class="sectiontag">03 &nbsp; / &nbsp; Experiments</div>
-<div class="split introtext"><h2>Inside the<br>hill climb.</h2><p>We varied one decision at a time, held the proof and statement fixed, and tested on unseen terms. Some of our best-looking ideas got slower at full scale.</p></div>
+<div class="split introtext"><h2>Inside the<br>hill climb.</h2><p>Can we reuse work on the very first pass through a file? We tried compact term IDs, different reduction orders and hardware offload. We test new ideas against fixed inputs and keep the failed experiments visible.</p></div>
 <div class="experiments">
 <div class="switches" role="group" aria-label="Experiment">
-<button data-exp="order" aria-pressed="true"><span>01</span>Reduction order <svg><use href="#arr"/></svg></button>
-<button data-exp="window" aria-pressed="false"><span>02</span>Scheduling <svg><use href="#arr"/></svg></button>
-<button data-exp="cache" aria-pressed="false"><span>03</span>Cache capacity <svg><use href="#arr"/></svg></button>
-<button data-exp="device" aria-pressed="false"><span>04</span>GPU offload <svg><use href="#arr"/></svg></button>
+<button data-exp="intern" aria-pressed="true"><span>01</span>Shared terms <svg><use href="#arr"/></svg></button>
+<button data-exp="order" aria-pressed="false"><span>02</span>Reduction order <svg><use href="#arr"/></svg></button>
+<button data-exp="window" aria-pressed="false"><span>03</span>Scheduling <svg><use href="#arr"/></svg></button>
+<button data-exp="cache" aria-pressed="false"><span>04</span>Cache capacity <svg><use href="#arr"/></svg></button>
+<button data-exp="native" aria-pressed="false"><span>05</span>ARM64 &amp; CUDA <svg><use href="#arr"/></svg></button>
+<button data-exp="device" aria-pressed="false"><span>06</span>WASM &amp; WebGPU <svg><use href="#arr"/></svg></button>
+<button data-exp="fragments" aria-pressed="false"><span>07</span>Fragment tree <svg><use href="#arr"/></svg></button>
 </div>
 <div class="experiment" id="experiment" aria-live="polite"></div>
 </div>
@@ -120,14 +128,15 @@
 <div class="qa">
 <details open><summary>What does the proof guarantee?</summary><p>Under ConLeche’s set-theory assumptions, a successful session check gives a model of the accepted declarations and rules out a constant of literal type False. Each child must extend its exact checked parent.</p></details>
 <details><summary>Does it match stock Lean exactly?</summary><p>No. Simplifying a let inside a generated recursor rule produced different verdicts. Stock Lean, Leaner and slean refused the altered record. HyperLean, Lean.jl, Alien and Nano-Lean accepted it. The two indices are definitionally equal. We found no false theorem. Use stock Lean for exact stock acceptance.</p><a href="/data/recursor-check.json">See the seven-checker test ↗</a></details>
+<details><summary>What if two fragments have the same hash?</summary><p>Our experimental tree uses a hash to find a bucket. A hit needs the exact bytes and the same checked parent. We proved that even routing every key to one bucket gives the same answer as replaying the path. The final proposal still goes through the checker.</p><a href="https://github.com/DanielleFong/hyperlean/blob/main/HyperLean/TreeSound.lean">Read the tree theorem ↗</a></details>
 <details><summary>What remains unproved?</summary><p>The modified C++ kernel’s complete soundness, native memory behavior, binary loader and session transport remain outside the proof. The C++ benchmark is a separate experiment. No GPU output can authorize a theorem.</p></details>
-<details><summary>Can I replay the proofs?</summary><p>Yes. Stock Lean, slean and the verified worker accepted the 36-root session and force-loop proof export and refused a version with the final proof replaced by its type. Later binder and provenance lemmas build separately.</p><a href="/data/proof-replay.json">Inspect replay records ↗</a></details>
+<details><summary>Can I replay the proofs?</summary><p>Yes. Stock Lean, slean and the verified worker accepted the 36-root session and force-loop proof export and refused a version with the final proof replaced by its type. The newer binder, provenance, tree and register proofs build separately from source.</p><a href="/data/proof-replay.json">Inspect replay records ↗</a></details>
 </div></div>
 <div class="actions prooflinks"><a class="btn" href="https://github.com/DanielleFong/hyperlean/releases/download/v0.1.0/hyperlean-proofs.ndjson.gz">Proof export · 96.5 MB <svg><use href="#down"/></svg></a><a href="https://github.com/DanielleFong/hyperlean/tree/main/HyperLean" class="textlink">Theorems on GitHub <svg><use href="#go"/></svg></a></div>
 </div></section>
 <section id="downloads" class="area"><div class="wrap">
 <div class="sectiontag">05 &nbsp; / &nbsp; Distributions &nbsp; / &nbsp; v0.1.0</div>
-<div class="split introtext"><h2>Run HyperLean.</h2><p>Start a local checker with the included examples. Each native package contains the export worker, module reader, socket broker and client.</p></div>
+<div class="split introtext"><h2>Run HyperLean.</h2><p>Start a local checker with the included examples. Lean compiles the checker to native code through C. Python handles the local socket. The browser experiment uses Rust for WASM. The native worker requires no Rust toolchain.</p></div>
 <div class="downloadbox">
 <div id="downloads-list"></div>
 <div class="install">

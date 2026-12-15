@@ -1,0 +1,927 @@
+{
+  "binary": {
+    "release": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+    "p16-4": "1eeec7b7ed91a9ed6a7795f18d582d466bafee0b0ea8e576076d71224a71ef58",
+    "p8-3": "b51317ed99b3b074c65b98287230687283419181fabb8d489ef707c8a2ff35b0",
+    "p64-6": "d93e76d246515bf9a642820b18c1004aa595821d6ecba94dfe8ed89d61643f93"
+  },
+  "inputs": {
+    "abc": "6c0c0c5bce69a8e12fc407faefcfc8c3ab6a4f7ffacdf4c7ae3c80696cdcb792",
+    "anthropic-stress": "079e22a4ba7739e0d85b927507436f5986e4e4d6576cdb63747350149b035713",
+    "openai-stress": "b81641d0293cbbd5fb10391bd24b3ba0e3cc56554e80b00194992af59839a178"
+  },
+  "trials": [
+    {
+      "case": "abc",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 135067250,
+      "peakRSS": 85049344,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 20010375,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 81069416
+    },
+    {
+      "case": "abc",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 133804666,
+      "peakRSS": 85049344,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 18984167,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 85200708
+    },
+    {
+      "case": "abc",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 122304709,
+      "peakRSS": 85360640,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 17581292,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 75469750
+    },
+    {
+      "case": "abc",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 118680208,
+      "peakRSS": 85458944,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 17973958,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 71233917
+    },
+    {
+      "case": "abc",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 121160666,
+      "peakRSS": 84557824,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 18181875,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 72874250
+    },
+    {
+      "case": "abc",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 154324084,
+      "peakRSS": 85393408,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 24498667,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 97895333
+    },
+    {
+      "case": "abc",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 157632208,
+      "peakRSS": 85540864,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 21781583,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 101061708
+    },
+    {
+      "case": "abc",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 142686208,
+      "peakRSS": 84312064,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 20161417,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 91074125
+    },
+    {
+      "case": "abc",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 146227166,
+      "peakRSS": 85508096,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 21537959,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 88653666
+    },
+    {
+      "case": "abc",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 125921000,
+      "peakRSS": 84557824,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 19228833,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 76325708
+    },
+    {
+      "case": "abc",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 132505000,
+      "peakRSS": 85426176,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 19156333,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 83352167
+    },
+    {
+      "case": "abc",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 133542875,
+      "peakRSS": 84525056,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 18881708,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 84410042
+    },
+    {
+      "case": "abc",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 144276208,
+      "peakRSS": 85590016,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 22980458,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 87134417
+    },
+    {
+      "case": "abc",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 128943667,
+      "peakRSS": 85573632,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 18751625,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 79843875
+    },
+    {
+      "case": "abc",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 191243000,
+      "peakRSS": 85032960,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 21116291,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 140658042
+    },
+    {
+      "case": "abc",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 142050542,
+      "peakRSS": 85852160,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 21259584,
+      "prepared": 3742,
+      "records": 3741,
+      "status": "ready",
+      "verifyNs": 90189041
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 435389958,
+      "peakRSS": 124813312,
+      "load": [
+        25.814453125,
+        22.203125,
+        18.00244140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 48362000,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 356940709
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 539663625,
+      "peakRSS": 120160256,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 56970125,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 447375583
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 438726959,
+      "peakRSS": 125616128,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 43541334,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 365162583
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 414239000,
+      "peakRSS": 126009344,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 41422959,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 342182291
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 419695791,
+      "peakRSS": 123142144,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 50290042,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 337778625
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 472630791,
+      "peakRSS": 122241024,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 42956709,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 398964541
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 512178000,
+      "peakRSS": 125075456,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 52413167,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 426417750
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 473422333,
+      "peakRSS": 125042688,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 53165958,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 388245125
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 410665666,
+      "peakRSS": 122273792,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 39718667,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 339702583
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 415757000,
+      "peakRSS": 121077760,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 43263709,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 340393666
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 435899042,
+      "peakRSS": 120537088,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 42965458,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 361455292
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 527943625,
+      "peakRSS": 126779392,
+      "load": [
+        26.3896484375,
+        22.38232421875,
+        18.08984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 43731375,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 452509292
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 495739041,
+      "peakRSS": 120225792,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 48177542,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 411373000
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 598933958,
+      "peakRSS": 123224064,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 54951375,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 512395916
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 566531208,
+      "peakRSS": 119095296,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 64384792,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 466784000
+    },
+    {
+      "case": "anthropic-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 454102792,
+      "peakRSS": 122454016,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 57553250,
+      "prepared": 7106,
+      "records": 7105,
+      "status": "ready",
+      "verifyNs": 360290791
+    },
+    {
+      "case": "openai-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 1975598208,
+      "peakRSS": 419020800,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3796875,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1935684292
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 1752198083,
+      "peakRSS": 418709504,
+      "load": [
+        28.1201171875,
+        22.8076171875,
+        18.2646484375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3220750,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1713375458
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 1972449250,
+      "peakRSS": 418922496,
+      "load": [
+        26.5087890625,
+        22.5615234375,
+        18.2041015625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 2881542,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1935806625
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 2210100250,
+      "peakRSS": 418627584,
+      "load": [
+        26.5087890625,
+        22.5615234375,
+        18.2041015625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3708000,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 2166188417
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 1968927708,
+      "peakRSS": 418578432,
+      "load": [
+        31.6728515625,
+        23.697265625,
+        18.63037109375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 8213166,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1917851000
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 1831185750,
+      "peakRSS": 418955264,
+      "load": [
+        31.6728515625,
+        23.697265625,
+        18.63037109375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3171458,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1775988958
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 1751544792,
+      "peakRSS": 418791424,
+      "load": [
+        31.6728515625,
+        23.697265625,
+        18.63037109375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3777541,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1711931042
+    },
+    {
+      "case": "openai-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 1777903625,
+      "peakRSS": 419217408,
+      "load": [
+        29.93701171875,
+        23.4697265625,
+        18.57958984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 4079333,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1734745709
+    },
+    {
+      "case": "openai-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 1797417542,
+      "peakRSS": 418889728,
+      "load": [
+        29.93701171875,
+        23.4697265625,
+        18.57958984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3315375,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1759560584
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 1773812375,
+      "peakRSS": 418725888,
+      "load": [
+        29.93701171875,
+        23.4697265625,
+        18.57958984375
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3109958,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1735037542
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 1932713625,
+      "peakRSS": 418906112,
+      "load": [
+        28.82080078125,
+        23.345703125,
+        18.564453125
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3871792,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1891950250
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 1991184000,
+      "peakRSS": 418955264,
+      "load": [
+        28.82080078125,
+        23.345703125,
+        18.564453125
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3630041,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1948440042
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p64-6",
+      "threads": 8,
+      "wallNs": 1934516375,
+      "peakRSS": 418742272,
+      "load": [
+        28.7548828125,
+        23.4228515625,
+        18.61962890625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3658209,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1892934458
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p8-3",
+      "threads": 8,
+      "wallNs": 1959105667,
+      "peakRSS": 419135488,
+      "load": [
+        28.7548828125,
+        23.4228515625,
+        18.61962890625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 3875375,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1904301791
+    },
+    {
+      "case": "openai-stress",
+      "arm": "p16-4",
+      "threads": 8,
+      "wallNs": 2473044000,
+      "peakRSS": 418725888,
+      "load": [
+        28.7548828125,
+        23.4228515625,
+        18.61962890625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 4765166,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 2423202959
+    },
+    {
+      "case": "openai-stress",
+      "arm": "release",
+      "threads": 8,
+      "wallNs": 1968448583,
+      "peakRSS": 419168256,
+      "load": [
+        30.6162109375,
+        23.89697265625,
+        18.81494140625
+      ],
+      "handle": 0,
+      "ok": true,
+      "parseIndexNs": 4180833,
+      "prepared": 559,
+      "records": 558,
+      "status": "ready",
+      "verifyNs": 1925359709
+    }
+  ]
+}

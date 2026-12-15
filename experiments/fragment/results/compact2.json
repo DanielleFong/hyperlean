@@ -1,0 +1,362 @@
+[
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 262144,
+    "hits": 111549,
+    "ids": 119826,
+    "packNs": 10762419,
+    "setupNs": 110029351,
+    "uploadNs": 1387081,
+    "trials": [
+      {
+        "cpuNs": 1493799,
+        "residentNs": 49769,
+        "readbackTotalNs": 131376
+      },
+      {
+        "cpuNs": 987591,
+        "residentNs": 53843,
+        "readbackTotalNs": 161445
+      },
+      {
+        "cpuNs": 1557426,
+        "residentNs": 73120,
+        "readbackTotalNs": 195425
+      },
+      {
+        "cpuNs": 1259800,
+        "residentNs": 45775,
+        "readbackTotalNs": 132607
+      },
+      {
+        "cpuNs": 901872,
+        "residentNs": 51219,
+        "readbackTotalNs": 140001
+      },
+      {
+        "cpuNs": 945894,
+        "residentNs": 58596,
+        "readbackTotalNs": 165977
+      },
+      {
+        "cpuNs": 980483,
+        "residentNs": 24485,
+        "readbackTotalNs": 131525
+      },
+      {
+        "cpuNs": 917397,
+        "residentNs": 67222,
+        "readbackTotalNs": 179061
+      },
+      {
+        "cpuNs": 1009922,
+        "residentNs": 49624,
+        "readbackTotalNs": 138194
+      },
+      {
+        "cpuNs": 871475,
+        "residentNs": 71848,
+        "readbackTotalNs": 152701
+      },
+      {
+        "cpuNs": 826222,
+        "residentNs": 60215,
+        "readbackTotalNs": 161077
+      },
+      {
+        "cpuNs": 806723,
+        "residentNs": 62130,
+        "readbackTotalNs": 245463
+      },
+      {
+        "cpuNs": 1066401,
+        "residentNs": 56934,
+        "readbackTotalNs": 158159
+      },
+      {
+        "cpuNs": 833284,
+        "residentNs": 22647,
+        "readbackTotalNs": 120382
+      },
+      {
+        "cpuNs": 900184,
+        "residentNs": 71198,
+        "readbackTotalNs": 173699
+      },
+      {
+        "cpuNs": 978409,
+        "residentNs": 59786,
+        "readbackTotalNs": 164811
+      },
+      {
+        "cpuNs": 866628,
+        "residentNs": 60012,
+        "readbackTotalNs": 160100
+      },
+      {
+        "cpuNs": 938739,
+        "residentNs": 67236,
+        "readbackTotalNs": 169724
+      },
+      {
+        "cpuNs": 848467,
+        "residentNs": 28608,
+        "readbackTotalNs": 108647
+      },
+      {
+        "cpuNs": 863064,
+        "residentNs": 28471,
+        "readbackTotalNs": 107409
+      },
+      {
+        "cpuNs": 857345,
+        "residentNs": 43853,
+        "readbackTotalNs": 109987
+      }
+    ],
+    "rejected": 128,
+    "case": "abc",
+    "sha256": "23b0971586c0c20b99cb05d0afa84074b27f2ec1c00938c846c90ab4454cf8ca",
+    "utilizationBefore": 4
+  },
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 198466,
+    "hits": 89695,
+    "ids": 94588,
+    "packNs": 7027547,
+    "setupNs": 99661246,
+    "uploadNs": 745461,
+    "trials": [
+      {
+        "cpuNs": 589896,
+        "residentNs": 32656,
+        "readbackTotalNs": 101169
+      },
+      {
+        "cpuNs": 658887,
+        "residentNs": 57020,
+        "readbackTotalNs": 148168
+      },
+      {
+        "cpuNs": 760952,
+        "residentNs": 103199,
+        "readbackTotalNs": 219238
+      },
+      {
+        "cpuNs": 768952,
+        "residentNs": 211786,
+        "readbackTotalNs": 308425
+      },
+      {
+        "cpuNs": 639259,
+        "residentNs": 50754,
+        "readbackTotalNs": 141688
+      },
+      {
+        "cpuNs": 587452,
+        "residentNs": 50085,
+        "readbackTotalNs": 138463
+      },
+      {
+        "cpuNs": 587016,
+        "residentNs": 62592,
+        "readbackTotalNs": 154478
+      },
+      {
+        "cpuNs": 580905,
+        "residentNs": 53166,
+        "readbackTotalNs": 141641
+      },
+      {
+        "cpuNs": 689430,
+        "residentNs": 52899,
+        "readbackTotalNs": 174734
+      },
+      {
+        "cpuNs": 844560,
+        "residentNs": 52112,
+        "readbackTotalNs": 144012
+      },
+      {
+        "cpuNs": 599409,
+        "residentNs": 66519,
+        "readbackTotalNs": 154968
+      },
+      {
+        "cpuNs": 584226,
+        "residentNs": 47016,
+        "readbackTotalNs": 134918
+      },
+      {
+        "cpuNs": 594530,
+        "residentNs": 48053,
+        "readbackTotalNs": 135506
+      },
+      {
+        "cpuNs": 578362,
+        "residentNs": 133206,
+        "readbackTotalNs": 203874
+      },
+      {
+        "cpuNs": 669003,
+        "residentNs": 55187,
+        "readbackTotalNs": 142351
+      },
+      {
+        "cpuNs": 649969,
+        "residentNs": 63481,
+        "readbackTotalNs": 159495
+      },
+      {
+        "cpuNs": 603118,
+        "residentNs": 54336,
+        "readbackTotalNs": 146968
+      },
+      {
+        "cpuNs": 638771,
+        "residentNs": 55144,
+        "readbackTotalNs": 144759
+      },
+      {
+        "cpuNs": 647473,
+        "residentNs": 19359,
+        "readbackTotalNs": 95482
+      },
+      {
+        "cpuNs": 671670,
+        "residentNs": 29994,
+        "readbackTotalNs": 92064
+      },
+      {
+        "cpuNs": 597918,
+        "residentNs": 37950,
+        "readbackTotalNs": 132290
+      }
+    ],
+    "rejected": 128,
+    "case": "anthropic-sphere",
+    "sha256": "25c8aa779178cdd1921b3c2fd5d7e48b6bd43d08076d8c235e67ff4a895e4acf",
+    "utilizationBefore": 4
+  },
+  {
+    "device": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "rows": 262144,
+    "hits": 105048,
+    "ids": 112751,
+    "packNs": 10621012,
+    "setupNs": 105518669,
+    "uploadNs": 911802,
+    "trials": [
+      {
+        "cpuNs": 874752,
+        "residentNs": 47101,
+        "readbackTotalNs": 129638
+      },
+      {
+        "cpuNs": 928980,
+        "residentNs": 67164,
+        "readbackTotalNs": 174314
+      },
+      {
+        "cpuNs": 882990,
+        "residentNs": 64314,
+        "readbackTotalNs": 168389
+      },
+      {
+        "cpuNs": 871712,
+        "residentNs": 159843,
+        "readbackTotalNs": 268517
+      },
+      {
+        "cpuNs": 1216585,
+        "residentNs": 61942,
+        "readbackTotalNs": 169668
+      },
+      {
+        "cpuNs": 967650,
+        "residentNs": 70458,
+        "readbackTotalNs": 176798
+      },
+      {
+        "cpuNs": 881921,
+        "residentNs": 68457,
+        "readbackTotalNs": 269192
+      },
+      {
+        "cpuNs": 963493,
+        "residentNs": 73034,
+        "readbackTotalNs": 177640
+      },
+      {
+        "cpuNs": 867976,
+        "residentNs": 70534,
+        "readbackTotalNs": 172322
+      },
+      {
+        "cpuNs": 927803,
+        "residentNs": 67455,
+        "readbackTotalNs": 171613
+      },
+      {
+        "cpuNs": 877964,
+        "residentNs": 56128,
+        "readbackTotalNs": 165123
+      },
+      {
+        "cpuNs": 873368,
+        "residentNs": 64455,
+        "readbackTotalNs": 185110
+      },
+      {
+        "cpuNs": 902894,
+        "residentNs": 64126,
+        "readbackTotalNs": 165202
+      },
+      {
+        "cpuNs": 936896,
+        "residentNs": 56049,
+        "readbackTotalNs": 171638
+      },
+      {
+        "cpuNs": 901891,
+        "residentNs": 53880,
+        "readbackTotalNs": 121534
+      },
+      {
+        "cpuNs": 869702,
+        "residentNs": 46740,
+        "readbackTotalNs": 121829
+      },
+      {
+        "cpuNs": 837322,
+        "residentNs": 134120,
+        "readbackTotalNs": 215362
+      },
+      {
+        "cpuNs": 867440,
+        "residentNs": 63377,
+        "readbackTotalNs": 167422
+      },
+      {
+        "cpuNs": 1001125,
+        "residentNs": 27826,
+        "readbackTotalNs": 139990
+      },
+      {
+        "cpuNs": 854754,
+        "residentNs": 62377,
+        "readbackTotalNs": 163513
+      },
+      {
+        "cpuNs": 1011442,
+        "residentNs": 61244,
+        "readbackTotalNs": 161550
+      }
+    ],
+    "rejected": 128,
+    "case": "four-sphere",
+    "sha256": "abb94dafac705b70e4da9a5580064e29b883922ae0340c6dce687009ae01c893",
+    "utilizationBefore": 3
+  }
+]

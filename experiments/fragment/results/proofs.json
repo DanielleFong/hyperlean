@@ -1,0 +1,83 @@
+{
+  "leanToolchain": "leanprover/lean4:v4.36.0",
+  "dependency": "442df7edad19516790536bd8b7d495c2ad08b884",
+  "patchedExprOpsC": "02df28bef105a061a50db7286aec63f197c1ac9a682bb013d0545b2f6116d31d",
+  "jobs": 1489,
+  "axioms": {
+    "HyperLean.check_iff_fork": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.reassemble": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.rooted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.Probe.compact_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HyperLean.Probe.registers_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HyperLean.Probe.excludes_padding": [
+      "propext"
+    ],
+    "HyperLean.Fragments.query_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.Fragments.query_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.Intern.same_id_later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HyperLean.Intern.same_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.guarded_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.seek_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.immediate_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.seek_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.instantiateRevRange_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ConLeche.Expr.instLevelParams_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

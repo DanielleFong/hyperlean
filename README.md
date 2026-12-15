@@ -4,6 +4,12 @@ A shared proof checker for Lean 4. Verify an environment once, then send indepen
 
 [Project & benchmark lab](https://hyperlean.dev) · [Source](https://github.com/DanielleFong/hyperlean) · [Releases](https://github.com/DanielleFong/hyperlean/releases)
 
+## What changed
+
+A fresh check of Anthropic’s four-sphere development went from 32 minutes on the one-thread stock path to 65 seconds with 14 workers on the same M4 Max. ConLeche makes declaration order explicit so workers can check different records against one shared index. HyperLean keeps the checked environment alive for the next candidate and proves how that history carries over to new branches. See the [trial conditions and matched peer results](#measurements).
+
+The new [fragment experiments](experiments/fragment/) explore reuse during a first check and across requests. We built a [typed fragment tree](HyperLean/Tree.lean), a [checked 32-bit expression index](HyperLean/Intern.lean) and [a Lean model of the register operations](HyperLean/Probe.lean). The experiments include ARM64, Intel AVX2, Metal, CUDA and CPU XLA runs. The v0.1.0 worker stays unchanged. The core compiles from Lean through C. Rust is used in comparison and browser experiments.
+
 ## Run a release
 
 From an extracted package on macOS or Linux with Python 3.12 or newer, run:

@@ -1,0 +1,20 @@
+{
+  "openai-stress": {
+    "sourceSha256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+    "sha256": "b81641d0293cbbd5fb10391bd24b3ba0e3cc56554e80b00194992af59839a178",
+    "roots": {
+      "_private.OAI.Yamabe.TorusCap.Chambers.Transfer.#0.OAI.Yamabe.TorusCap.Chambers.Certificate.certificate_ok._proof_1_1": 775103
+    },
+    "bytes": 1185098,
+    "declarations": 661
+  },
+  "anthropic-stress": {
+    "sourceSha256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+    "sha256": "079e22a4ba7739e0d85b927507436f5986e4e4d6576cdb63747350149b035713",
+    "roots": {
+      "MonopoleEquations.SelfDualFormCurvature.imCoords_commutator_starBasisMulBasis": 622304
+    },
+    "bytes": 36267403,
+    "declarations": 7810
+  }
+}

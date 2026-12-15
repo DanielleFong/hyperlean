@@ -1,0 +1,5 @@
+{"elapsedNs":51508375,"file":"abc.ndjson","hits":154715,"priorHits":117723,"terms":161300,"theorems":2118}
+{"elapsedNs":108111958,"file":"four-sphere.ndjson","hits":125489,"priorHits":90049,"terms":130677,"theorems":1642}
+{"elapsedNs":85414333,"file":"anthropic-sphere.ndjson","hits":111545,"priorHits":77895,"terms":113620,"theorems":1033}
+{"elapsedNs":525476333,"file":"anthropic-stress.ndjson","hits":519315,"priorHits":339062,"terms":530350,"theorems":4391}
+{"elapsedNs":1131917,"file":"openai-stress.ndjson","hits":5870,"priorHits":4972,"terms":6242,"theorems":173}

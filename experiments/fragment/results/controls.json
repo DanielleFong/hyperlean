@@ -1,0 +1,85 @@
+{
+  "binary": {
+    "release": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+    "page": "d93e76d246515bf9a642820b18c1004aa595821d6ecba94dfe8ed89d61643f93",
+    "rebuild": "a31b2b4c0ed6c365c2fdbf6eab3a9dfdb4dcf4ab04420356b07bb9dbb1adde33",
+    "p1-3": "ff431a614f5f65a68915b790fed71f1d35794683cfa02b55658c10ffaa437f4f",
+    "p8-3": "b51317ed99b3b074c65b98287230687283419181fabb8d489ef707c8a2ff35b0",
+    "p16-4": "1eeec7b7ed91a9ed6a7795f18d582d466bafee0b0ea8e576076d71224a71ef58",
+    "assembly": "d9296564411bcb38191da2187b09bcb8fc91aa26880ec56cda0bda5c81f7da17"
+  },
+  "controls": {
+    "base-zero": {
+      "sha256": "32b4ed0d671fe09ee736a92956b63df3bdb7b80726c1968b69adc2e7b10fb70c",
+      "all": [
+        0,
+        "ready",
+        40
+      ]
+    },
+    "base-one": {
+      "sha256": "c00ac9ccf08ddc594b712a6f1f3b05d53162d94383333b7117482873637ff42c",
+      "all": [
+        0,
+        "ready",
+        40
+      ]
+    },
+    "Bare": {
+      "sha256": "5c1b6b1d98ae026223111280286e3e7599e52d5edce628399cc83fee5ef5eabd",
+      "all": [
+        0,
+        "ready",
+        1
+      ]
+    },
+    "fresh": {
+      "sha256": "040667515ac7d51ddede00ff304bf3ed59dff5bcc39c7480c0d2c050395349c1",
+      "all": [
+        1,
+        "refused",
+        null
+      ]
+    },
+    "fresh-wrong": {
+      "sha256": "dfef647736493a3d85a96f04b92f0a7e96392c6e1367f11bf5a2d569d4cac053",
+      "all": [
+        1,
+        "refused",
+        null
+      ]
+    },
+    "wrong-body": {
+      "sha256": "c91c80985bd1755a7c98a852150d5d7143b6ddd822a21354f9e1b23c60641a44",
+      "all": [
+        1,
+        "refused",
+        null
+      ]
+    },
+    "duplicate": {
+      "sha256": "e04d8a8be43b34f2f012cb35786cfb77d889a40e244f5c5757246a4b461cff9d",
+      "all": [
+        1,
+        "refused",
+        null
+      ]
+    },
+    "broken-json": {
+      "sha256": "4e076e080a17b3dad769aa109714c4c7f7f609f1818be1094be466e9dcb36961",
+      "all": [
+        1,
+        "parse",
+        null
+      ]
+    },
+    "empty": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "all": [
+        1,
+        "empty",
+        null
+      ]
+    }
+  }
+}

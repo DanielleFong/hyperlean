@@ -23,8 +23,8 @@ document.addEventListener('keydown', (e) => {
 
 let sources,
   cases,
-  chosen = 'openai',
-  metric = 'time'
+  chosen = 'anthropic',
+  metric = 'progress'
 const titles = {
   openai: 'OpenAI four-sphere',
   anthropic: 'Anthropic four-sphere',
@@ -33,27 +33,36 @@ const titles = {
 function chart() {
   if (!cases) return
   const data = cases[chosen],
-    isTime = metric === 'time'
+    progress = metric === 'progress',
+    isTime = metric !== 'ram'
   const rows = ['HyperLean', 'slean', 'slean PGO', 'nano-lean'].map((label) => {
     const hits = data.rows.filter((r) => r.label === label && r.exit === 0)
     const raw = hits.map((h) => h[isTime ? 'wallNs' : 'peakRSS'] / 1e9)
     const value = (raw[0] + raw[1]) / 2
     return { label, raw, value }
   })
-  const main = rows[0],
-    best = rows.reduce((a, b) => (a.value < b.value ? a : b))
-  const max = Math.max(...rows.map((r) => r.value))
+  const main = rows[0]
+  const plot = progress
+    ? [
+        { label: 'HyperLean · 14', value: main.value },
+        { label: 'Stock Lean · 1', value: data.stockWall },
+      ]
+    : rows
+  const max = Math.max(...plot.map((r) => r.value))
   const measure = isTime ? ' s' : ' GB'
   $('#workload').textContent = format(data.declarations) + ' declarations'
   $('#project').textContent = titles[chosen]
-  $('#headline').innerHTML = isTime
+  $('#headline').innerHTML = progress
     ? (data.stockWall / main.value).toFixed(1) + '<em>×</em>'
-    : main.value.toFixed(2) + '<em> GB</em>'
-  $('#delta').textContent = isTime
-    ? 'HyperLean vs stock Lean'
-    : 'HyperLean median peak memory'
+    : main.value.toFixed(2) + '<em>' + measure + '</em>'
+  $('#delta').textContent = progress
+    ? 'HyperLean vs one-thread stock Lean'
+    : isTime
+      ? 'HyperLean median wall time'
+      : 'HyperLean median peak memory'
+  $('#scheme').textContent = progress ? 'Workers · 14 vs 1' : '14 workers each'
   $('#units').textContent = (isTime ? 'Seconds' : 'GB') + ' · lower is better'
-  $('#bars').innerHTML = rows
+  $('#bars').innerHTML = plot
     .map(
       (r) =>
         '<div class="barrow"><span>' +
@@ -66,17 +75,41 @@ function chart() {
         '</strong></div>',
     )
     .join('')
-  $('#versus').textContent =
-    'Stock Lean · 1 thread · ' + format(data.stockWall) + ' s'
-  $('#note').textContent = isTime
-    ? chosen === 'anthropic'
-      ? 'Nano-Lean and slean were within 0.04 s of each other.'
-      : best.label + ' was fastest in this comparison.'
-    : 'HyperLean had the lowest median peak RSS in this comparison.'
+  const runs = data.rows
+    .filter((r) => r.label === 'HyperLean')
+    .map((r) => JSON.parse(r.message))
+  const stage = (key) => ((runs[0][key] + runs[1][key]) / 2e9).toFixed(2)
+  $('#versus').textContent = progress
+    ? 'Time saved per replay · ' +
+      (data.stockWall - main.value).toFixed(1) +
+      ' s'
+    : 'Same export · Fresh process · Two runs each'
+  const best = rows.reduce((a, b) => (a.value < b.value ? a : b))
+  if (progress) {
+    $('#note').textContent =
+      'Inside HyperLean, reading and indexing took ' +
+      stage('parseIndexNs') +
+      ' s. Checking the declarations took ' +
+      stage('verifyNs') +
+      ' s. The bars include startup and shutdown.'
+  } else if (isTime) {
+    $('#note').textContent =
+      'The next target for a fresh check is ' +
+      best.value.toFixed(2) +
+      ' s, measured here with ' +
+      best.label +
+      '. All checkers started without a saved verdict.'
+  } else {
+    $('#note').textContent =
+      'HyperLean had the lowest median peak RSS in this comparison.'
+  }
   const original = sources[chosen]
   $('#samples').innerHTML =
     '<table><thead><tr><th>Checker</th><th>First</th><th>Second</th></tr></thead><tbody>' +
-    rows
+    (progress
+      ? [main, { label: 'Stock Lean · 1', raw: [data.stockWall] }]
+      : rows
+    )
       .map(
         (r) =>
           '<tr><th>' +
@@ -85,8 +118,7 @@ function chart() {
           r.raw[0].toFixed(3) +
           measure +
           '</td><td>' +
-          r.raw[1].toFixed(3) +
-          measure +
+          (r.raw.length === 2 ? r.raw[1].toFixed(3) + measure : '—') +
           '</td></tr>',
       )
       .join('') +
@@ -203,6 +235,14 @@ $$('[data-path]').forEach(
 drawGraph('join')
 
 const experiments = {
+  intern: {
+    value: '100.9M',
+    caption: 'Cross-theorem matches · three full exports',
+    title: 'How often does a term come back?',
+    text: 'We gave expressions 32-bit IDs in Lean and walked each file once. Across 370,527 theorems, 35.5% of the terms we visited had appeared in an earlier theorem in the same file. Lean checked that a shared ID names the same expression. Before we can reuse a computed type, we also have to establish that the context matches.',
+    link: repo + '/tree/main/experiments/fragment#one-pass-through-a-file',
+    action: 'Inspect the expression census',
+  },
   order: {
     value: '1.67%',
     caption: 'Allocation ticks saved on validation',
@@ -226,6 +266,22 @@ const experiments = {
     text: 'Doubling the slean worker’s session capacity kept a shared chamber computation in memory. We checked 1,024 competing proof candidates, with two invalid expressions. Four paired tests matched the Lean batch verdicts. This gain applies to that highly repetitive workload.',
     link: '/data/swarm.json',
     action: 'Inspect the paired trials',
+  },
+  fragments: {
+    value: '3,968',
+    caption: 'Repeated fragment checks avoided',
+    title: 'Let agents find a shared path.',
+    text: 'In a synthetic test, 32 agents each sent the same 128 small lemmas followed by a different proof. The experimental tree checked the shared path once and all 32 final proposals. It refused both deliberate errors. Replaying every path took 96.6 ms per batch, the tree took 3.45 ms, and keeping the parent handle took 2.06 ms.',
+    link: repo + '/tree/main/experiments/fragment#shared-paths',
+    action: 'Inspect all six trial orders',
+  },
+  native: {
+    value: '722,754',
+    caption: 'Fragment lookups · three proof slices',
+    title: 'Follow a lookup to the silicon.',
+    text: 'We recorded the keys a substitution walk actually visited. Handwritten ARM64, Metal and CUDA found the same slots. On the OpenAI slice the RTX PRO 6000 took 30–31 µs with data resident and 164–170 µs through readback. Upload alone took 1.61–1.79 ms. In full replays the inline ARM64 scan slowed OpenAI and ABC. Only Lean checks the proposed match.',
+    link: repo + '/tree/main/experiments/fragment',
+    action: 'Read the code and timings',
   },
   device: {
     value: '1,203',
@@ -256,7 +312,7 @@ function experiment(key) {
     '</a>'
 }
 $$('[data-exp]').forEach((b) => (b.onclick = () => experiment(b.dataset.exp)))
-experiment('order')
+experiment('intern')
 
 const platforms = [
   ['macos-arm64', 'macOS', 'Apple Silicon', 'Native · M4 Max', '68.4 MB'],

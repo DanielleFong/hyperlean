@@ -25,7 +25,7 @@ try {
   }
   await page.goto(base)
   await page.evaluate(() => document.fonts.ready)
-  await page.locator('#headline').filter({ hasText: '22.7' }).waitFor()
+  await page.locator('#headline').filter({ hasText: '29.7' }).waitFor()
   for (const width of [
     320, 375, 390, 430, 740, 750, 768, 820, 900, 1024, 1280, 1440, 1920,
   ]) {
@@ -54,8 +54,21 @@ try {
   await page.waitForFunction(
     () => document.querySelector('#copy').textContent !== 'Copy',
   )
+  await page.click('button[data-case="openai"]')
+  assert.match(await page.textContent('#headline'), /22.7/)
+  await page.click('button[data-case="alpoge"]')
+  assert.match(await page.textContent('#headline'), /16.8/)
   await page.click('button[data-case="anthropic"]')
   assert.match(await page.textContent('#headline'), /29.7/)
+  assert.match(await page.textContent('#bars'), /1932.31 s/)
+  assert.match(await page.textContent('#note'), /Checking the declarations/)
+  await page.click('#detailsBtn')
+  assert.equal(await page.locator('#samples tbody tr').count(), 2)
+  await page.click('#detailsBtn')
+  await page.click('button[data-metric="time"]')
+  assert.match(await page.textContent('#bars'), /slean PGO/)
+  assert.equal(await page.locator('.barrow').count(), 4)
+  assert.match(await page.textContent('#headline'), /65.17/)
   await page.click('button[data-metric="ram"]')
   assert.match(await page.textContent('#headline'), /4.17/)
   await page.click('#detailsBtn')
@@ -65,9 +78,17 @@ try {
       'anthropic-solution.ndjson.zst',
     ),
   )
+  assert.match(await page.textContent('#experiment'), /100\.9M/)
   for (const key of ['fork', 'join'])
     await page.click('[data-path="' + key + '"]')
-  for (const key of ['window', 'device', 'cache', 'order'])
+  for (const key of [
+    'window',
+    'device',
+    'native',
+    'fragments',
+    'cache',
+    'order',
+  ])
     await page.click('[data-exp="' + key + '"]')
   await page.click('details:nth-child(2) summary')
   await fits()

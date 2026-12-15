@@ -1,6 +1,6 @@
 name = "hyperlean"
 version = "0.1.0"
-defaultTargets = ["hyperlean-worker","hyperlean-module","HyperLean.Sound","HyperLean.Provenance","HyperLean.Binder","HyperLean.Force"]
+defaultTargets = ["hyperlean-worker","hyperlean-module","HyperLean.Sound","HyperLean.Provenance","HyperLean.Binder","HyperLean.Force","HyperLean.Probe","HyperLean.TreeSound","HyperLean.Intern"]
 
 [[require]]
 name = "con-leche"
@@ -25,3 +25,11 @@ root = "Main"
 [[lean_exe]]
 name = "hyperlean-module"
 root = "ModuleWorker"
+
+[[lean_exe]]
+name = "hyperlean-tree-bench"
+root = "TreeBench"
+
+[[lean_exe]]
+name = "hyperlean-intern-bench"
+root = "InternBench"
