@@ -3,15 +3,15 @@
 import asyncio
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from swarm import BINARY, start
 from client import Client
+from swarm import BINARY, start
 
 EX = ROOT / "examples"
 BASE = EX / "base-zero.ndjson"
@@ -40,7 +40,9 @@ def checks(path, good):
 
 
 async def main():
-    p = subprocess.run([BINARY, BASE, "2", "check"], capture_output=True, check=True)
+    p = await asyncio.to_thread(
+        subprocess.run, [BINARY, BASE, "2", "check"], capture_output=True, check=True
+    )
     require(json.loads(p.stdout)["status"] == "ready", "missing positive result")
     with TemporaryDirectory(dir="/tmp") as tmp:
         sock = Path(tmp) / "hl.sock"

@@ -72,3 +72,7 @@ python3 scripts/replay.py alpoge
 [Source URLs](site/data/sources.json) include the anonymized rational ABC solution from project 11. The script checks the uncompressed size, SHA-256 and expected record count. It times only the fresh worker process. The [post-packaging test](site/data/release-replay.jsonl) confirmed all three inputs with the same Apple Silicon worker digest as the original matched benchmark. Its single-run times are reported separately.
 
 See the [measurement guide](BENCHMARKS.md) for the protocols, hardware tests and limits.
+
+### Check the site
+
+`python3 scripts/check_site.py` verifies the committed experiment counts, checker hashes, trial order, timing ratios, local links and 32 field notes. To test browser behavior, install Playwright and Chromium in a development environment, serve the site as described above and run `node tests/site.mjs`. Set `BASE=https://hyperlean.dev` to check production. The test exercises 13 viewport widths, the benchmark controls, branch diagram, trace explorer and substitution proposals. WebGPU is tested if an adapter is available.
