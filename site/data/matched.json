@@ -1,0 +1,566 @@
+{
+  "cases": {
+    "alpoge": {
+      "sha256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+      "stockWall": 242.923,
+      "bytes": 2007093454,
+      "records": 131892,
+      "declarations": 135570,
+      "rows": [
+        {
+          "wallNs": 2432298459,
+          "exit": 0,
+          "peakRSS": 2555461632,
+          "message": "accepted 131892 declarations\n        2.42",
+          "cpu": [
+            [
+              "23.36",
+              "0.84"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 0,
+          "load": [
+            53.1728515625,
+            64.625,
+            62.40185546875
+          ]
+        },
+        {
+          "wallNs": 3258618417,
+          "exit": 0,
+          "peakRSS": 6133137408,
+          "message": "ok 135570 declarations, 0 cached, 0 failed in 2.11s",
+          "cpu": [
+            [
+              "24.31",
+              "1.07"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 1,
+          "load": [
+            53.1728515625,
+            64.625,
+            62.40185546875
+          ]
+        },
+        {
+          "wallNs": 14226006083,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":1322484083,\"prepared\":131892,\"records\":131892,\"status\":\"ready\",\"verifyNs\":12853636125}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 2163654656,
+          "cpu": [
+            [
+              "156.53",
+              "2.59"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 2,
+          "load": [
+            61.56689453125,
+            66.1748046875,
+            62.9619140625
+          ]
+        },
+        {
+          "wallNs": 2314747125,
+          "exit": 0,
+          "peakRSS": 2835693568,
+          "message": "accepted 131892 declarations\n        2.31",
+          "cpu": [
+            [
+              "23.87",
+              "0.82"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 3,
+          "load": [
+            77.87353515625,
+            69.37744140625,
+            64.14990234375
+          ]
+        },
+        {
+          "wallNs": 2255730250,
+          "exit": 0,
+          "peakRSS": 3062251520,
+          "message": "accepted 131892 declarations\n        2.25",
+          "cpu": [
+            [
+              "23.90",
+              "0.85"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 4,
+          "load": [
+            77.87353515625,
+            69.37744140625,
+            64.14990234375
+          ]
+        },
+        {
+          "wallNs": 14621882333,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":1405283416,\"prepared\":131892,\"records\":131892,\"status\":\"ready\",\"verifyNs\":13166325459}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 2184740864,
+          "cpu": [
+            [
+              "160.98",
+              "2.67"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 5,
+          "load": [
+            77.87353515625,
+            69.37744140625,
+            64.14990234375
+          ]
+        },
+        {
+          "wallNs": 3314367500,
+          "exit": 0,
+          "peakRSS": 6246481920,
+          "message": "ok 135570 declarations, 0 cached, 0 failed in 2.15s",
+          "cpu": [
+            [
+              "24.37",
+              "1.09"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 6,
+          "load": [
+            72.54248046875,
+            68.556640625,
+            63.94482421875
+          ]
+        },
+        {
+          "wallNs": 2314300750,
+          "exit": 0,
+          "peakRSS": 2599583744,
+          "message": "accepted 131892 declarations\n        2.31",
+          "cpu": [
+            [
+              "23.26",
+              "0.81"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 7,
+          "load": [
+            68.6552734375,
+            67.81689453125,
+            63.71044921875
+          ]
+        }
+      ]
+    },
+    "openai": {
+      "sha256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+      "stockWall": 396.878,
+      "bytes": 1673830557,
+      "records": 129923,
+      "declarations": 134819,
+      "rows": [
+        {
+          "wallNs": 3167921125,
+          "exit": 0,
+          "peakRSS": 5897830400,
+          "message": "ok 134819 declarations, 0 cached, 0 failed in 2.15s",
+          "cpu": [
+            [
+              "20.84",
+              "1.15"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 0,
+          "load": [
+            67.4814453125,
+            67.58740234375,
+            63.6533203125
+          ]
+        },
+        {
+          "wallNs": 16513976875,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":1174694000,\"prepared\":129923,\"records\":129923,\"status\":\"ready\",\"verifyNs\":15289861292}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 1920516096,
+          "cpu": [
+            [
+              "160.05",
+              "2.95"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 1,
+          "load": [
+            67.4814453125,
+            67.58740234375,
+            63.6533203125
+          ]
+        },
+        {
+          "wallNs": 2443076333,
+          "exit": 0,
+          "peakRSS": 2876424192,
+          "message": "accepted 129923 declarations\n        2.43",
+          "cpu": [
+            [
+              "21.90",
+              "0.83"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 2,
+          "load": [
+            67.01025390625,
+            67.41748046875,
+            63.68017578125
+          ]
+        },
+        {
+          "wallNs": 2298947417,
+          "exit": 0,
+          "peakRSS": 2417541120,
+          "message": "accepted 129923 declarations\n        2.29",
+          "cpu": [
+            [
+              "20.34",
+              "0.72"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 3,
+          "load": [
+            67.01025390625,
+            67.41748046875,
+            63.68017578125
+          ]
+        },
+        {
+          "wallNs": 2722621875,
+          "exit": 0,
+          "peakRSS": 2398339072,
+          "message": "accepted 129923 declarations\n        2.71",
+          "cpu": [
+            [
+              "22.07",
+              "0.88"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 4,
+          "load": [
+            66.20849609375,
+            67.244140625,
+            63.640625
+          ]
+        },
+        {
+          "wallNs": 2811462334,
+          "exit": 0,
+          "peakRSS": 2925641728,
+          "message": "accepted 129923 declarations\n        2.80",
+          "cpu": [
+            [
+              "22.77",
+              "0.95"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 5,
+          "load": [
+            66.20849609375,
+            67.244140625,
+            63.640625
+          ]
+        },
+        {
+          "wallNs": 18492237792,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":1389785625,\"prepared\":129923,\"records\":129923,\"status\":\"ready\",\"verifyNs\":17054935250}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 1895940096,
+          "cpu": [
+            [
+              "163.41",
+              "3.48"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 6,
+          "load": [
+            63.869140625,
+            66.74169921875,
+            63.484375
+          ]
+        },
+        {
+          "wallNs": 3423912250,
+          "exit": 0,
+          "peakRSS": 5831753728,
+          "message": "ok 134819 declarations, 0 cached, 0 failed in 2.36s",
+          "cpu": [
+            [
+              "21.12",
+              "1.16"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 7,
+          "load": [
+            74.58154296875,
+            68.681640625,
+            64.23681640625
+          ]
+        }
+      ]
+    },
+    "anthropic": {
+      "sha256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+      "stockWall": 1932.312,
+      "bytes": 4565488036,
+      "records": 190391,
+      "declarations": 194969,
+      "rows": [
+        {
+          "wallNs": 61780109959,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":3904569708,\"prepared\":190391,\"records\":190391,\"status\":\"ready\",\"verifyNs\":57794310375}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 4174774272,
+          "cpu": [
+            [
+              "526.47",
+              "10.66"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 0,
+          "load": [
+            69.48974609375,
+            67.7236328125,
+            63.9248046875
+          ]
+        },
+        {
+          "wallNs": 14904594167,
+          "exit": 0,
+          "peakRSS": 7134232576,
+          "message": "accepted 190391 declarations\n       14.89",
+          "cpu": [
+            [
+              "96.99",
+              "3.09"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 1,
+          "load": [
+            129.439453125,
+            83.41552734375,
+            69.92919921875
+          ]
+        },
+        {
+          "wallNs": 12250815333,
+          "exit": 0,
+          "peakRSS": 6796771328,
+          "message": "accepted 190391 declarations\n       12.24",
+          "cpu": [
+            [
+              "92.05",
+              "2.49"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 2,
+          "load": [
+            121.60400390625,
+            83.8681640625,
+            70.322265625
+          ]
+        },
+        {
+          "wallNs": 14263484333,
+          "exit": 0,
+          "peakRSS": 9394257920,
+          "message": "ok 194969 declarations, 0 cached, 0 failed in 11.65s",
+          "cpu": [
+            [
+              "78.86",
+              "2.71"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 3,
+          "load": [
+            104.1572265625,
+            81.91650390625,
+            69.86572265625
+          ]
+        },
+        {
+          "wallNs": 13088155417,
+          "exit": 0,
+          "peakRSS": 9258532864,
+          "message": "ok 194969 declarations, 0 cached, 0 failed in 10.79s",
+          "cpu": [
+            [
+              "76.64",
+              "2.42"
+            ]
+          ],
+          "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714",
+          "settings": {},
+          "label": "nano-lean",
+          "threads": 14,
+          "order": 4,
+          "load": [
+            94.34130859375,
+            80.55078125,
+            69.52197265625
+          ]
+        },
+        {
+          "wallNs": 15164251959,
+          "exit": 0,
+          "peakRSS": 6792986624,
+          "message": "accepted 190391 declarations\n       15.16",
+          "cpu": [
+            [
+              "95.16",
+              "2.89"
+            ]
+          ],
+          "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+          "settings": {},
+          "label": "slean",
+          "threads": 14,
+          "order": 5,
+          "load": [
+            79.0751953125,
+            77.83349609375,
+            68.7431640625
+          ]
+        },
+        {
+          "wallNs": 13184224125,
+          "exit": 0,
+          "peakRSS": 7067631616,
+          "message": "accepted 190391 declarations\n       13.18",
+          "cpu": [
+            [
+              "94.42",
+              "2.82"
+            ]
+          ],
+          "binary": "273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e",
+          "settings": {
+            "SLEAN_NBE_SESSION": "19"
+          },
+          "label": "slean PGO",
+          "threads": 14,
+          "order": 6,
+          "load": [
+            110.83740234375,
+            84.7158203125,
+            71.345703125
+          ]
+        },
+        {
+          "wallNs": 68554115209,
+          "exit": 0,
+          "message": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":3994492791,\"prepared\":190391,\"records\":190391,\"status\":\"ready\",\"verifyNs\":64482474875}",
+          "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+          "peakRSS": 4172218368,
+          "cpu": [
+            [
+              "535.94",
+              "11.83"
+            ]
+          ],
+          "label": "HyperLean",
+          "threads": 14,
+          "order": 7,
+          "load": [
+            98.8740234375,
+            83.38232421875,
+            71.10498046875
+          ]
+        }
+      ]
+    }
+  },
+  "conditions": "M4 Max, 14 workers requested, fresh processes, one timed program at a time. Warm filesystem. Other background jobs may be active. Single-thread stock times are from earlier matching releases. Inputs hashed outside timed interval."
+}

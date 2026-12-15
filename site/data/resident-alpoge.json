@@ -1,0 +1,62 @@
+{
+  "agents": 32,
+  "controls": {
+    "unknown": false,
+    "unbound": false,
+    "new": true,
+    "other-agent": true,
+    "parent-unchanged": false,
+    "duplicate": false,
+    "bad": false,
+    "survived": true,
+    "release": true,
+    "stale": false,
+    "bad-bytes": false,
+    "no-proof": false
+  },
+  "sharedSameRequest": 31,
+  "singleFlightChecks": 1,
+  "distinctRequests": 1024,
+  "refused": [
+    259,
+    781
+  ],
+  "socketBatchNs": 96557584,
+  "checksPerSecond": 10605.070648826508,
+  "resident": {
+    "handle": 0,
+    "ok": true,
+    "parseIndexNs": 1685914291,
+    "prepared": 131892,
+    "records": 131892,
+    "status": "ready",
+    "verifyNs": 15965598917
+  },
+  "source": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+  "workerHash": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+  "workerThreads": 14,
+  "setupNs": 18517981500,
+  "stock": {
+    "accepted": true,
+    "checks": [
+      {
+        "replayNs": 203733695333,
+        "route": "ordered"
+      }
+    ],
+    "declarations": 135570,
+    "file": "alpoge",
+    "lean": "4.36.0",
+    "parseNs": 37995634458,
+    "policyNs": 16399500,
+    "bytes": 2007093454,
+    "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+    "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+    "engine": "stock",
+    "exit": 0,
+    "wall": 242.923
+  },
+  "setupVsStock": 13.118222415331822,
+  "withExitNs": 18764163958,
+  "peakRSS": 2176909312
+}

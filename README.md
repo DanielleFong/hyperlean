@@ -34,3 +34,27 @@ Install the Lean version in `lean-toolchain`, Python 3.12+, curl and a C toolcha
 ## Scope
 
 The semantic claims in `HyperLean/Sound.lean` depend on ConLeche's explicit set-theory interface. They concern accepted declarations and do not certify the transport, binary parser, compiler or an entire alternate C++ kernel. For exact compatibility use the stock Lean kernel. Report inconclusive results separately from mathematical refutations.
+
+## Measurements
+
+The [interactive explorer](https://hyperlean.dev/compare/) and [raw trial data](site/data/matched.json) cover three complete, unchanged proof exports. The four new configurations launched twice in opposite orders on an M4 Max, with 14 workers requested. Stock was an earlier one-thread run of Lean 4.36.0 ordered verification. File-system caches were warm and the host was shared. The observed process ratios include input handling, algorithms, and parallelism. They are not a per-core comparison.
+
+| Complete export | Declarations | Earlier stock | HyperLean | Stock / HyperLean | Fastest peer in the series |
+|---|---:|---:|---:|---:|---:|
+| OpenAI four-sphere | 134,819 | 396.88 s | 17.50 s | 22.7× | slean, 2.51 s |
+| Anthropic four-sphere | 194,969 | 1,932.31 s | 65.17 s | 29.7× | Nano-Lean, 13.68 s |
+| Alpöge ABC | 135,570 | 242.92 s | 14.42 s | 16.8× | slean with local PGO, 2.29 s |
+
+Earlier HyperLean trials on ABC took 27.87 and 36.53 seconds. Stock and alternative checkers also disagreed on the encoding of a contracted recursive index. See the [cross-checker control](site/data/recursor-check.json) and [original example](examples/Bare.lean). No false theorem was demonstrated. The general soundness of the experimental C++ modifications remains open.
+
+The [32 technique notes](https://hyperlean.dev/methods/) distinguish experiments from shipped features. The device lab checks proposed substitutions. [Source and limitations](device/README.md). The [research archive](experiments/README.md) includes the four-action reduction policy, force model, CUDA trials and alternate scheduler. The benchmark snapshot predates the standalone packaging. The release broker uses a portable private file copy for session startup.
+
+## Distribution and attribution
+
+Apple Silicon and Linux x86-64 were tested on native CPUs. Intel macOS was checked under Rosetta and Linux ARM64 under QEMU user emulation. These are research binaries, without Apple notarization. No performance numbers from emulation appear in the benchmark table. The source package does not include third-party competitor binaries or private development corpora.
+
+The verified engine comes from [ConLeche](https://github.com/leanprover/con-leche). The project uses [Lean 4](https://github.com/leanprover/lean4). Their notices are retained under notices/. The comparison set follows [Lean Kernel Arena](https://arena.lean-lang.org/). Local wall times are distinct from the Arena's instruction-based scores. No sponsorship or endorsement by the benchmarked projects is implied.
+
+## Website
+
+The static site lives in site/. Preview with `python3 -m http.server 8977 --directory site`. Run `python3 scripts/guide.py` to rebuild the field guide. The included ci/build.yml is a reference build matrix. It is not active on this repository.

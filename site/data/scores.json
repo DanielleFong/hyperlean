@@ -1,0 +1,65 @@
+{
+  "openai": {
+    "seconds": {
+      "slean": 2.510784646,
+      "slean PGO": 2.6272693335,
+      "nano-lean": 3.2959166875,
+      "HyperLean": 17.5031073335
+    },
+    "stock": 396.878,
+    "leaner": 384.911348584,
+    "againstStock": 22.674716691041308,
+    "againstLeanerObserved": 21.991029435516314,
+    "fastest": "slean",
+    "fastestAdvantage": 6.97117029187855,
+    "firstRuns": [
+      31.166536833,
+      33.038177584
+    ],
+    "residentSetup": 17.863004334,
+    "residentRate": 9824.391402218404,
+    "cppShadowWall": 60.994678875
+  },
+  "anthropic": {
+    "seconds": {
+      "slean": 13.707533646,
+      "slean PGO": 14.044409146,
+      "nano-lean": 13.675819875,
+      "HyperLean": 65.167112584
+    },
+    "stock": 1932.312,
+    "leaner": 1523.803377333,
+    "againstStock": 29.651643649383146,
+    "againstLeanerObserved": 23.38301202725266,
+    "fastest": "nano-lean",
+    "fastestAdvantage": 4.765133877138024,
+    "firstRuns": [
+      98.086601042,
+      102.762156958
+    ],
+    "residentSetup": 51.6575065,
+    "residentRate": 10352.540814791064,
+    "cppShadowWall": 205.065563
+  },
+  "alpoge": {
+    "seconds": {
+      "slean": 2.3732996045,
+      "slean PGO": 2.2852386875,
+      "nano-lean": 3.2864929585,
+      "HyperLean": 14.423944208
+    },
+    "stock": 242.923,
+    "leaner": 317.91055125,
+    "againstStock": 16.841648615450605,
+    "againstLeanerObserved": 22.040472887691582,
+    "fastest": "slean PGO",
+    "fastestAdvantage": 6.311788911546684,
+    "firstRuns": [
+      27.86949925,
+      36.530562333
+    ],
+    "residentSetup": 18.5179815,
+    "residentRate": 10605.070648826508,
+    "cppShadowWall": 33.86122225
+  }
+}

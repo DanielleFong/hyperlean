@@ -1,0 +1,197 @@
+{
+  "roots": 36,
+  "axioms": {
+    "Megacook.LeanSquared.KernelProof.ForceLoop.initial_valid": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.Stable.refl": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.Stable.trans": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.Post.prepend": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.simulate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.Reaches.size": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.own_locals_free": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.unchanged": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.during_force": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.throw_no_publish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.returned_slot": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.recursive_force": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.second_demand": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.loop_length": [],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.loop_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.loop_exception": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.loop_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.loop_store": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.LeanSquared.KernelProof.ForceLoop.nested_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.ProofGate.Semantics.Force.return_sim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.ProofGate.Semantics.Force.validated_force": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.ProofGate.Semantics.Force.force_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Megacook.ProofGate.Semantics.Force.loop_shared": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.from_pool": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.twin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.push": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.batch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.propose_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.fragment_origin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.forked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Valid.model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.ask_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.Authorized.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HyperLean.session_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "mutation": "HyperLean.session_sound",
+  "inputs": {
+    "LeanSquared/KernelProof/ForceLoop.lean": "92d997d02b1db764f34725abed6e356e3d54ab20eb0fa37aba2a5c159cbb480e",
+    "hyperlean/force/Graded.lean": "856a3702d38f6ca96c9d4d73d7d9b3d7440a4de2feb679902acd9580dfec164c",
+    "hyperlean/HyperLean/Sound.lean": "da8e467060dd27cb125e4123d3c41434c773baa23799cf6bafe48ffb23d5a6bb",
+    "hyperlean/HyperLean/Session.lean": "00823d5b7bb77de3720843eca5fa80d2d3ede0666c7d2b4f6bcaa5366b971237",
+    "hyperlean/HyperLean/Cache.lean": "5c89a361682d7b386ee9bd278f4665368a191ec5cd714f5dc2589c49edf2bca6",
+    "hyperlean/Main.lean": "427c7486feb8feb8a74b41a7f75454c6090a51f473a65ed89ad8ceeb91995841"
+  },
+  "files": {
+    "session.ndjson": {
+      "bytes": 574704837,
+      "sha256": "f226d4db0374cc8864d62be83490098cb5004eb8fc66946ae4d2daa43097cce4"
+    },
+    "session-corrupt.ndjson": {
+      "bytes": 574704837,
+      "sha256": "153bdefee32e0cdf74277db9d7671678afd686c2ccfbc1fa5e747289f32493b4"
+    },
+    "session.ndjson.gz": {
+      "bytes": 96539194,
+      "sha256": "6fbe502a3da29cf85b75b7d88fe5aea0761c829bbdb4b703e8a43f5d3a964e3d"
+    }
+  },
+  "session": {
+    "worker": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+    "exit": 0,
+    "handle": 0,
+    "ok": true,
+    "parseIndexNs": 514361292,
+    "prepared": 34599,
+    "records": 34598,
+    "status": "ready",
+    "verifyNs": 3890791833
+  },
+  "session-corrupt": {
+    "worker": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+    "exit": 1,
+    "elapsedNs": 0,
+    "handle": 0,
+    "ok": false,
+    "status": "refused"
+  }
+}

@@ -1,0 +1,1065 @@
+{
+  "openai": {
+    "theorems": 104525,
+    "prefixPattern": "^(?:_private\\.)?OAI\\.",
+    "prefixMatches": 42471,
+    "release": {
+      "accepted": true,
+      "checks": [
+        {
+          "replayNs": 363972148500,
+          "route": "ordered"
+        }
+      ],
+      "declarations": 134819,
+      "file": "openai",
+      "lean": "4.36.0",
+      "parseNs": 31862522542,
+      "policyNs": 18426166,
+      "bytes": 1673830557,
+      "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+      "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+      "engine": "stock",
+      "exit": 0,
+      "wall": 396.878,
+      "cpuSeconds": 391.34,
+      "rssBytes": 3018997760,
+      "instructions": 3576036373808
+    },
+    "flat": {
+      "accepted": true,
+      "checks": [
+        {
+          "replayNs": 396963161875,
+          "route": "ordered"
+        }
+      ],
+      "declarations": 134819,
+      "file": "openai",
+      "lean": "4.36.0",
+      "parseNs": 33093217375,
+      "policyNs": 22238709,
+      "bytes": 1673830557,
+      "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+      "binarySHA256": "6ecc803bf590a7328780c64026733b9800e25e4f93b66bd3109a67edc48bd1db",
+      "engine": "flat",
+      "exit": 0,
+      "wall": 430.973,
+      "cpuSeconds": 409.41,
+      "rssBytes": 3279847424,
+      "instructions": 3635757765303
+    },
+    "learned": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 515761111750,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 134819,
+        "file": "openai",
+        "lean": "4.36.0",
+        "parseNs": 31043056334,
+        "policyNs": 15280125,
+        "bytes": 1673830557,
+        "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+        "binarySHA256": "7ede06cbbf62340ae445e534f29760d46ee53c74f057cf2e35e8fad57e4df3a7",
+        "engine": "learned",
+        "exit": 0,
+        "wall": 548.04,
+        "cpuSeconds": 502.73,
+        "rssBytes": 2997026816,
+        "instructions": 3877194132944
+      },
+      "policySHA256": "857689c734c841cc086a6003779db3ffc00f6074d7c167b24b29a354ce438cc6",
+      "traceSHA256": "860a1bd8f870c9e3a4f525048dcd57357d15dac5c4361bb4185fd22ab1c0078d",
+      "theorems": 104525,
+      "routed": 80258,
+      "actions": [
+        14686,
+        65572,
+        0,
+        0
+      ],
+      "cleanRetries": 206,
+      "discardedNs": 45508962378,
+      "retriesByAction": [
+        5,
+        201,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 36611,
+      "prefixMatchActions": [
+        4250,
+        32361,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 202
+    },
+    "wide-flat": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 525818679708,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 134819,
+        "file": "openai",
+        "lean": "4.36.0",
+        "parseNs": 39914294750,
+        "policyNs": 25594083,
+        "bytes": 1673830557,
+        "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+        "binarySHA256": "60bee3100bfe5dda4f8100d32583dfc237afb78b0452b3d673c541d68d75adff",
+        "engine": "wide-flat",
+        "exit": 0,
+        "wall": 568.088,
+        "cpuSeconds": 492.25,
+        "rssBytes": 2987819008,
+        "instructions": 3943186632497
+      },
+      "policySHA256": "ae6022e9226ff547942de96ec8159e953e075d940c3292cbba544f994465c913",
+      "traceSHA256": "112dc4465a01feb6ceff85d41ea4dd4296d0adc1a212f11aac0e986fff8ad46e",
+      "theorems": 104525,
+      "routed": 80258,
+      "actions": [
+        1826,
+        78432,
+        0,
+        0
+      ],
+      "cleanRetries": 209,
+      "discardedNs": 42975862572,
+      "retriesByAction": [
+        2,
+        207,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 36611,
+      "prefixMatchActions": [
+        813,
+        35798,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 205
+    },
+    "counterChangesBeforeDispatch": 5,
+    "changedActions": 15222,
+    "counterfactual": {
+      "csvSHA256": "ddea9ee54ca8a607f90988cb067c4e61cd08cc4518347132cfaac9ccc605d0e1",
+      "theoremRows": 60000,
+      "fourWay": 958,
+      "matchingProjectNames": 341,
+      "exhaustedByAction": [
+        0,
+        14,
+        307,
+        304
+      ]
+    },
+    "transfer": {
+      "source": "openai",
+      "throughRow": 60000,
+      "uniqueEligibleSampled": 270,
+      "historyHits": 19,
+      "otherFitOrValidationExcluded": 4,
+      "historyElseStock": {
+        "rows": 270,
+        "counts": [
+          268,
+          2,
+          0,
+          0
+        ],
+        "stock": 133855613,
+        "saved": 1127,
+        "weightedSaved": 29666,
+        "bestOfFour": 8521885,
+        "retries": 0
+      },
+      "novel": {
+        "regularSample": {
+          "giant": {
+            "rows": 95,
+            "counts": [
+              28,
+              67,
+              0,
+              0
+            ],
+            "stock": 3148903,
+            "saved": 43800,
+            "weightedSaved": 2803200,
+            "bestOfFour": 183383,
+            "retries": 0
+          },
+          "wide": {
+            "rows": 95,
+            "counts": [
+              0,
+              95,
+              0,
+              0
+            ],
+            "stock": 3148903,
+            "saved": 118511,
+            "weightedSaved": 7584704,
+            "bestOfFour": 183383,
+            "retries": 0
+          },
+          "pilot": {
+            "rows": 95,
+            "counts": [
+              15,
+              80,
+              0,
+              0
+            ],
+            "stock": 3148903,
+            "saved": 145632,
+            "weightedSaved": 9320448,
+            "bestOfFour": 183383,
+            "retries": 0
+          },
+          "fields": {
+            "rows": 95,
+            "counts": [
+              0,
+              95,
+              0,
+              0
+            ],
+            "stock": 3148903,
+            "saved": 118511,
+            "weightedSaved": 7584704,
+            "bestOfFour": 183383,
+            "retries": 0
+          },
+          "unfold": {
+            "rows": 95,
+            "counts": [
+              0,
+              0,
+              95,
+              0
+            ],
+            "stock": 3148903,
+            "saved": -12925958,
+            "weightedSaved": -827261312,
+            "bestOfFour": 183383,
+            "retries": 8
+          },
+          "both": {
+            "rows": 95,
+            "counts": [
+              0,
+              0,
+              0,
+              95
+            ],
+            "stock": 3148903,
+            "saved": -12424532,
+            "weightedSaved": -795170048,
+            "bestOfFour": 183383,
+            "retries": 8
+          }
+        },
+        "expensive": {
+          "giant": {
+            "rows": 152,
+            "counts": [
+              86,
+              66,
+              0,
+              0
+            ],
+            "stock": 128494446,
+            "saved": -6347697,
+            "weightedSaved": -6347697,
+            "bestOfFour": 8336378,
+            "retries": 3
+          },
+          "wide": {
+            "rows": 152,
+            "counts": [
+              0,
+              152,
+              0,
+              0
+            ],
+            "stock": 128494446,
+            "saved": -24635580,
+            "weightedSaved": -24635580,
+            "bestOfFour": 8336378,
+            "retries": 14
+          },
+          "pilot": {
+            "rows": 152,
+            "counts": [
+              18,
+              134,
+              0,
+              0
+            ],
+            "stock": 128494446,
+            "saved": -25234107,
+            "weightedSaved": -25234107,
+            "bestOfFour": 8336378,
+            "retries": 14
+          },
+          "fields": {
+            "rows": 152,
+            "counts": [
+              0,
+              152,
+              0,
+              0
+            ],
+            "stock": 128494446,
+            "saved": -24635580,
+            "weightedSaved": -24635580,
+            "bestOfFour": 8336378,
+            "retries": 14
+          },
+          "unfold": {
+            "rows": 152,
+            "counts": [
+              0,
+              0,
+              152,
+              0
+            ],
+            "stock": 128494446,
+            "saved": -210858269,
+            "weightedSaved": -210858269,
+            "bestOfFour": 8336378,
+            "retries": 138
+          },
+          "both": {
+            "rows": 152,
+            "counts": [
+              0,
+              0,
+              0,
+              152
+            ],
+            "stock": 128494446,
+            "saved": -203957926,
+            "weightedSaved": -203957926,
+            "bestOfFour": 8336378,
+            "retries": 138
+          }
+        }
+      }
+    }
+  },
+  "alpoge": {
+    "theorems": 107609,
+    "prefixPattern": "^(?:[wv][0-9]{6}\\.|_private\\.[PQ]\\.M[0-9]{5}\\.)",
+    "prefixMatches": 39211,
+    "release": {
+      "accepted": true,
+      "checks": [
+        {
+          "replayNs": 203733695333,
+          "route": "ordered"
+        }
+      ],
+      "declarations": 135570,
+      "file": "alpoge",
+      "lean": "4.36.0",
+      "parseNs": 37995634458,
+      "policyNs": 16399500,
+      "bytes": 2007093454,
+      "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+      "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+      "engine": "stock",
+      "exit": 0,
+      "wall": 242.923,
+      "cpuSeconds": 240.66,
+      "rssBytes": 3415031808,
+      "instructions": 2592269904251
+    },
+    "flat": {
+      "accepted": true,
+      "checks": [
+        {
+          "replayNs": 248899653416,
+          "route": "ordered"
+        }
+      ],
+      "declarations": 135570,
+      "file": "alpoge",
+      "lean": "4.36.0",
+      "parseNs": 42475616333,
+      "policyNs": 46802125,
+      "bytes": 2007093454,
+      "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+      "binarySHA256": "6ecc803bf590a7328780c64026733b9800e25e4f93b66bd3109a67edc48bd1db",
+      "engine": "flat",
+      "exit": 0,
+      "wall": 292.387,
+      "cpuSeconds": 273.65,
+      "rssBytes": 3458269184,
+      "instructions": 2629416411826
+    },
+    "learned": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 237361098208,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 135570,
+        "file": "alpoge",
+        "lean": "4.36.0",
+        "parseNs": 37145225542,
+        "policyNs": 19279292,
+        "bytes": 2007093454,
+        "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+        "binarySHA256": "7ede06cbbf62340ae445e534f29760d46ee53c74f057cf2e35e8fad57e4df3a7",
+        "engine": "learned",
+        "exit": 0,
+        "wall": 275.555,
+        "cpuSeconds": 259.97,
+        "rssBytes": 3413688320,
+        "instructions": 2465705849330
+      },
+      "policySHA256": "857689c734c841cc086a6003779db3ffc00f6074d7c167b24b29a354ce438cc6",
+      "traceSHA256": "3eb1c1f42a35f65d83dfcb2a7d9b641d89a29f8add4801fa264005d4b53c989b",
+      "theorems": 107609,
+      "routed": 83009,
+      "actions": [
+        18078,
+        64931,
+        0,
+        0
+      ],
+      "cleanRetries": 6,
+      "discardedNs": 1279195041,
+      "retriesByAction": [
+        2,
+        4,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 34480,
+      "prefixMatchActions": [
+        6723,
+        27757,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 2
+    },
+    "wide-flat": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 279910131042,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 135570,
+        "file": "alpoge",
+        "lean": "4.36.0",
+        "parseNs": 45900342041,
+        "policyNs": 22576959,
+        "bytes": 2007093454,
+        "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+        "binarySHA256": "60bee3100bfe5dda4f8100d32583dfc237afb78b0452b3d673c541d68d75adff",
+        "engine": "wide-flat",
+        "exit": 0,
+        "wall": 328.454,
+        "cpuSeconds": 274.09,
+        "rssBytes": 3391094784,
+        "instructions": 2500732154564
+      },
+      "policySHA256": "ae6022e9226ff547942de96ec8159e953e075d940c3292cbba544f994465c913",
+      "traceSHA256": "036bafee22c6f0c62ed54416967d8e00050791cdfa9d00e53e8ebb88e95303d1",
+      "theorems": 107609,
+      "routed": 83009,
+      "actions": [
+        1944,
+        81065,
+        0,
+        0
+      ],
+      "cleanRetries": 6,
+      "discardedNs": 1199180334,
+      "retriesByAction": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 34480,
+      "prefixMatchActions": [
+        767,
+        33713,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 2
+    },
+    "counterChangesBeforeDispatch": 5,
+    "changedActions": 18382,
+    "counterfactual": {
+      "csvSHA256": "018b5366fc04c61f876a6e1ec81694b198fd3a8009dd113bb6afe5671a312bf3",
+      "theoremRows": 60000,
+      "fourWay": 1200,
+      "matchingProjectNames": 542,
+      "exhaustedByAction": [
+        0,
+        5,
+        470,
+        462
+      ]
+    },
+    "transfer": {
+      "source": "alpoge",
+      "throughRow": 60000,
+      "uniqueEligibleSampled": 546,
+      "historyHits": 10,
+      "otherFitOrValidationExcluded": 1,
+      "historyElseStock": {
+        "rows": 546,
+        "counts": [
+          544,
+          2,
+          0,
+          0
+        ],
+        "stock": 235880735,
+        "saved": 651,
+        "weightedSaved": 41664,
+        "bestOfFour": 16088392,
+        "retries": 0
+      },
+      "novel": {
+        "regularSample": {
+          "giant": {
+            "rows": 113,
+            "counts": [
+              22,
+              91,
+              0,
+              0
+            ],
+            "stock": 5019612,
+            "saved": 8528,
+            "weightedSaved": 545792,
+            "bestOfFour": 36642,
+            "retries": 0
+          },
+          "wide": {
+            "rows": 113,
+            "counts": [
+              1,
+              112,
+              0,
+              0
+            ],
+            "stock": 5019612,
+            "saved": -29573,
+            "weightedSaved": -1892672,
+            "bestOfFour": 36642,
+            "retries": 0
+          },
+          "pilot": {
+            "rows": 113,
+            "counts": [
+              31,
+              82,
+              0,
+              0
+            ],
+            "stock": 5019612,
+            "saved": -21378,
+            "weightedSaved": -1368192,
+            "bestOfFour": 36642,
+            "retries": 0
+          },
+          "fields": {
+            "rows": 113,
+            "counts": [
+              0,
+              113,
+              0,
+              0
+            ],
+            "stock": 5019612,
+            "saved": -27614,
+            "weightedSaved": -1767296,
+            "bestOfFour": 36642,
+            "retries": 0
+          },
+          "unfold": {
+            "rows": 113,
+            "counts": [
+              0,
+              0,
+              113,
+              0
+            ],
+            "stock": 5019612,
+            "saved": -33973771,
+            "weightedSaved": -2174321344,
+            "bestOfFour": 36642,
+            "retries": 13
+          },
+          "both": {
+            "rows": 113,
+            "counts": [
+              0,
+              0,
+              0,
+              113
+            ],
+            "stock": 5019612,
+            "saved": -31091549,
+            "weightedSaved": -1989859136,
+            "bestOfFour": 36642,
+            "retries": 11
+          }
+        },
+        "expensive": {
+          "giant": {
+            "rows": 422,
+            "counts": [
+              68,
+              354,
+              0,
+              0
+            ],
+            "stock": 230771739,
+            "saved": -1874098,
+            "weightedSaved": -1874098,
+            "bestOfFour": 16051099,
+            "retries": 1
+          },
+          "wide": {
+            "rows": 422,
+            "counts": [
+              0,
+              422,
+              0,
+              0
+            ],
+            "stock": 230771739,
+            "saved": -6061750,
+            "weightedSaved": -6061750,
+            "bestOfFour": 16051099,
+            "retries": 2
+          },
+          "pilot": {
+            "rows": 422,
+            "counts": [
+              37,
+              385,
+              0,
+              0
+            ],
+            "stock": 230771739,
+            "saved": -338300,
+            "weightedSaved": -338300,
+            "bestOfFour": 16051099,
+            "retries": 0
+          },
+          "fields": {
+            "rows": 422,
+            "counts": [
+              0,
+              422,
+              0,
+              0
+            ],
+            "stock": 230771739,
+            "saved": -6061750,
+            "weightedSaved": -6061750,
+            "bestOfFour": 16051099,
+            "retries": 2
+          },
+          "unfold": {
+            "rows": 422,
+            "counts": [
+              0,
+              0,
+              422,
+              0
+            ],
+            "stock": 230771739,
+            "saved": -672215332,
+            "weightedSaved": -672215332,
+            "bestOfFour": 16051099,
+            "retries": 350
+          },
+          "both": {
+            "rows": 422,
+            "counts": [
+              0,
+              0,
+              0,
+              422
+            ],
+            "stock": 230771739,
+            "saved": -669760580,
+            "weightedSaved": -669760580,
+            "bestOfFour": 16051099,
+            "retries": 350
+          }
+        }
+      }
+    }
+  },
+  "anthropic": {
+    "theorems": 158393,
+    "prefixPattern": "^(?:_private\\.)?(?:MonopoleEquations|ClassicalDifferentialTopology|FourManifoldQuotient)\\.",
+    "prefixMatches": 81349,
+    "release": {
+      "accepted": true,
+      "checks": [
+        {
+          "replayNs": 1842736959750,
+          "route": "ordered"
+        }
+      ],
+      "declarations": 194969,
+      "file": "anthropic",
+      "lean": "4.36.0",
+      "parseNs": 86805250542,
+      "policyNs": 32622083,
+      "bytes": 4565488036,
+      "inputSHA256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+      "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+      "engine": "stock",
+      "exit": 0,
+      "wall": 1932.312,
+      "cpuSeconds": 1793.14,
+      "rssBytes": 7009615872,
+      "instructions": 12734026004957
+    },
+    "learned": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 2356164899208,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 194969,
+        "file": "anthropic",
+        "lean": "4.36.0",
+        "parseNs": 86251198166,
+        "policyNs": 32751334,
+        "bytes": 4565488036,
+        "inputSHA256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+        "binarySHA256": "7ede06cbbf62340ae445e534f29760d46ee53c74f057cf2e35e8fad57e4df3a7",
+        "engine": "learned",
+        "exit": 0,
+        "wall": 2444.459,
+        "cpuSeconds": 2103.15,
+        "rssBytes": 7010779136,
+        "instructions": 14132368894812
+      },
+      "policySHA256": "857689c734c841cc086a6003779db3ffc00f6074d7c167b24b29a354ce438cc6",
+      "traceSHA256": "35ef860a82d077cc9d3b4322eecf9887d28cf321c99d633e91f419a78a8e692c",
+      "theorems": 158393,
+      "routed": 126019,
+      "actions": [
+        15913,
+        110106,
+        0,
+        0
+      ],
+      "cleanRetries": 1311,
+      "discardedNs": 322638668497,
+      "retriesByAction": [
+        22,
+        1289,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 69377,
+      "prefixMatchActions": [
+        3910,
+        65467,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 1305
+    },
+    "wide-flat": {
+      "shadow": {
+        "accepted": true,
+        "checks": [
+          {
+            "replayNs": 2110764397916,
+            "route": "ordered"
+          }
+        ],
+        "declarations": 194969,
+        "file": "anthropic",
+        "lean": "4.36.0",
+        "parseNs": 94133699250,
+        "policyNs": 34229417,
+        "bytes": 4565488036,
+        "inputSHA256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+        "binarySHA256": "60bee3100bfe5dda4f8100d32583dfc237afb78b0452b3d673c541d68d75adff",
+        "engine": "wide-flat",
+        "exit": 0,
+        "wall": 2206.86,
+        "cpuSeconds": 1880.51,
+        "rssBytes": 6976274432,
+        "instructions": 14355046316547
+      },
+      "policySHA256": "ae6022e9226ff547942de96ec8159e953e075d940c3292cbba544f994465c913",
+      "traceSHA256": "29c541502f43bd00602a7ea6c091680cf65ae2589447534769b1a82abe7bd11b",
+      "theorems": 158393,
+      "routed": 126019,
+      "actions": [
+        1694,
+        124325,
+        0,
+        0
+      ],
+      "cleanRetries": 1271,
+      "discardedNs": 271064539259,
+      "retriesByAction": [
+        0,
+        1271,
+        0,
+        0
+      ],
+      "eligiblePrefixMatches": 69377,
+      "prefixMatchActions": [
+        586,
+        68791,
+        0,
+        0
+      ],
+      "prefixMatchRetries": 1265
+    },
+    "counterChangesBeforeDispatch": 5,
+    "changedActions": 16697,
+    "counterfactual": {
+      "csvSHA256": "0bc93c76bc0545afc491842d3d4dd6efea3eb2e2bc8830a12676e55ec5c4f2ff",
+      "theoremRows": 60000,
+      "fourWay": 1815,
+      "matchingProjectNames": 1056,
+      "exhaustedByAction": [
+        0,
+        99,
+        1113,
+        1100
+      ]
+    },
+    "transfer": {
+      "source": "anthropic",
+      "throughRow": 60000,
+      "uniqueEligibleSampled": 1789,
+      "historyHits": 394,
+      "otherFitOrValidationExcluded": 4,
+      "historyElseStock": {
+        "rows": 1789,
+        "counts": [
+          1717,
+          64,
+          7,
+          1
+        ],
+        "stock": 1107522667,
+        "saved": 1360582,
+        "weightedSaved": 14519707,
+        "bestOfFour": 57352005,
+        "retries": 0
+      },
+      "novel": {
+        "regularSample": {
+          "giant": {
+            "rows": 277,
+            "counts": [
+              51,
+              226,
+              0,
+              0
+            ],
+            "stock": 11018414,
+            "saved": 301386,
+            "weightedSaved": 19288704,
+            "bestOfFour": 638297,
+            "retries": 0
+          },
+          "wide": {
+            "rows": 277,
+            "counts": [
+              4,
+              273,
+              0,
+              0
+            ],
+            "stock": 11018414,
+            "saved": 303664,
+            "weightedSaved": 19434496,
+            "bestOfFour": 638297,
+            "retries": 0
+          },
+          "pilot": {
+            "rows": 277,
+            "counts": [
+              44,
+              233,
+              0,
+              0
+            ],
+            "stock": 11018414,
+            "saved": 301745,
+            "weightedSaved": 19311680,
+            "bestOfFour": 638297,
+            "retries": 0
+          },
+          "fields": {
+            "rows": 277,
+            "counts": [
+              0,
+              277,
+              0,
+              0
+            ],
+            "stock": 11018414,
+            "saved": 303704,
+            "weightedSaved": 19437056,
+            "bestOfFour": 638297,
+            "retries": 0
+          },
+          "unfold": {
+            "rows": 277,
+            "counts": [
+              0,
+              0,
+              277,
+              0
+            ],
+            "stock": 11018414,
+            "saved": -63430332,
+            "weightedSaved": -4059541248,
+            "bestOfFour": 638297,
+            "retries": 38
+          },
+          "both": {
+            "rows": 277,
+            "counts": [
+              0,
+              0,
+              0,
+              277
+            ],
+            "stock": 11018414,
+            "saved": -56497325,
+            "weightedSaved": -3615828800,
+            "bestOfFour": 638297,
+            "retries": 37
+          }
+        },
+        "expensive": {
+          "giant": {
+            "rows": 1114,
+            "counts": [
+              708,
+              406,
+              0,
+              0
+            ],
+            "stock": 1062862987,
+            "saved": 5419030,
+            "weightedSaved": 5419030,
+            "bestOfFour": 55340346,
+            "retries": 4
+          },
+          "wide": {
+            "rows": 1114,
+            "counts": [
+              9,
+              1105,
+              0,
+              0
+            ],
+            "stock": 1062862987,
+            "saved": -126385606,
+            "weightedSaved": -126385606,
+            "bestOfFour": 55340346,
+            "retries": 95
+          },
+          "pilot": {
+            "rows": 1114,
+            "counts": [
+              20,
+              1094,
+              0,
+              0
+            ],
+            "stock": 1062862987,
+            "saved": -127701672,
+            "weightedSaved": -127701672,
+            "bestOfFour": 55340346,
+            "retries": 96
+          },
+          "fields": {
+            "rows": 1114,
+            "counts": [
+              0,
+              1114,
+              0,
+              0
+            ],
+            "stock": 1062862987,
+            "saved": -127622577,
+            "weightedSaved": -127622577,
+            "bestOfFour": 55340346,
+            "retries": 96
+          },
+          "unfold": {
+            "rows": 1114,
+            "counts": [
+              0,
+              0,
+              1114,
+              0
+            ],
+            "stock": 1062862987,
+            "saved": -1492395836,
+            "weightedSaved": -1492395836,
+            "bestOfFour": 55340346,
+            "retries": 1034
+          },
+          "both": {
+            "rows": 1114,
+            "counts": [
+              0,
+              0,
+              0,
+              1114
+            ],
+            "stock": 1062862987,
+            "saved": -1452502748,
+            "weightedSaved": -1452502748,
+            "bestOfFour": 55340346,
+            "retries": 1025
+          }
+        }
+      }
+    }
+  }
+}

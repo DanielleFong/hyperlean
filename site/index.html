@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperLean — Shared proof checking for Lean 4</title>
+<meta name="description" content="Verify a Lean 4 environment once and share it across a swarm of agents. Explore full-proof benchmarks, machine-checked cache invariants and native releases.">
+<link rel="canonical" href="https://hyperlean.dev/">
+<meta property="og:title" content="HyperLean — Lean at swarm speed"><meta property="og:image" content="https://hyperlean.dev/assets/social.png"><meta property="og:url" content="https://hyperlean.dev/">
+<meta property="og:description" content="One checked base. Independent proof branches. Full replays of 465,358 Lean declarations on Apple M4 Max."><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080e12"><link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/art.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 45 36"><path fill="currentColor" d="M14 2h7L8 34H1zM36 2h7L30 34h-7zM3 20.5l2.3-5h36.8l-2.3 5z"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.26.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.48.12-3.06 0 0 .98-.32 3.19 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.5 3.18-1.18 3.18-1.18.65 1.58.24 2.76.12 3.06a4.5 4.5 0 0 1 1.2 3.1c0 4.45-2.71 5.43-5.29 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><div class="wrap nav">
+<a href="/" class="brand"><svg><use href="#logo"/></svg>HyperLean</a>
+<nav id="navlinks"><a href="#benchmarks">Benchmarks</a><a href="#methods">Methods</a><a href="#proofs">Proofs</a><a href="#downloads">Downloads</a></nav>
+<a href="https://github.com/DanielleFong/hyperlean" class="gh"><svg><use href="#git"/></svg>GitHub <svg class="out"><use href="#go"/></svg></a>
+<button type="button" id="menu" aria-expanded="false" aria-label="Toggle menu" aria-controls="navlinks"><span></span><span></span></button>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap intro">
+<div class="pitch">
+<div class="kicker"><span class="pulse"></span>Lean 4.36.0 <span class="dot">/</span> Research preview</div>
+<h1>Lean at<br><em>swarm speed.</em></h1>
+<p>Verify a Lean environment once. Let a swarm of AI agents explore independent proof branches on the same checked base.</p>
+<div class="actions"><a href="#downloads" class="btn solid">Get HyperLean <svg><use href="#down"/></svg></a><a href="#benchmarks" class="btn">Explore benchmarks <svg><use href="#arr"/></svg></a></div>
+</div>
+<div class="instrument">
+<div class="space"></div>
+<svg class="orbits" viewBox="0 0 700 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7">
+<ellipse cx="350" cy="300" rx="339" ry="154" transform="rotate(-26 350 300)" stroke-dasharray="2 6"/>
+<ellipse cx="350" cy="300" rx="279" ry="258" transform="rotate(20 350 300)" stroke-dasharray="1 5"/>
+<path d="M50 300h600M350 45v512" stroke-dasharray="2 7"/>
+</g><g stroke="currentColor" fill="none"><path d="M51 144h11m-5.5-5.5v11M627 416h11m-5.5-5.5v11M119 497h11m-5.5-5.5v11M571 86h11m-5.5-5.5v11"/></g></svg>
+<canvas id="knot" tabindex="0" aria-label="Interactive trefoil with 32 strands. Drag or use arrow keys to rotate."></canvas>
+<div class="ctl"><span class="marker">FIG. 01 &nbsp; / &nbsp; 32 STRANDS</span><div class="tools"><span>Drag to rotate</span><button id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 5v5h5"/></svg></button><button id="play" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path class="pause" d="M9 6v12m6-12v12"/><path class="resume" d="M7 5v14l11-7z"/></svg></button></div></div>
+</div>
+</div></div>
+<div class="ribbon"><div class="wrap">
+<div class="striplabel"><div class="kicker"><i></i>Full proof replays <b> / </b> Speedup vs stock Lean</div><span>Apple M4 Max <b>·</b> 14 workers vs 1</span></div>
+<div class="metrics">
+<a href="#benchmarks" data-case="openai"><div>22.7<em>×</em></div><p>OpenAI<small>Four-sphere</small></p><svg><use href="#go"/></svg></a>
+<a href="#benchmarks" data-case="anthropic"><div>29.7<em>×</em></div><p>Anthropic<small>Four-sphere</small></p><svg><use href="#go"/></svg></a>
+<a href="#benchmarks" data-case="alpoge"><div>16.8<em>×</em></div><p>Alpöge<small>ABC</small></p><svg><use href="#go"/></svg></a>
+</div></div></div>
+<section id="benchmarks" class="area">
+<div class="wrap">
+<div class="sectiontag">01 &nbsp; / &nbsp; Benchmarks</div>
+<div class="split introtext"><h2>Three projects.<br>Every declaration.</h2><p>We replayed 8.25 GB of original proof exports. Every run started a fresh process and checked the full development. No saved proof verdicts.</p></div>
+<div class="panel" id="chart">
+<div class="topbar">
+<div class="choose" aria-label="Development" role="group"><button data-case="openai" aria-pressed="true">OpenAI</button><button data-case="anthropic" aria-pressed="false">Anthropic</button><button data-case="alpoge" aria-pressed="false">Alpöge</button></div>
+<div class="choose small" role="group" aria-label="Metric"><button data-metric="time" aria-pressed="true">Wall time</button><button data-metric="ram" aria-pressed="false">Peak RAM</button></div>
+</div>
+<div class="chartbody">
+<div class="caseinfo"><div class="eyebrow" id="workload"></div><h3 id="project">OpenAI four-sphere</h3><div class="readout" id="headline"></div><p id="delta"></p><a href="/compare/" class="textlink">Full comparison <svg><use href="#go"/></svg></a></div>
+<div class="plot"><div class="chartsub"><span>14 workers</span><span id="units">Seconds · lower is better</span></div><div id="bars"></div><div class="note" id="note"></div></div>
+</div>
+<div class="panelbottom"><span id="versus"></span><button class="textlink" id="detailsBtn" aria-expanded="false" aria-controls="samples">View samples <span>+</span></button></div>
+<div id="samples" hidden></div>
+</div>
+<div class="caption"><p>Apple M4 Max · Lean 4.36.0 · Two trials per configuration, reverse order on the second pass. Stock Lean ran earlier on one thread. Speedups include parsing, parallelism and implementation differences. Background load varied.</p><a class="textlink" href="/data/matched.json" download>Raw JSON <svg><use href="#down"/></svg></a></div>
+</div>
+</section>
+<section class="area swarm">
+<div class="wrap split feature">
+<div><div class="sectiontag">02 &nbsp; / &nbsp; Shared verification</div><h2>Branch the proof.<br>Keep the base.</h2>
+<p>Each agent gets a handle to the same verified environment. A successful fork creates an independent branch. A bad proof leaves the parent untouched.</p>
+<p>We sent 1,024 distinct, small equality proofs over each loaded environment. The worker processed <strong>9,824–10,605 checks per second</strong> and refused exactly the two injected errors on every base.</p>
+<a class="textlink" href="https://github.com/DanielleFong/hyperlean/blob/main/HyperLean/Cache.lean">Read the cache implementation <svg><use href="#go"/></svg></a></div>
+<div class="network">
+<div class="nethead"><span>Session model</span><span>32 clients</span></div>
+<svg viewBox="0 0 540 300" class="graph" role="img" aria-label="32 agents share one verified base"><g id="flow"></g></svg>
+<div class="choose" aria-label="Request pattern" role="group"><button aria-pressed="true" data-path="join">Identical requests</button><button aria-pressed="false" data-path="fork">Distinct proofs</button></div>
+<div aria-live="polite" id="flowtext">32 concurrent requests for the same bytes on the same handle shared one check in our test.</div>
+</div></div>
+</section>
+<section id="methods" class="area"><div class="wrap">
+<div class="sectiontag">03 &nbsp; / &nbsp; Experiments</div>
+<div class="split introtext"><h2>Inside the<br>hill climb.</h2><p>We varied one decision at a time, held the proof and statement fixed, and tested on unseen terms. Some of our best-looking ideas got slower at full scale.</p></div>
+<div class="experiments">
+<div class="switches" role="group" aria-label="Experiment">
+<button data-exp="order" aria-pressed="true"><span>01</span>Reduction order <svg><use href="#arr"/></svg></button>
+<button data-exp="window" aria-pressed="false"><span>02</span>Scheduling <svg><use href="#arr"/></svg></button>
+<button data-exp="cache" aria-pressed="false"><span>03</span>Cache capacity <svg><use href="#arr"/></svg></button>
+<button data-exp="device" aria-pressed="false"><span>04</span>GPU offload <svg><use href="#arr"/></svg></button>
+</div>
+<div class="experiment" id="experiment" aria-live="polite"></div>
+</div>
+<div class="panelbottom guide"><span>Go deeper into the algorithms, controls, hardware and tradeoffs.</span><a href="/methods/" class="textlink">Explore all 32 techniques <svg><use href="#arr"/></svg></a></div>
+</div></section>
+<section class="area proofs" id="proofs"><div class="wrap">
+<div class="sectiontag">04 &nbsp; / &nbsp; Soundness</div>
+<div class="split introtext"><h2>Check the<br>checker.</h2><p>HyperLean builds on <a class="under" href="https://github.com/leanprover/con-leche/tree/442df7edad19516790536bd8b7d495c2ad08b884">ConLeche</a>. A session carries evidence that its history passed verification. The proof follows the declarations all the way from a checked base to a new branch.</p></div>
+<div class="proofgrid"><div class="codepane">
+<div class="file"><span><i>λ</i> HyperLean / Provenance.lean</span><a href="https://github.com/DanielleFong/hyperlean/blob/main/HyperLean/Provenance.lean" aria-label="Open provenance theorem on GitHub"><svg><use href="#go"/></svg></a></div>
+<pre><code><span class="keyword">theorem</span> <em>rooted</em> (V : Type w) [SetTheory V]
+    {ds : Array Declaration} {j : Jobs ds}
+    (all : JAll .verified maxNatSizeDefault j)
+    {chunks : List ByteArray}
+    (committed : chunks.foldlM fork j.I.I = some t)
+    (pass : ask t b = true) :
+    ∃ added p, history chunks = some added ∧
+      parseChunks [b] = .ok p ∧
+      p.decls.isEmpty = false ∧
+      <span class="keyword">HasModel</span> V (ds.toList ++ added ++ p.decls.toList)</code></pre>
+<div class="codeend"><span class="pulse"></span> Lean checked &nbsp; / &nbsp; Statement excerpt</div></div>
+<div class="qa">
+<details open><summary>What does the proof guarantee?</summary><p>Under ConLeche’s set-theory assumptions, a successful session check gives a model of the accepted declarations and rules out a constant of literal type False. Each child must extend its exact checked parent.</p></details>
+<details><summary>Does it match stock Lean exactly?</summary><p>No. Simplifying a let inside a generated recursor rule produced different verdicts. Stock Lean, Leaner and slean refused the altered record. HyperLean, Lean.jl, Alien and Nano-Lean accepted it. The two indices are definitionally equal. We found no false theorem. Use stock Lean for exact stock acceptance.</p><a href="/data/recursor-check.json">See the seven-checker test ↗</a></details>
+<details><summary>What remains unproved?</summary><p>The modified C++ kernel’s complete soundness, native memory behavior, binary loader and session transport remain outside the proof. The C++ benchmark is a separate experiment. No GPU output can authorize a theorem.</p></details>
+<details><summary>Can I replay the proofs?</summary><p>Yes. Stock Lean, slean and the verified worker accepted the 36-root session and force-loop proof export and refused a version with the final proof replaced by its type. Later binder and provenance lemmas build separately.</p><a href="/data/proof-replay.json">Inspect replay records ↗</a></details>
+</div></div>
+<div class="actions prooflinks"><a class="btn" href="https://github.com/DanielleFong/hyperlean/releases/download/v0.1.0/hyperlean-proofs.ndjson.gz">Proof export · 96.5 MB <svg><use href="#down"/></svg></a><a href="https://github.com/DanielleFong/hyperlean/tree/main/HyperLean" class="textlink">Theorems on GitHub <svg><use href="#go"/></svg></a></div>
+</div></section>
+<section id="downloads" class="area"><div class="wrap">
+<div class="sectiontag">05 &nbsp; / &nbsp; Distributions</div>
+<div class="split introtext"><h2>Run HyperLean.</h2><p>Start a local checker with the included examples. Each native package contains the export worker, module reader, socket broker and client.</p></div>
+<div class="downloadbox">
+<div id="downloads-list"></div>
+<div class="install">
+<div class="file"><span>Quick start &nbsp; / &nbsp; <span id="osname"></span></span><button id="copy" aria-label="Copy quick start commands">Copy</button></div>
+<pre><code id="commands"></code></pre>
+<p>Python 3.12+ for the broker. Native binaries are unsigned research builds and are not notarized for macOS. Check the hash before running or build from source.</p>
+<a class="textlink" href="https://github.com/DanielleFong/hyperlean/releases/download/v0.1.0/SHA256SUMS">SHA-256 checksums <svg><use href="#go"/></svg></a></div>
+</div>
+<div class="alt"><a href="/lab/"><span><strong>Browser lab</strong>Run WASM and WebGPU substitution proposals locally.</span><svg><use href="#go"/></svg></a><a href="https://github.com/DanielleFong/hyperlean"><span><strong>Source code</strong>Build the checker and inspect the Lean proofs.</span><svg><use href="#go"/></svg></a></div>
+</div></section>
+
+</main><footer><div class="wrap nav"><a class="brand" href="#top"><svg><use href="#logo"/></svg>HyperLean</a><div class="footlinks"><a href="/methods/">Field guide</a><a href="/compare/">Explorer</a><a href="https://github.com/DanielleFong/hyperlean/releases">Releases ↗</a></div><a href="https://megacook.ai" class="signature">A Megacook project ↗</a></div></footer>
+
+</body></html>

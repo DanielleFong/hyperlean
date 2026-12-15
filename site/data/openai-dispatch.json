@@ -1,0 +1,124 @@
+{
+  "label": "openai",
+  "sourceSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+  "imageSHA256": "52bcd410f324c2ca1744021646c94e2004573cd433293e22ccbd3687fd9a0972",
+  "hintSHA256": "493bd216c1edd63811cfd90cf2296783c80f2d9e966b5901c34f7bd4cb99a52d",
+  "hintPreparationNs": 104426084,
+  "priorityHistogram": [
+    50260,
+    12948,
+    11856,
+    10005,
+    8664,
+    5879,
+    2781,
+    1099,
+    1033
+  ],
+  "traceSHA256": "860a1bd8f870c9e3a4f525048dcd57357d15dac5c4361bb4185fd22ab1c0078d",
+  "strictMatch": true,
+  "preparationNs": 62950625208,
+  "attestNs": 46364124458,
+  "stock": {
+    "accepted": true,
+    "checks": [
+      {
+        "replayNs": 363972148500,
+        "route": "ordered"
+      }
+    ],
+    "declarations": 134819,
+    "file": "openai",
+    "lean": "4.36.0",
+    "parseNs": 31862522542,
+    "policyNs": 18426166,
+    "bytes": 1673830557,
+    "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+    "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+    "engine": "stock",
+    "exit": 0,
+    "wall": 396.878,
+    "replayNs": 363972148500,
+    "reused": true
+  },
+  "binarySHA256": "ff98237ee0a0db53878d96808a54b4904104316a5b3cb0abde028f7939b0a0ff",
+  "readerSHA256": "cf4f9bc2978a42e6c4403268f31ae24e47b6f6c8aea69277c65af5f9ad5d0e02",
+  "emittedSHA256": "1ff28c2eccff56e29565e80a21aba001a36e7d21d665b3f806a6a5fdbd27b9bd",
+  "authSHA256": "ba11dd43a72d199d01ef81cd000a07ea3282146bfa1f1c14364c0cdf78e20bf7",
+  "objects": {
+    "kernel_environment.o": "46c310190c7ee548f46e74aff54d85723c9fd0487fe95870911c3a3a2fcbd4a5",
+    "kernel_inductive.o": "b5b6e4fd7c9cbddb5f51e176b5593098159f8fd8a6f5adb10fb519c8c504f6a1",
+    "kernel_init_module.o": "d1b16bcdc371fb4a76bb72eca9a806f1c03ba6689414623797a3e9ef7f511e35",
+    "kernel_type_checker.o": "ba9fc6f6c175ee13b27b0d19cce861fd2d8b6019b67ee1ad36a810c0d89dfdc4",
+    "library_constructions_cases_on.o": "fc0e4492d230f267ee822146cc8b26acb9cfd73d88bcf81209d30d0df465a561",
+    "library_constructions_init_module.o": "05a80e7d5c35225487f00026e429f930b9058a989f484bcf0b04d86b79aaefe1",
+    "library_constructions_util.o": "7a07a8d7a732842c56f5efda002a54f952db7086a7d9258b7ab37ec0899bb87d",
+    "library_elab_environment.o": "ba0fa2e5e60ee21b8c23b32b18c56d1c2451587c8be6e08f2daae428ce3dc862"
+  },
+  "runs": [
+    {
+      "auditNs": 307034667,
+      "batch": 8,
+      "checkedCount": 127585,
+      "clean": true,
+      "declarations": 134819,
+      "digestWallNs": 5456980250,
+      "failed": [],
+      "imageDigestNs": 3702592208,
+      "inputNs": 5510389083,
+      "isMemoryMapped": true,
+      "issueNs": 11967222291,
+      "jobs": 63430,
+      "joinNs": 42443648417,
+      "largestJobName": "OAI.Yamabe.Dirac.matter_curvatureTerm",
+      "largestJobNs": 15935915250,
+      "largestPriority": 8,
+      "largestStartNs": 15445540500,
+      "lean": "4.36.0",
+      "mapNs": 7411125,
+      "markNs": 851667,
+      "mode": "priority",
+      "name": "openai",
+      "policyNs": 24314167,
+      "replayNs": 54718757042,
+      "shadowOnly": true,
+      "sourceDigestNs": 5456854583,
+      "theorems": 104525,
+      "totalNs": 60253460292,
+      "touchNs": 45960917,
+      "workerNs": 750326151526,
+      "processNs": 60992525000,
+      "before": {
+        "load": [
+          71.37841796875,
+          86.7041015625,
+          52.43896484375
+        ],
+        "runnable": 15,
+        "cpuPctSum": 904.9,
+        "largeProcesses": 10
+      },
+      "after": {
+        "load": [
+          58.2529296875,
+          79.84619140625,
+          52.3720703125
+        ],
+        "runnable": 13,
+        "cpuPctSum": 911.2,
+        "largeProcesses": 9
+      },
+      "threads": 14,
+      "userSec": 370.42,
+      "systemSec": 7.61,
+      "maxRSS": 2862628864,
+      "snapshotNs": 2153875,
+      "wallNs": 60994678875,
+      "elapsedWithMonitoringNs": 61124948167,
+      "gainReplay": 6.651688893821712,
+      "gainProcess": 6.50699409476817,
+      "gainWithSnapshot": 6.506764316496289,
+      "gainWithPreparation": 2.328906888899028
+    }
+  ]
+}

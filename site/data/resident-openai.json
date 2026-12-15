@@ -1,0 +1,62 @@
+{
+  "agents": 32,
+  "controls": {
+    "unknown": false,
+    "unbound": false,
+    "new": true,
+    "other-agent": true,
+    "parent-unchanged": false,
+    "duplicate": false,
+    "bad": false,
+    "survived": true,
+    "release": true,
+    "stale": false,
+    "bad-bytes": false,
+    "no-proof": false
+  },
+  "sharedSameRequest": 31,
+  "singleFlightChecks": 1,
+  "distinctRequests": 1024,
+  "refused": [
+    259,
+    781
+  ],
+  "socketBatchNs": 104230375,
+  "checksPerSecond": 9824.391402218404,
+  "resident": {
+    "handle": 0,
+    "ok": true,
+    "parseIndexNs": 1526085459,
+    "prepared": 129923,
+    "records": 129923,
+    "status": "ready",
+    "verifyNs": 15600928375
+  },
+  "source": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+  "workerHash": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+  "workerThreads": 14,
+  "setupNs": 17863004334,
+  "stock": {
+    "accepted": true,
+    "checks": [
+      {
+        "replayNs": 363972148500,
+        "route": "ordered"
+      }
+    ],
+    "declarations": 134819,
+    "file": "openai",
+    "lean": "4.36.0",
+    "parseNs": 31862522542,
+    "policyNs": 18426166,
+    "bytes": 1673830557,
+    "inputSHA256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+    "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+    "engine": "stock",
+    "exit": 0,
+    "wall": 396.878
+  },
+  "setupVsStock": 22.217875144585406,
+  "withExitNs": 18114917584,
+  "peakRSS": 1922613248
+}

@@ -1,0 +1,62 @@
+{
+  "agents": 32,
+  "controls": {
+    "unknown": false,
+    "unbound": false,
+    "new": true,
+    "other-agent": true,
+    "parent-unchanged": false,
+    "duplicate": false,
+    "bad": false,
+    "survived": true,
+    "release": true,
+    "stale": false,
+    "bad-bytes": false,
+    "no-proof": false
+  },
+  "sharedSameRequest": 31,
+  "singleFlightChecks": 1,
+  "distinctRequests": 1024,
+  "refused": [
+    259,
+    781
+  ],
+  "socketBatchNs": 98912916,
+  "checksPerSecond": 10352.540814791064,
+  "resident": {
+    "handle": 0,
+    "ok": true,
+    "parseIndexNs": 4396389208,
+    "prepared": 190391,
+    "records": 190391,
+    "status": "ready",
+    "verifyNs": 45334590417
+  },
+  "source": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+  "workerHash": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+  "workerThreads": 14,
+  "setupNs": 51657506500,
+  "stock": {
+    "accepted": true,
+    "checks": [
+      {
+        "replayNs": 1842736959750,
+        "route": "ordered"
+      }
+    ],
+    "declarations": 194969,
+    "file": "anthropic",
+    "lean": "4.36.0",
+    "parseNs": 86805250542,
+    "policyNs": 32622083,
+    "bytes": 4565488036,
+    "inputSHA256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+    "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+    "engine": "stock",
+    "exit": 0,
+    "wall": 1932.312
+  },
+  "setupVsStock": 37.40621897806856,
+  "withExitNs": 51951385167,
+  "peakRSS": 4176838656
+}

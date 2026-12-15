@@ -1,0 +1,12 @@
+name = "hyperlean"
+compatibility_date = "2026-12-14"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "hyperlean.dev", custom_domain = true },
+  { pattern = "www.hyperlean.dev", custom_domain = true }
+]
+[assets]
+directory = "./site"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"

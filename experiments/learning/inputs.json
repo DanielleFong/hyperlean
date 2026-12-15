@@ -1,0 +1,48 @@
+{
+  "abc": {
+    "source": "abc-roth/abc.ndjson",
+    "sourceSha256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+    "exportLean": "4.34.1",
+    "roots": {
+      "w439130.w873140.w410714": 800348,
+      "w439130.w873140.w140807": 800359
+    },
+    "bytes": 12750854,
+    "declarations": 4295,
+    "sha256": "6c0c0c5bce69a8e12fc407faefcfc8c3ab6a4f7ffacdf4c7ae3c80696cdcb792"
+  },
+  "roth": {
+    "source": "abc-roth/roth.ndjson",
+    "sourceSha256": "8f6457b4618b5fa0e899dff3e7f6b7525306bca991c72dc5439ab1883a782f82",
+    "exportLean": "4.34.1",
+    "roots": {
+      "w403962.w926509.w666430": 974874
+    },
+    "bytes": 6486952,
+    "declarations": 2071,
+    "sha256": "4ae623532169ba57d7f14b2545b0c2f93919a0860cf94de002581593d2dd3b2f"
+  },
+  "anthropic-sphere": {
+    "source": "giants/anthropic-sphere.ndjson",
+    "sourceSha256": "939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597",
+    "exportLean": "4.33.1",
+    "roots": {
+      "MonopoleEquations.CornerCoordinateChanges.eq_neighborCornerIndex_of_neighborFace_eq": 937367,
+      "MonopoleEquations.BubbleGluing.FaceFold.neighbor_injective": 1044125
+    },
+    "bytes": 8971687,
+    "declarations": 2197,
+    "sha256": "757bd0760f11bdade75f671b3460252bbce1b8a45aa5101ca6bf560db9b9b293"
+  },
+  "four-sphere": {
+    "source": "frontier/my/four-sphere.ndjson",
+    "sourceSha256": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+    "exportLean": "4.34.1",
+    "roots": {
+      "OAI.Yamabe.FillingGroup.trivial": 584245
+    },
+    "bytes": 10684049,
+    "declarations": 3550,
+    "sha256": "bd0388be5b3f43d4a0e92917a6d23c40fa02c8b7e61552c260b51f74e3b6b40e"
+  }
+}

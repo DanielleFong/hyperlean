@@ -1,0 +1,159 @@
+{
+  "Nat.add_comm.ndjson": {
+    "verdict": "joint-pass",
+    "sha256": "8e2bdfac32a2b77f83307de4f02b3a424c20430f58c003a58af62cca74a85e9c",
+    "threads": [
+      14,
+      4
+    ],
+    "elapsedNs": 435133417,
+    "setupNs": 549125,
+    "checkAndRehashNs": 434199542,
+    "verified": {
+      "exit": 0,
+      "output": {
+        "handle": 0,
+        "ok": true,
+        "parseIndexNs": 45455333,
+        "prepared": 40,
+        "records": 37,
+        "status": "ready",
+        "verifyNs": 2363167
+      },
+      "wallNs": 433611250
+    },
+    "slean": {
+      "wallNs": 22153875,
+      "exit": 0,
+      "peakRSS": 28327936,
+      "message": "accepted 37 declarations\n        0.01",
+      "cpu": [
+        [
+          "0.00",
+          "0.00"
+        ]
+      ]
+    },
+    "binaries": [
+      "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+      "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+    ]
+  },
+  "Bare.ndjson": {
+    "verdict": "joint-pass",
+    "sha256": "5c1b6b1d98ae026223111280286e3e7599e52d5edce628399cc83fee5ef5eabd",
+    "threads": [
+      14,
+      4
+    ],
+    "elapsedNs": 103052125,
+    "setupNs": 812334,
+    "checkAndRehashNs": 102032458,
+    "verified": {
+      "exit": 0,
+      "output": {
+        "handle": 0,
+        "ok": true,
+        "parseIndexNs": 579666,
+        "prepared": 6,
+        "records": 1,
+        "status": "ready",
+        "verifyNs": 465542
+      },
+      "wallNs": 32375750
+    },
+    "slean": {
+      "wallNs": 19769209,
+      "exit": 0,
+      "peakRSS": 19415040,
+      "message": "accepted 1 declarations\n        0.01",
+      "cpu": [
+        [
+          "0.00",
+          "0.00"
+        ]
+      ]
+    },
+    "binaries": [
+      "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+      "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+    ]
+  },
+  "bad.ndjson": {
+    "verdict": "joint-refusal",
+    "sha256": "985d2860c61c5831064288937928ad1b827ca5e1ee7a2c021454d781050462f2",
+    "threads": [
+      14,
+      4
+    ],
+    "elapsedNs": 134833666,
+    "setupNs": 920916,
+    "checkAndRehashNs": 133691500,
+    "verified": {
+      "exit": 1,
+      "output": {
+        "elapsedNs": 0,
+        "handle": 0,
+        "ok": false,
+        "status": "refused"
+      },
+      "wallNs": 108297708
+    },
+    "slean": {
+      "wallNs": 110887958,
+      "exit": 1,
+      "peakRSS": 20250624,
+      "message": "rejected: declaration #36 Nat.add_comm: declaration type mismatch, 'Nat.add_comm'\n        0.07",
+      "cpu": [
+        [
+          "0.01",
+          "0.00"
+        ]
+      ]
+    },
+    "binaries": [
+      "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+      "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+    ]
+  },
+  "contracted.ndjson": {
+    "verdict": "inconclusive",
+    "sha256": "a0ac2faae4fdd05785946feaefdfd7c4c62af62b153b6f1ead875c6b786d4844",
+    "threads": [
+      14,
+      4
+    ],
+    "elapsedNs": 33124375,
+    "setupNs": 797583,
+    "checkAndRehashNs": 31962417,
+    "verified": {
+      "exit": 0,
+      "output": {
+        "handle": 0,
+        "ok": true,
+        "parseIndexNs": 867375,
+        "prepared": 6,
+        "records": 1,
+        "status": "ready",
+        "verifyNs": 469500
+      },
+      "wallNs": 29862459
+    },
+    "slean": {
+      "wallNs": 21727167,
+      "exit": 1,
+      "peakRSS": 17367040,
+      "message": "rejected: declaration #0 Bare: the exported 'Bare.rec' differs from the one the kernel generates\n        0.01",
+      "cpu": [
+        [
+          "0.01",
+          "0.00"
+        ]
+      ]
+    },
+    "binaries": [
+      "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557",
+      "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+    ]
+  }
+}

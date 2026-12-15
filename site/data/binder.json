@@ -1,0 +1,27 @@
+{
+  "examples": [
+    "Pi.preorder._proof_2",
+    "Pi.preorder._proof_3",
+    "Pi.preorder._proof_1",
+    "funext",
+    "Pi.partialOrder._proof_1",
+    "Pi.instSemilatticeSup._proof_1"
+  ],
+  "matched": 32686,
+  "rejectedMutations": 7282,
+  "seen": 48801,
+  "skipped": 16115,
+  "strictDifferences": 3641,
+  "carrierPins": {
+    "openai": [
+      1050340368,
+      "077a9416bf6b07ff01ac6c086cfb9b950dc52d5a82bc98ef5b91ff61699e563d",
+      134819
+    ],
+    "alpoge": [
+      1254051000,
+      "547dd147a3d613ac04babb3d828e7360fdd73edf7db95b8bbe7ac0f09c101b4a",
+      135570
+    ]
+  }
+}

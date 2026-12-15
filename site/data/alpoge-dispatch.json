@@ -1,0 +1,124 @@
+{
+  "label": "alpoge",
+  "sourceSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+  "imageSHA256": "08f0285369295cfda7fe69c53dfa1bfae17ef1227c76cbde253001c0877fcf02",
+  "hintSHA256": "e908237c789d438a88b1fe65bb95077d165437f2600f0f2e7edaae9fe5ac9846",
+  "hintPreparationNs": 84684834,
+  "priorityHistogram": [
+    52982,
+    15008,
+    12774,
+    10365,
+    8140,
+    5003,
+    2152,
+    899,
+    286
+  ],
+  "traceSHA256": "3eb1c1f42a35f65d83dfcb2a7d9b641d89a29f8add4801fa264005d4b53c989b",
+  "strictMatch": true,
+  "preparationNs": 128218573625,
+  "attestNs": 78593295875,
+  "stock": {
+    "accepted": true,
+    "checks": [
+      {
+        "replayNs": 203733695333,
+        "route": "ordered"
+      }
+    ],
+    "declarations": 135570,
+    "file": "alpoge",
+    "lean": "4.36.0",
+    "parseNs": 37995634458,
+    "policyNs": 16399500,
+    "bytes": 2007093454,
+    "inputSHA256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+    "binarySHA256": "4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344",
+    "engine": "stock",
+    "exit": 0,
+    "wall": 242.923,
+    "replayNs": 203733695333,
+    "reused": true
+  },
+  "binarySHA256": "39c423e8287414a86f5cc967a0bcb8b1eb991e387e3ff6e3308c0453da80e326",
+  "readerSHA256": "3e970535a0e8826b1fffccf33a9cc625f608c598bd15d68a4d495eb99d6b2833",
+  "emittedSHA256": "cd2f37c6f2c828b9f44ceeef685c2f8d4c00ada20e2fa64e5b077d37a0c46cc9",
+  "authSHA256": "ba11dd43a72d199d01ef81cd000a07ea3282146bfa1f1c14364c0cdf78e20bf7",
+  "objects": {
+    "kernel_environment.o": "46c310190c7ee548f46e74aff54d85723c9fd0487fe95870911c3a3a2fcbd4a5",
+    "kernel_inductive.o": "b5b6e4fd7c9cbddb5f51e176b5593098159f8fd8a6f5adb10fb519c8c504f6a1",
+    "kernel_init_module.o": "d1b16bcdc371fb4a76bb72eca9a806f1c03ba6689414623797a3e9ef7f511e35",
+    "kernel_type_checker.o": "ba9fc6f6c175ee13b27b0d19cce861fd2d8b6019b67ee1ad36a810c0d89dfdc4",
+    "library_constructions_cases_on.o": "fc0e4492d230f267ee822146cc8b26acb9cfd73d88bcf81209d30d0df465a561",
+    "library_constructions_init_module.o": "05a80e7d5c35225487f00026e429f930b9058a989f484bcf0b04d86b79aaefe1",
+    "library_constructions_util.o": "7a07a8d7a732842c56f5efda002a54f952db7086a7d9258b7ab37ec0899bb87d",
+    "library_elab_environment.o": "ba0fa2e5e60ee21b8c23b32b18c56d1c2451587c8be6e08f2daae428ce3dc862"
+  },
+  "runs": [
+    {
+      "auditNs": 196634583,
+      "batch": 8,
+      "checkedCount": 130128,
+      "clean": true,
+      "declarations": 135570,
+      "digestWallNs": 3187331917,
+      "failed": [],
+      "imageDigestNs": 2156795334,
+      "inputNs": 3233058917,
+      "isMemoryMapped": true,
+      "issueNs": 2933872792,
+      "jobs": 64065,
+      "joinNs": 26762405125,
+      "largestJobName": "w357961.v174784.w506823",
+      "largestJobNs": 7063328666,
+      "largestPriority": 3,
+      "largestStartNs": 20492838084,
+      "lean": "4.36.0",
+      "mapNs": 6038333,
+      "markNs": 608250,
+      "mode": "priority",
+      "name": "alpoge",
+      "policyNs": 13775708,
+      "replayNs": 29893520750,
+      "shadowOnly": true,
+      "sourceDigestNs": 3187257500,
+      "theorems": 107609,
+      "totalNs": 33140355375,
+      "touchNs": 39664084,
+      "workerNs": 372008000374,
+      "processNs": 33860353042,
+      "before": {
+        "load": [
+          58.2529296875,
+          79.84619140625,
+          52.3720703125
+        ],
+        "runnable": 8,
+        "cpuPctSum": 781.3,
+        "largeProcesses": 7
+      },
+      "after": {
+        "load": [
+          68.1337890625,
+          79.45849609375,
+          53.30859375
+        ],
+        "runnable": 7,
+        "cpuPctSum": 607.7,
+        "largeProcesses": 7
+      },
+      "threads": 14,
+      "userSec": 243.06,
+      "systemSec": 4.07,
+      "maxRSS": 2558803968,
+      "snapshotNs": 869208,
+      "wallNs": 33861222250,
+      "elapsedWithMonitoringNs": 33952774958,
+      "gainReplay": 6.815312824368471,
+      "gainProcess": 7.174260696534412,
+      "gainWithSnapshot": 7.174076535291044,
+      "gainWithPreparation": 1.008993368549591
+    }
+  ]
+}

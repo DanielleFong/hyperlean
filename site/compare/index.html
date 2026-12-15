@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'">
+<title>HyperLean · Kernel benchmarks</title>
+<style>
+:root{--ink:#122d30;--muted:#506568;--deep:#0c2d32;--line:#d5dfdc;--green:#087965;--paper:#f4f6f2;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,select{background:none;color:inherit;font:inherit;cursor:pointer;border:0;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e99e43;outline-offset:3px}
+button:hover,select:hover{filter:brightness(.96)}
+.wrap{width:min(1192px,92vw);margin:auto}
+header{background:var(--deep);color:#fafdf6;overflow:hidden;position:relative}
+.head{display:flex;align-items:center;gap:20px;padding-top:22px;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font-weight:670;letter-spacing:-.6px;font-size:22px}
+.logo svg{width:29px}
+.machine,.tag,.eyebrow,.smallcaps{font:600 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.machine{color:#a7cac4;font-weight:450;padding-left:19px;border-left:1px solid #517074}
+.actions{display:flex;gap:20px;align-items:center;margin-left:auto;font-size:13px;font-weight:550}
+.actions button{display:flex;align-items:center;gap:7px}
+.actions button:last-child{border:1px solid #70908e;padding:7px 12px;border-radius:7px;background:#11383b}
+.actions button:hover{color:#c6f6d0}
+.actions svg{width:15px;height:15px}
+.hero{position:relative;padding:28px 0 27px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(40px,5.3vw,70px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-2.4px;position:relative}
+h1 span{color:#b4eac7}
+.hero p{color:#c3d8d5;font-size:16px;margin-top:10px;position:relative;max-width:68%}
+#orbit{position:absolute;right:-16px;width:min(42%,480px);height:242px;top:-15px;opacity:.9;pointer-events:none}
+nav{position:relative;display:flex;gap:30px;align-items:stretch;flex-wrap:wrap}
+nav button{padding:11px 0 13px;font-weight:550;font-size:14px;color:#b9d1ce;border-bottom:3px solid transparent;white-space:nowrap}
+nav button[aria-pressed=true]{color:white;border-color:#9ce8bb}
+nav button:hover{color:white}
+main{padding-top:26px}
+.pageTitle,.tools,.seg,.toolsRight,.pair,.names,.bottom,.dlgTitle{display:flex;align-items:center}
+.pageTitle{justify-content:space-between;gap:10px}
+h2{font-size:25px;font-weight:610;letter-spacing:-.72px;line-height:1.2}
+.eyebrow{color:var(--green)}
+.note{color:var(--muted);margin:7px 0 18px;font-size:14px;max-width:96ch}
+.tools{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.seg{padding:3px;background:#e2e9e5;border-radius:9px;gap:3px}
+.seg button{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:570;color:#526864}
+.seg button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #16322b20}
+.toolsRight{gap:15px;font-size:13px}
+select{border:1px solid #bccdc9;border-radius:7px;padding:8px 10px;font-weight:550;background:white}
+label{display:flex;align-items:center;gap:6px;cursor:pointer}
+input{accent-color:var(--green);width:15px;height:15px}
+.surface{border:1px solid #cbd9d4;background:white;overflow:hidden;border-radius:13px;box-shadow:0 2px 5px #0c2d3205}
+.grid{display:grid;grid-template-columns:1fr repeat(3,1.19fr)}
+.row+.row{border-top:1px solid #e2e9e5}
+.row>*{padding:13px 20px;text-align:left;min-width:0}
+.row>*+*{border-left:1px solid #e2e9e5}
+.labels{background:#f9fbf9}
+.labels>*{padding:16px 20px}
+.labels button:hover,.cell:hover{background:#f2f7f3}
+.labels .topic{font-size:16px;font-weight:660;line-height:1.25;letter-spacing:-.25px}
+.labels .topic span{font-weight:440;color:#4f6366;font-size:14px}
+.labels .topic::after{content:"↗";float:right;color:#5b7974;font-size:13px}
+.labels small,.subtle{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.smallcaps{color:var(--muted)}
+.names{gap:11px}
+.names b{font-size:15px;font-weight:630;letter-spacing:-.2px}
+.names .tag{font-size:10px;letter-spacing:.45px;color:#536769}
+.names .marker{width:10px;height:10px;background:var(--color);border-radius:50%;flex-shrink:0}
+.names sup{font-size:11px}
+.row.highlight .names b{color:var(--green)}
+.row.baseline{background:#f1f5f3;border-top:1px solid #c8d6d2}
+.cell{position:relative;transition:background .15s}
+.pair{justify-content:space-between;line-height:1.25;gap:6px}
+.number{font-size:19px;font-weight:625;letter-spacing:-.45px}
+.unit{font-weight:450;font-size:13px;color:var(--muted);letter-spacing:0}
+.extra{font:500 12px var(--mono);color:var(--muted)}
+.cell.best .extra{color:#006750;font-weight:650}
+.track{height:5px;background:#e8eeeb;border-radius:2px;margin:9px 0 1px;position:relative}
+.fill{height:100%;width:var(--len);background:var(--color);border-radius:2px}
+.fill:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--color);left:clamp(0px,calc(var(--len) - 4px),calc(100% - 7px));top:-1px;box-shadow:0 0 0 1px white}
+.noresult{display:flex;align-items:center;font-size:13px;color:#697775}
+.failure{color:#934521}
+.bottom{justify-content:space-between;padding:12px 20px;border-top:1px solid var(--line);background:#fafcfb;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.bottom b{font-weight:620;color:#346359}
+.footnote{margin:16px 1px 24px;color:var(--muted);font-size:13px;max-width:98ch}
+footer{border-top:1px solid var(--line);padding:17px 0 32px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+footer button{font-weight:620;color:var(--green)}
+.mobileOnly{display:none}
+.spread{display:grid;grid-template-columns:repeat(3,1fr)}
+.spread article{padding:21px 24px;min-width:0}
+.spread article+article{border-left:1px solid var(--line)}
+h3{font-size:17px;letter-spacing:-.35px}
+.big{font-size:39px;font-weight:580;letter-spacing:-1.4px;color:var(--green);margin:10px 0 6px}
+.big small{font-weight:450;letter-spacing:0;font-size:15px;margin-left:3px;color:var(--muted)}
+dl{margin:13px 0 0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #e2e9e5;font-size:14px}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}
+.inspect{margin-top:12px;color:#006c54;font-weight:590;font-size:13px}
+dialog{background:white;border:1px solid var(--line);border-radius:16px;color:var(--ink);width:min(600px,94vw);max-height:88vh;padding:24px 26px;box-shadow:0 12px 60px #122d3040}
+dialog::backdrop{background:#0923269e}
+.dlgTitle{gap:15px;justify-content:space-between;align-items:flex-start}
+#close{font-size:23px;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;line-height:1;flex-shrink:0}
+dialog h3{margin:20px 0 6px;font-size:16px}
+dialog p{margin:7px 0 10px;font-size:14px;color:var(--muted);line-height:1.55}
+dialog code{font:12px/1.55 var(--mono);display:block;overflow-wrap:anywhere;background:#f1f5f2;padding:8px 10px;border-radius:6px}
+dialog .kv{font-size:13px;padding:7px 0}
+.detail{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.detail .kv{border-top:0;padding:3px 0}
+.detail b{font-size:15px}
+.stat{display:flex;gap:20px;font-size:13px;color:var(--muted);padding:10px 0 16px}
+.stat b{font-weight:600;color:var(--ink)}
+@media(max-width:960px){
+.row>*,.labels>*{padding:13px 14px}.labels .topic span{display:block}.labels .topic::after{display:none}.grid{grid-template-columns:1fr repeat(3,1.12fr)}
+.spread article{padding:18px}.kv{font-size:13px}.big{font-size:30px}.hero p{font-size:14px}
+}
+@media(max-width:740px){
+.wrap{width:92vw}.head{gap:12px;padding-top:18px}.logo{font-size:20px;gap:7px}.logo svg{width:23px}.machine{display:none}.actions{gap:14px;font-size:12px}.actions button:last-child{padding:6px 8px}
+.hero{padding:25px 0 18px}.hero h1{font-size:clamp(30px,8vw,45px);letter-spacing:-1.45px}.hero p{font-size:13px;max-width:90%}#orbit{opacity:.22;top:-58px;width:68%;right:-88px}
+nav{gap:0;justify-content:space-between}nav button{font-size:12px;padding:9px 0}
+main{padding-top:20px}.pageTitle{align-items:flex-start}.eyebrow{display:none}h2{font-size:22px}
+.note{max-width:100%;font-size:13px}.tools{gap:10px}.seg{width:100%}.seg button{flex:1;padding:7px 2px;font-size:12px}
+.toolsRight{width:100%;justify-content:space-between;gap:6px;font-size:12px}select{font-size:12px;padding:7px 3px}
+.mobileOnly{display:inline-block}.row>*{padding:11px 13px}.grid{grid-template-columns:43% 57%}.grid>[data-case]{display:none}
+.grid>[data-case].current{display:block}.labels .topic{font-size:15px}.labels .topic span{display:inline;font-size:12px}.labels small{font-size:11px}
+.names{gap:8px}.names b{font-size:14px}.names .tag{font-size:9px}.number{font-size:17px}.extra{font-size:11px}
+.spread{display:block}.spread article+article{border:0;border-top:1px solid var(--line)}.bottom{padding:10px 12px;gap:6px}.bottom,.footnote{font-size:12px}
+dialog{padding:19px 16px}.stat{gap:9px;flex-wrap:wrap}.kv{font-size:13px}
+}
+@media(max-width:390px){.labels .topic span{display:block}.toolsRight select{max-width:33%}.extra{font-size:10px}.names b{font-size:13px}.row>*{padding:10px}.logo svg{display:none}}
+@media print{.actions,footer button,.tools{display:none}header{color:var(--ink);background:white}#orbit{display:none}.hero p,.machine,nav button[aria-pressed=true]{color:var(--ink)}nav button[aria-pressed=false]{display:none}.row{break-inside:avoid}.surface{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="head">
+<div class="logo"><svg viewBox="0 0 36 32" fill="none" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M4 27 16 5M20 27 32 5" stroke="#a7efc2"/><path d="M10 16h16M4 20h16" stroke="#d9ab76" stroke-width="2.5"/></svg>HyperLean</div>
+<div class="machine">Apple M4 Max · arm64</div>
+<div class="actions"><button data-action="method">Method</button><button title="Save all successful full-replay samples as CSV" data-action="csv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Replay CSV</button></div>
+</div>
+<div class="hero">
+<svg id="orbit" viewBox="0 0 490 250" aria-hidden="true"></svg>
+<h1>Kernel benchmarks<span>.</span></h1>
+<p id="intro"></p>
+</div>
+<nav id="nav" aria-label="Benchmark workload"></nav>
+</div>
+</header>
+<main class="wrap" id="view"></main>
+<footer class="wrap"><span id="stamp"></span><button data-action="sources">Input fingerprints and receipts ↗</button></footer>
+<dialog id="detail" aria-labelledby="title"><div class="dlgTitle"><h2 id="title"></h2><button id="close" aria-label="Close details">×</button></div><section id="body"></section></dialog>
+<script id="data" type="application/json">{"cases":{"openai":{"title":"OpenAI","topic":"Four-sphere","sha256":"f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5","records":129923,"bytes":1673830557,"declarations":134819,"stock":396878000000,"stockBinary":"4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344","file":"gate-openai.json","lean":"4.36.0"},"alpoge":{"title":"Alpöge","topic":"ABC","sha256":"ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d","records":131892,"bytes":2007093454,"declarations":135570,"stock":242923000000,"stockBinary":"4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344","file":"gate-alpoge.json","lean":"4.36.0"},"anthropic":{"title":"Anthropic","topic":"Four-sphere","sha256":"939371adb401facd04b5d09ccd6ca50f7f87574c43236ca641c7edd2d1284597","records":190391,"bytes":4565488036,"declarations":194969,"stock":1932312000000,"stockBinary":"4d07c86e6ff299dd01a97b420cb8bc8d1d9fee87f0e42b882c3ea234e7d64344","file":"gate-anthropic.json","lean":"4.36.0"}},"lanes":{"matched":[{"case":"alpoge","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":2432298459,"rss":2555461632,"order":0,"cpu":[["23.36","0.84"]],"load":[53.1728515625,64.625,62.40185546875],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"alpoge","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":3258618417,"rss":6133137408,"order":1,"cpu":[["24.31","1.07"]],"load":[53.1728515625,64.625,62.40185546875],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"alpoge","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":14226006083,"rss":2163654656,"order":2,"cpu":[["156.53","2.59"]],"load":[61.56689453125,66.1748046875,62.9619140625],"evidence":"Serial launch · original NDJSON"},{"case":"alpoge","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":2314747125,"rss":2835693568,"order":3,"cpu":[["23.87","0.82"]],"load":[77.87353515625,69.37744140625,64.14990234375],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"alpoge","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":2255730250,"rss":3062251520,"order":4,"cpu":[["23.90","0.85"]],"load":[77.87353515625,69.37744140625,64.14990234375],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"alpoge","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":14621882333,"rss":2184740864,"order":5,"cpu":[["160.98","2.67"]],"load":[77.87353515625,69.37744140625,64.14990234375],"evidence":"Serial launch · original NDJSON"},{"case":"alpoge","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":3314367500,"rss":6246481920,"order":6,"cpu":[["24.37","1.09"]],"load":[72.54248046875,68.556640625,63.94482421875],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"alpoge","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":2314300750,"rss":2599583744,"order":7,"cpu":[["23.26","0.81"]],"load":[68.6552734375,67.81689453125,63.71044921875],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"openai","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":3167921125,"rss":5897830400,"order":0,"cpu":[["20.84","1.15"]],"load":[67.4814453125,67.58740234375,63.6533203125],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"openai","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":16513976875,"rss":1920516096,"order":1,"cpu":[["160.05","2.95"]],"load":[67.4814453125,67.58740234375,63.6533203125],"evidence":"Serial launch · original NDJSON"},{"case":"openai","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":2443076333,"rss":2876424192,"order":2,"cpu":[["21.90","0.83"]],"load":[67.01025390625,67.41748046875,63.68017578125],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"openai","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":2298947417,"rss":2417541120,"order":3,"cpu":[["20.34","0.72"]],"load":[67.01025390625,67.41748046875,63.68017578125],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"openai","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":2722621875,"rss":2398339072,"order":4,"cpu":[["22.07","0.88"]],"load":[66.20849609375,67.244140625,63.640625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"openai","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":2811462334,"rss":2925641728,"order":5,"cpu":[["22.77","0.95"]],"load":[66.20849609375,67.244140625,63.640625],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"openai","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":18492237792,"rss":1895940096,"order":6,"cpu":[["163.41","3.48"]],"load":[63.869140625,66.74169921875,63.484375],"evidence":"Serial launch · original NDJSON"},{"case":"openai","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":3423912250,"rss":5831753728,"order":7,"cpu":[["21.12","1.16"]],"load":[74.58154296875,68.681640625,64.23681640625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"anthropic","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":61780109959,"rss":4174774272,"order":0,"cpu":[["526.47","10.66"]],"load":[69.48974609375,67.7236328125,63.9248046875],"evidence":"Serial launch · original NDJSON"},{"case":"anthropic","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":14904594167,"rss":7134232576,"order":1,"cpu":[["96.99","3.09"]],"load":[129.439453125,83.41552734375,69.92919921875],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"anthropic","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":12250815333,"rss":6796771328,"order":2,"cpu":[["92.05","2.49"]],"load":[121.60400390625,83.8681640625,70.322265625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"anthropic","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":14263484333,"rss":9394257920,"order":3,"cpu":[["78.86","2.71"]],"load":[104.1572265625,81.91650390625,69.86572265625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"anthropic","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"matched.json","ns":13088155417,"rss":9258532864,"order":4,"cpu":[["76.64","2.42"]],"load":[94.34130859375,80.55078125,69.52197265625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae"},{"case":"anthropic","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"matched.json","ns":15164251959,"rss":6792986624,"order":5,"cpu":[["95.16","2.89"]],"load":[79.0751953125,77.83349609375,68.7431640625],"settings":{},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"anthropic","label":"slean PGO","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"matched.json","ns":13184224125,"rss":7067631616,"order":6,"cpu":[["94.42","2.82"]],"load":[110.83740234375,84.7158203125,71.345703125],"settings":{"SLEAN_NBE_SESSION":"19"},"evidence":"Serial launch · original NDJSON","revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b"},{"case":"anthropic","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"matched.json","ns":68554115209,"rss":4172218368,"order":7,"cpu":[["535.94","11.83"]],"load":[98.8740234375,83.38232421875,71.10498046875],"evidence":"Serial launch · original NDJSON"}],"archive":[{"case":"openai","label":"ProofGate","threads":14,"binary":"7672718b4fa478d38cb08a1a0750350cf74a3e8a0a13cc30118057cedc6cc375","file":"gate-openai.json","ns":27371511959,"rss":4511809536,"evidence":"ConLeche-based admission gate","checkNs":26847727417},{"case":"alpoge","label":"ProofGate","threads":14,"binary":"7672718b4fa478d38cb08a1a0750350cf74a3e8a0a13cc30118057cedc6cc375","file":"gate-alpoge.json","ns":35899067333,"rss":4878696448,"evidence":"ConLeche-based admission gate","checkNs":35330529875},{"case":"anthropic","label":"ProofGate","threads":14,"binary":"7672718b4fa478d38cb08a1a0750350cf74a3e8a0a13cc30118057cedc6cc375","file":"gate-anthropic.json","ns":111566612500,"rss":10250649600,"evidence":"ConLeche-based admission gate","checkNs":108725286916},{"case":"alpoge","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-first-alpoge.json","ns":27869499250,"rss":2135130112,"evidence":"Verified HyperLean worker · cold","parseIndexNs":2509708750,"verifyNs":25029599583},{"case":"anthropic","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-first-anthropic.json","ns":98086601042,"rss":4202889216,"evidence":"Verified HyperLean worker · cold","parseIndexNs":5393646958,"verifyNs":92603442208},{"case":"openai","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-first-openai.json","ns":31166536833,"rss":1934966784,"evidence":"Verified HyperLean worker · cold","parseIndexNs":2405448584,"verifyNs":28672318375},{"case":"alpoge","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-second-alpoge.json","ns":36530562333,"rss":2176122880,"evidence":"Verified HyperLean worker · cold","parseIndexNs":3227152667,"verifyNs":33206779375},{"case":"anthropic","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-second-anthropic.json","ns":102762156958,"rss":4168531968,"evidence":"Verified HyperLean worker · cold","parseIndexNs":5175123959,"verifyNs":97277418416},{"case":"openai","label":"HyperLean","threads":14,"binary":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","file":"cold-second-openai.json","ns":33038177584,"rss":1908408320,"evidence":"Verified HyperLean worker · cold","parseIndexNs":1953728833,"verifyNs":31017972833},{"case":"alpoge","label":"alien","threads":1,"binary":"bbab8ad9bd4641201acfd6ab21cbe550bcb4743712485865e6f6c4bc2bd7623a","file":"arena-alien-1.json","ns":82585687416,"rss":20069826560,"revision":"dd5fa6cc8483f5e3827de7bdd0757acea429a085","evidence":"Exit 0 on the export · positive and negative controls passed"},{"case":"openai","label":"alien","threads":1,"binary":"bbab8ad9bd4641201acfd6ab21cbe550bcb4743712485865e6f6c4bc2bd7623a","file":"arena-alien-1.json","ns":28250158417,"rss":11245568000,"revision":"dd5fa6cc8483f5e3827de7bdd0757acea429a085","evidence":"Exit 0 on the export · positive and negative controls passed"},{"case":"anthropic","label":"alien","threads":1,"binary":"bbab8ad9bd4641201acfd6ab21cbe550bcb4743712485865e6f6c4bc2bd7623a","file":"arena-alien-1.json","status":"Exit 1"},{"case":"alpoge","label":"lean-jl","threads":1,"binary":"81f22191668e32ddc48010024e33dbcc4e17d5e39e332f81959b179e430fa94f","file":"arena-lean-jl-1.json","ns":38245294000,"rss":11768102912,"revision":"3b04e6eb00129ae84e9868561b979ae11b3081d8","evidence":"Exit 0 on the export · positive and negative controls passed"},{"case":"openai","label":"lean-jl","threads":1,"binary":"81f22191668e32ddc48010024e33dbcc4e17d5e39e332f81959b179e430fa94f","file":"arena-lean-jl-1.json","ns":42836295584,"rss":7457357824,"revision":"3b04e6eb00129ae84e9868561b979ae11b3081d8","evidence":"Exit 0 on the export · positive and negative controls passed"},{"case":"anthropic","label":"lean-jl","threads":1,"binary":"81f22191668e32ddc48010024e33dbcc4e17d5e39e332f81959b179e430fa94f","file":"arena-lean-jl-1.json","ns":73256327666,"rss":11501305856,"revision":"3b04e6eb00129ae84e9868561b979ae11b3081d8","evidence":"Exit 0 on the export · positive and negative controls passed"},{"case":"alpoge","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-14.json","ns":4979009250,"rss":6344523776,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["26.82","1.58"]]},{"case":"openai","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-14.json","ns":4044018458,"rss":5914116096,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["22.05","1.53"]]},{"case":"anthropic","label":"nano-lean","threads":14,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-14.json","ns":13208716875,"rss":9188196352,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["73.80","2.32"]]},{"case":"alpoge","label":"nano-lean","threads":4,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-4.json","ns":12297824625,"rss":3068215296,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["27.44","1.10"]]},{"case":"openai","label":"nano-lean","threads":4,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-4.json","ns":6914973000,"rss":2846539776,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["21.04","0.73"]]},{"case":"anthropic","label":"nano-lean","threads":4,"binary":"0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714","file":"arena-nano-lean-4.json","ns":29166779084,"rss":5175164928,"revision":"cd5f470d6be6cd921842e9d119eaa60cf89604ae","evidence":"Positive and negative controls passed","cpu":[["82.91","2.56"]]},{"case":"alpoge","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-14.json","ns":4547051000,"rss":2562539520,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"openai","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-14.json","ns":4458265417,"rss":2401615872,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"anthropic","label":"slean","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-14.json","ns":27105175875,"rss":6776750080,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"alpoge","label":"slean","threads":4,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-4.json","ns":5533288208,"rss":2196930560,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"openai","label":"slean","threads":4,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-4.json","ns":6517432333,"rss":2028191744,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"anthropic","label":"slean","threads":4,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"arena-slean-4.json","ns":43416314917,"rss":5414174720,"revision":"94f6700d7f516ffec233636d17fedc2a9322ad9b","evidence":"Positive and negative controls passed"},{"case":"alpoge","label":"ConLeche","threads":14,"binary":"c026255c7d013cdc090e38363b8d157b38d938680999b5cd4cc8e397ab67c611","file":"external-alpoge-first.json","ns":19533788708,"rss":2158411776,"evidence":"Upstream CLI · verified mode"},{"case":"anthropic","label":"ConLeche","threads":14,"binary":"c026255c7d013cdc090e38363b8d157b38d938680999b5cd4cc8e397ab67c611","file":"external-anthropic-first.json","ns":79640590625,"rss":4133748736,"evidence":"Upstream CLI · verified mode"},{"case":"openai","label":"ConLeche","threads":14,"binary":"c026255c7d013cdc090e38363b8d157b38d938680999b5cd4cc8e397ab67c611","file":"external-openai-first.json","ns":20979046667,"rss":1891680256,"evidence":"Upstream CLI · verified mode"},{"case":"alpoge","label":"Leaner","threads":1,"binary":"c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7","file":"leaner-alpoge.json","ns":317910551250,"rss":null,"revision":"73098b0e1685e8f178775e0c2ae681f750b53b05","evidence":"Leaner leanchecker · Lean 4.35.0"},{"case":"anthropic","label":"Leaner","threads":1,"binary":"c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7","file":"leaner-anthropic.json","ns":1523803377333,"rss":null,"revision":"73098b0e1685e8f178775e0c2ae681f750b53b05","evidence":"Leaner leanchecker · Lean 4.35.0"},{"case":"openai","label":"Leaner","threads":1,"binary":"c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7","file":"leaner-openai.json","ns":384911348584,"rss":null,"revision":"73098b0e1685e8f178775e0c2ae681f750b53b05","evidence":"Leaner leanchecker · Lean 4.35.0"}],"tuning":[{"case":"alpoge","label":"slean · 2^18","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"tune-alpoge-14.json","ns":2671479542,"rss":2574483456,"settings":{"SLEAN_NBE_SESSION":"18"},"order":0,"cpu":[["23.34","0.83"]],"evidence":"dist profile · positive and negative controls passed"},{"case":"alpoge","label":"slean PGO · 2^19","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-alpoge-14.json","ns":2684741417,"rss":3187539968,"settings":{"SLEAN_NBE_SESSION":"19"},"order":1,"cpu":[["23.67","0.90"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"alpoge","label":"slean PGO · 2^18","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-alpoge-14.json","ns":2579408083,"rss":2559180800,"settings":{"SLEAN_NBE_SESSION":"18"},"order":2,"cpu":[["21.28","0.77"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"alpoge","label":"slean PGO · 2^17","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-alpoge-14.json","ns":2728804875,"rss":2310078464,"settings":{"SLEAN_NBE_SESSION":"17"},"order":3,"cpu":[["21.46","0.82"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"alpoge","label":"slean PGO · 2^20","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-alpoge-14.json","ns":2950370750,"rss":4146462720,"settings":{"SLEAN_NBE_SESSION":"20"},"order":4,"cpu":[["25.76","1.11"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"alpoge","label":"slean · 2^19","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"tune-alpoge-14.json","ns":2942242375,"rss":3085123584,"settings":{"SLEAN_NBE_SESSION":"19"},"order":5,"cpu":[["24.67","0.90"]],"evidence":"dist profile · positive and negative controls passed"},{"case":"anthropic","label":"slean · 2^18","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"tune-anthropic-14.json","ns":11286980375,"rss":6838665216,"settings":{"SLEAN_NBE_SESSION":"18"},"order":0,"cpu":[["88.38","2.48"]],"evidence":"dist profile · positive and negative controls passed"},{"case":"anthropic","label":"slean PGO · 2^19","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-anthropic-14.json","ns":9752217584,"rss":6851018752,"settings":{"SLEAN_NBE_SESSION":"19"},"order":1,"cpu":[["87.95","2.37"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"openai","label":"slean · 2^18","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"tune-openai-14.json","ns":2359885292,"rss":2403270656,"settings":{"SLEAN_NBE_SESSION":"18"},"order":0,"cpu":[["19.86","0.77"]],"evidence":"dist profile · positive and negative controls passed"},{"case":"openai","label":"slean PGO · 2^19","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-openai-14.json","ns":2400229709,"rss":2892201984,"settings":{"SLEAN_NBE_SESSION":"19"},"order":1,"cpu":[["20.69","0.77"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"openai","label":"slean PGO · 2^18","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-openai-14.json","ns":2170364708,"rss":2403860480,"settings":{"SLEAN_NBE_SESSION":"18"},"order":2,"cpu":[["18.77","0.69"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"openai","label":"slean PGO · 2^17","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-openai-14.json","ns":2007033084,"rss":2188836864,"settings":{"SLEAN_NBE_SESSION":"17"},"order":3,"cpu":[["18.04","0.65"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"openai","label":"slean PGO · 2^20","threads":14,"binary":"273ee9de974feeea40a3e7607ffb729fa68fd5f8fb252db33a75e1dced3e215e","file":"tune-openai-14.json","ns":2321086125,"rss":3708977152,"settings":{"SLEAN_NBE_SESSION":"20"},"order":4,"cpu":[["21.85","0.92"]],"evidence":"pgo profile · positive and negative controls passed"},{"case":"openai","label":"slean · 2^19","threads":14,"binary":"02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719","file":"tune-openai-14.json","ns":2357400125,"rss":2885042176,"settings":{"SLEAN_NBE_SESSION":"19"},"order":5,"cpu":[["21.76","0.81"]],"evidence":"dist profile · positive and negative controls passed"}]},"warm":{"alpoge":{"file":"resident-alpoge.json","agents":32,"workerThreads":14,"setupNs":18517981500,"socketBatchNs":96557584,"distinctRequests":1024,"refused":[259,781],"workerHash":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","sharedSameRequest":31,"singleFlightChecks":1,"verifyNs":15965598917,"parseIndexNs":1685914291},"anthropic":{"file":"resident-anthropic.json","agents":32,"workerThreads":14,"setupNs":51657506500,"socketBatchNs":98912916,"distinctRequests":1024,"refused":[259,781],"workerHash":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","sharedSameRequest":31,"singleFlightChecks":1,"verifyNs":45334590417,"parseIndexNs":4396389208},"openai":{"file":"resident-openai.json","agents":32,"workerThreads":14,"setupNs":17863004334,"socketBatchNs":104230375,"distinctRequests":1024,"refused":[259,781],"workerHash":"39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557","sharedSameRequest":31,"singleFlightChecks":1,"verifyNs":15600928375,"parseIndexNs":1526085459}},"images":{"openai":[{"file":"dispatch/openai-dispatch.json","imageSHA256":"52bcd410f324c2ca1744021646c94e2004573cd433293e22ccbd3687fd9a0972","binarySHA256":"ff98237ee0a0db53878d96808a54b4904104316a5b3cb0abde028f7939b0a0ff","preparationNs":62950625208,"attestNs":46364124458,"hintPreparationNs":104426084,"inputNs":5510389083,"threads":14,"wallNs":60994678875,"processNs":60992525000,"replayNs":54718757042,"maxRSS":2862628864,"jobs":63430}],"alpoge":[{"file":"dispatch/alpoge-dispatch.json","imageSHA256":"08f0285369295cfda7fe69c53dfa1bfae17ef1227c76cbde253001c0877fcf02","binarySHA256":"39c423e8287414a86f5cc967a0bcb8b1eb991e387e3ff6e3308c0453da80e326","preparationNs":128218573625,"attestNs":78593295875,"hintPreparationNs":84684834,"inputNs":3233058917,"threads":14,"wallNs":33861222250,"processNs":33860353042,"replayNs":29893520750,"maxRSS":2558803968,"jobs":64065}],"anthropic":[{"file":"anthropic-dispatch.json","imageSHA256":"6effa4d8a2035c864b0670c55d994195980a7db2585873a3d7f936805147cb2b","binarySHA256":"f3647c473d9a11d50fc80c125bdba5eb1c6eb4530efce407b07d3a71578ee83f","preparationNs":308811528334,"attestNs":191958785291,"hintPreparationNs":202451291,"inputNs":12809733334,"threads":14,"wallNs":205065563000,"processNs":205064377917,"replayNs":191430849208,"maxRSS":6594527232,"jobs":107003}]},"modules":[{"case":"alpoge","file":"frankenlean.json","clean":false,"kind":"single","class":"resource","exit":3,"workers":1,"revision":"503eb57f9e02861ee0000135d86369fde6685814","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"547dd147a3d613ac04babb3d828e7360fdd73edf7db95b8bbe7ac0f09c101b4a","expected":135570,"policy":"release","k2Checked":null},{"case":"anthropic","file":"frankenlean.json","clean":false,"kind":"single","class":"Stopped for app update","exit":-15,"workers":1,"revision":"503eb57f9e02861ee0000135d86369fde6685814","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"a979e596032a4d40b57b229053def42a869f1598eb4609fc447e8a51534df376","expected":194969,"policy":"release","k2Checked":null},{"case":"openai","file":"frankenlean.json","clean":false,"kind":"single","class":"resource","exit":3,"workers":14,"revision":"503eb57f9e02861ee0000135d86369fde6685814","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"077a9416bf6b07ff01ac6c086cfb9b950dc52d5a82bc98ef5b91ff61699e563d","expected":134819,"policy":"release","k2Checked":null},{"case":"openai","file":"split-openai.json","clean":false,"kind":"split","class":"kernel-rejection","exit":1,"binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"6dd122a7070382b90873cc7b6ab853fafbd911c9e5ee8f6a92d2ce8e2912976e","policy":"release","k2Checked":null,"blocks":33,"requested":134819},{"case":"alpoge","file":"split-alpoge.json","clean":false,"kind":"split","class":"kernel-rejection","exit":1,"binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"025f4f80a8d9e1c1d4c7565e9d0b7fa9615ff590aa64c54bfedfb3b24505a737","policy":"release","k2Checked":null,"blocks":34,"requested":135570},{"case":"anthropic","file":"split-anthropic.json","clean":false,"kind":"split","class":"kernel-rejection","exit":1,"binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","input":"8f7e52b664ff8d0c02f48dd1393e893b96a118dd1f4355e9ed7fc9b9bfab3667","policy":"release","k2Checked":null,"blocks":48,"requested":194969},{"case":"openai","kind":"paired","file":"modules/pairs.json","clean":true,"timesF":[3958267750,11640816708],"timesH":[677858875,1066664125],"ratios":[5.839368482119527,10.913291668077802],"workers":1,"blocks":1,"exit":0,"policy":"release","declarations":3550,"input":"efa3dc63193cb8f5ac0528bfa599cd6deed580fc27b2342b48fbcd81097ec300","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6"},{"case":"alpoge","kind":"paired","file":"modules/pairs.json","clean":true,"timesF":[10895847000,8938500083],"timesH":[1861092708,1234949083],"ratios":[5.854542846341645,7.237950297745191],"workers":1,"blocks":1,"exit":0,"policy":"release","declarations":4295,"input":"1b3be7729853e162d4bf2f9b418996cf7421d6cd80f6f9121bd300c8876f74f9","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6"},{"case":"anthropic","kind":"paired","file":"modules/pairs.json","clean":true,"timesF":[7618153750,8690186959],"timesH":[735334750,471083166],"ratios":[10.360116599956687,18.447245807548132],"workers":1,"blocks":1,"exit":0,"policy":"release","declarations":2197,"input":"793f0f02918f184014d7550f470840e5d2ae40ec26c41838b64ca8c713e44dab","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6"},{"case":"openai","kind":"restored","workers":14,"blocks":33,"input":"7b06774be92a04ae246b2b3ac2643abc6999e33c3a0034465e6d6864dc515706","file":"carriers/native-openai-parts.json","clean":true,"other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6","declarations":134819,"class":null,"exit":0,"policy":"release","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","hyperNs":84867250416,"wallNs":601008444250},{"case":"alpoge","kind":"restored","workers":14,"blocks":34,"input":"4328bdd73bb57528d493e0e92ba5511b9d891f327b26d72f9af4b5367449279d","file":"carriers/native-alpoge-parts.json","clean":true,"other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6","declarations":135570,"class":null,"exit":0,"policy":"release","binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","hyperNs":87005585583,"wallNs":429254731209},{"case":"anthropic","kind":"restored","workers":14,"blocks":48,"input":"f7d63d30f43168b3eb9f6fa49b58800e477e1e9e8d3ab9f29278a0e8821703d3","file":"carriers/native-anthropic-parts.json","clean":false,"other":"0a514a773623c56530b9ff8f1a390fd64d63e8269052f2f078b85e1cca980cb6","declarations":194969,"class":"Stopped for app update","exit":-15,"policy":null,"binary":"72870020e2e1b4011ce1fc56ad5bca443db75e32721f012d2819b884928ca029","hyperNs":249372914250}],"conditions":"M4 Max, 14 workers requested, fresh processes, one timed program at a time. Warm filesystem. Other background jobs may be active. Single-thread stock times are from earlier matching releases. Inputs hashed outside timed interval.","receipts":{"gate-openai.json":"63f744a17301fa660b4663e2f5f7c1fa5563a269f9655065ed62b6239174a99f","gate-alpoge.json":"51f0c4cc12933bdb777632e5779486bdb728521c939519e4bf497b599c66120b","gate-anthropic.json":"faf6504ee21d1aa8eed035c001b0a9213f52c1227b4ca52e4a218b639bb4660e","cold-first-alpoge.json":"f87c22a2f63528044a61ea45b6defaa6c44eaabbc6fcd7bdaffa71e1d82d6aaa","cold-first-anthropic.json":"8a43eb65421a7dbd4b4942565a2327e0df07b6fe68f6a513778d0efe0a10decb","cold-first-openai.json":"d94aaedd3e493ff3531903406d471bcd7727b1d937d5920dd51a0e06cecae13b","cold-second-alpoge.json":"0d5f6efef47c18670732b77d113c06207c851c98a9aa3085aebaa2dfed4ebe47","cold-second-anthropic.json":"56ff0674b8638616128efd8d2b10e922440b5d5b1ce5a1845b4a29a74c5250b4","cold-second-openai.json":"aaf74e322a373a28d5bd907567a65c9f9d9521d50d1415c62641b27e5f918e40","arena-alien-1.json":"231bd7f6d038098ab52683fe15afcb6507714f808ccfd0dbafed74a6d858d48b","arena-lean-jl-1.json":"7e0806ebcd0e2a03f0610e8cf2950de897474ad8a9d4d0dc1585cb821bca544d","arena-nano-lean-14.json":"0bdd2ab05b1627e8ed8fe1859e91a5aa8e43bad5c2d9ffbb4ff129862ceee570","arena-nano-lean-4.json":"f976638f08f1ce0cea0f56dd91f2595e90decf10e73c01248e0ee0edbc45b8d6","arena-slean-14.json":"394668c69e9a982d6f014aef544d0af07b20b83cea0c065890f42f72d8b2f405","arena-slean-4.json":"374a1cdff9626ef0f9edd4c492fa620083b2fa1ed1b178e71fc909044b46543c","external-alpoge-first.json":"bbc296c2a3c3d3e64e1974a84d4f8d19e82612bad948d78928ee1af615e21c5b","external-anthropic-first.json":"7013f26cef90bb9ccbcbba729006f8bd4c74cc92a2e18fdcfcab3c174215bc05","external-openai-first.json":"07736d867fec05f6ce59b1d85f5d9096521b31c7136313b5f3b63038a38ba5aa","leaner-alpoge.json":"929bc8a729a5d208135f5aadfbaf99c02e355300999388b1283b8b1a1b1311ce","leaner-anthropic.json":"ffb7f3077a663519ccdbf546a020a4782dbd13d92279e8374c44d167bc646e25","leaner-openai.json":"d108b7893b28363676cda5f87ddccbde88235fddfd91d4589a8ee2217945eeb6","tune-alpoge-14.json":"af9d7ca181fed4011a2c3d8d25bdc581004c08eb6f1c11fea233cdfbd6d03d0d","tune-anthropic-14.json":"d92dee24a9f4d11e86809b7af3bc6d3ebf420bd225c2b3b1cb01b505082f5b12","tune-openai-14.json":"d3de7d0281e1d88d5ca824fa0be79743378a25b9970ab3e9c06604342c7e2676","resident-alpoge.json":"6919d85337d2eaf65729b37f7a970cfe01b44fe8b65846be9e09a45805f2dcc4","resident-anthropic.json":"43332dc70e5f877c62243686c7391d5ba6d94b10af12fac6648076d69c00adf4","resident-openai.json":"cbcc15e7a31c158a9b183881141ec6e588c9d8b92ca49d7c0c5496600530df84","dispatch/openai-dispatch.json":"a86415b8b9e60fabbf8640edf4323e1782f48280f82cecb1a8f408d8c4f3bb68","dispatch/alpoge-dispatch.json":"3590fb425c634c36a017de22d5590062e6391e30d7fd3008ac7c5d7a708e281f","anthropic-dispatch.json":"ebc508c466f2c058b7aed00893167f7d039f2fe68be23712383e2eb1494ad947","matched.json":"a744fd136606436d29674deb4a94e9a96a4a25a8811d9030d264e6abe5c2cf90","frankenlean.json":"f3c9513d7b3bcd66bb4cb349dec9433f5b68074a261efdef50fe4b24dc36c6ad","split-openai.json":"efb01f2dbd67a160016117039e69e363ff6a9f3de649d1b3389bf468cc3e0a23","split-alpoge.json":"1f87274cea3ca08819f90c0bed75ef9e70796490826eca0424b4820945070c18","split-anthropic.json":"aca68035ef7819d507b6e8d5691f0db4350d3d1b936ae1c7b6d5f56e12ff3bf5","modules/pairs.json":"4dd1a69610c8de892a89e13bfa32dc57c927d2624452a4a5ef503008ed941e5a","carriers/types-four-sphere.json":"3cf04a7b2102358dd8e1f1420e40487b8085673ee1f9a0f11b2ed97a95ec6bc3","carriers/types-abc.json":"f49439885e549a2045e9f2fc080b2c2abbf9d9dc020ce959970c1d0203752837","carriers/types-anthropic-sphere.json":"4841b448d7ef9ea15ee2eb1442506688bec5d8ce54b334e3262acbf9b35f7e10","modules/measurements.json":"aa8bd9761c772a8a007f954bb78d005eb3eeaee3472fe8e272e7d65ec81faf3f","carriers/native-openai-parts.json":"7b06774be92a04ae246b2b3ac2643abc6999e33c3a0034465e6d6864dc515706","split-native-openai.json":"7cdcab38dc3340d6093f6c3747846d90ab704acd44f412723e2c0afa8c588ca6","carriers/native-alpoge-parts.json":"4328bdd73bb57528d493e0e92ba5511b9d891f327b26d72f9af4b5367449279d","split-native-alpoge.json":"d611ac90ecefae113c11137ad3bbd3626530bcc8c700b78a5b6ad12a453daa1c","carriers/native-anthropic-parts.json":"f7d63d30f43168b3eb9f6fa49b58800e477e1e9e8d3ab9f29278a0e8821703d3","split-native-anthropic.json":"75fbaea1d33925da537146826a33d751a2fb798c8850c61fe0025a0e42f72178"}}</script>
+<script>
+'use strict'
+const data=JSON.parse(document.querySelector('#data').textContent)
+const cases=Object.keys(data.cases)
+const root=document.querySelector('#view')
+const dlg=document.querySelector('#detail')
+const tabs={raw:'Full replay',warm:'Resident',image:'Packed shadow',...(data.modules.length?{module:'.olean'}:{})}
+const lanes={matched:'Matched runs',archive:'Earlier trials',tuning:'slean tuning'}
+const metrics={ns:'Wall time',ratio:'vs stock',rss:'Peak memory'}
+const state={tab:'raw',lane:data.lanes.matched.length?'matched':'archive',metric:'ns',log:true,focus:cases[0],carrier:data.modules[0]?.kind||'single'}
+const colors={'HyperLean':'#00876f','slean':'#475490','slean PGO':'#7962a6','nano-lean':'#ce743a','ConLeche':'#306c88','ProofGate':'#2f766f','Stock Lean':'#768581','alien':'#91613e','lean-jl':'#656eb0','Leaner':'#827346'}
+const order=['HyperLean','slean','slean PGO','nano-lean','ConLeche','ProofGate','Leaner','alien','lean-jl','Stock Lean']
+const $=s=>document.querySelector(s)
+const fmt=(x,n=2)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
+const ns=x=>fmt(x/1e9,x<1e9?3:2)+' s'
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]))
+const med=xs=>{let a=xs.slice().sort((x,y)=>x-y),n=a.length;return n?(a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2:null}
+const entries=o=>Object.entries(o)
+const kv=(a,b)=>'<div class="kv"><dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd></div>'
+const tag=(s)=>'<div class="smallcaps">'+esc(s)+'</div>'
+const code=x=>'<code>'+esc(x)+'</code>'
+const chip=(act,id,label,active)=>'<button data-action="'+act+'" data-key="'+id+'" aria-pressed="'+active+'">'+esc(label)+'</button>'
+const option=(id,label,active)=>'<option value="'+id+'" '+(active?'selected':'')+'>'+esc(label)+'</option>'
+const groupName=r=>r.label+'|'+r.threads
+const readout=id=>data.cases[id].title+' · '+data.cases[id].topic
+const fingerprint=(file)=>'<h3>Receipt</h3>'+code(file)+'<p>Receipt SHA-256</p>'+code(data.receipts[file])
+const heading=(h,caption,small)=>'<div class="pageTitle"><h2>'+h+'</h2><span class="eyebrow">'+small+'</span></div><p class="note">'+caption+'</p>'
+
+// A wireframe torus knot, drawn entirely offline.
+function drawOrbit(){
+  let markup=''
+  for(let i=0;i<43;i++){
+    let a=i*Math.PI*2/43,points=[]
+    for(let j=0;j<=180;j++){
+      let t=j*Math.PI*2/180
+      let u=2*t+a*.41, r=63+26*Math.cos(3*t+a)
+      let x=r*Math.cos(u),y=r*Math.sin(u),z=39*Math.sin(3*t+a)
+      points.push((257+1.79*x+.27*y).toFixed(1)+','+(130+.78*y+.96*z-.22*x).toFixed(1))
+    }
+    markup+='<polyline points="'+points.join(' ')+'" stroke="'+(i%8===0?'#edb97e':'#8bd7b2')+'" opacity="'+(i%8===0?.72:.32)+'" stroke-width=".8" fill="none"/>'
+  }
+  $('#orbit').innerHTML=markup
+}
+function groups(){
+  const rows=data.lanes[state.lane].slice()
+  if(state.lane!=='tuning')for (let id of cases){
+    const c=data.cases[id]
+    rows.push({case:id,label:'Stock Lean',threads:1,ns:c.stock,file:c.file,binary:c.stockBinary,
+      evidence:'Lean '+c.lean+' ordered replay · earlier reference'})
+  }
+  let groups=new Map
+  for(let r of rows){
+    const id=groupName(r)
+    if(!groups.has(id))groups.set(id,{label:r.label,threads:r.threads,byCase:{}})
+    const g=groups.get(id)
+    ;(g.byCase[r.case]??=[]).push(r)
+  }
+  const idx=r=>{let i=order.indexOf(r.label.split(' · ')[0]);return i<0?9:i}
+  return [...groups.values()].sort((a,b)=>idx(a)-idx(b)||b.threads-a.threads||a.label.localeCompare(b.label))
+}
+function scores(rows,id){
+  let valid=rows.filter(r=>r.ns)
+  let n=med(valid.map(r=>r.ns))
+  return {ns:n,ratio:n?data.cases[id].stock/n:null,rss:med(valid.map(r=>r.rss).filter(Boolean)),count:valid.length}
+}
+function display(value){
+  let t=state.metric
+  let num=t==='ns'?value/1e9:t==='rss'?value/1e9:value
+  const suffix=t==='ns'?'s':t==='rss'?'GB':'×'
+  return '<strong class="number">'+fmt(num,num<100?2:1)+'<span class="unit"> '+suffix+'</span></strong>'
+}
+function raw(){
+  let lane=state.lane, metric=state.metric
+  const descriptions={
+    matched:'One timed program at a time on identical NDJSON. Medians use successful runs. Stock was measured earlier.',
+    archive:'Earlier runs used the same files under varying host load. Some jobs overlapped. Worker counts differ across rows.',
+    tuning:'Independent slean trials vary the build profile and session limit. Exponents are log₂ cache capacities. PGO means profile-guided optimization.'
+  }
+  const rows=groups()
+  const values=rows.flatMap(g=>cases.map(id=>scores(g.byCase[id]||[],id)[metric])).filter(x=>x>0)
+  const base=metric==='ns'?1e9:metric==='rss'?1e9:1
+  const low=Math.min(...values,base)*.80
+  const high=Math.max(...values,base)
+  const width=v=>state.log?100*Math.log(v/low)/Math.log(high/low):100*v/high
+  const axis=metric==='ns'?'Seconds · × vs stock':metric==='rss'?'Lower uses less memory':'Higher is faster'
+  let html=heading('Fresh-process comparison',descriptions[lane],axis)
+  html+='<div class="tools"><div class="seg" aria-label="Trial set">'+entries(lanes).map(([k,v])=>chip('lane',k,v,k===lane)).join('')+'</div>'
+  html+='<div class="toolsRight"><select class="mobileOnly" id="focus" aria-label="Input">'+cases.map(id=>option(id,data.cases[id].title,id===state.focus)).join('')+'</select>'
+  html+='<label><input id="log" type="checkbox" '+(state.log?'checked':'')+'>Log scale</label><select aria-label="Metric" id="metric">'+entries(metrics).map(([k,v])=>option(k,v,k===metric)).join('')+'</select></div></div>'
+  html+='<section class="surface"><div class="row labels grid"><div>'+tag('Checker')+'<small>Requested workers</small></div>'
+  for(const id of cases){
+    let d=data.cases[id]
+    html+='<button data-case="'+id+'" class="'+(id===state.focus?'current':'')+'" data-action="case" data-key="'+id+'"><div class="topic">'+d.title+' <span>'+d.topic+'</span></div><small>'+fmt(d.bytes/1e9,2)+' GB · '+fmt(d.records,0)+' records</small></button>'
+  }
+  html+='</div>'
+  for (const [index,r] of rows.entries()){
+    let archived=r.label==='Stock Lean',color=colors[r.label.split(' · ')[0]]||'#556b7a'
+    html+='<div class="row grid '+(archived?'baseline':r.label==='HyperLean'?'highlight':'')+'" style="--color:'+color+'"><div class="names"><span class="marker"></span><div><b>'+esc(r.label).replace(/2\^(\d+)$/, '2<sup>$1</sup>')+'</b><div class="tag">'+r.threads+' '+(r.threads===1?'worker':'workers')+(archived?' · prior':'')+'</div></div></div>'
+    for(const id of cases){
+      let here=r.byCase[id]||[],s=scores(here,id),val=s[metric]
+      const attrs=' data-case="'+id+'" data-key="'+index+'" data-action="cell"'
+      let cls=id===state.focus?'current ':''
+      if(!val){
+        let reason=!here.length?'No sample':s.ns?'Unreported':here[0].status
+        html+='<button class="'+cls+'noresult '+(here.length&&!s.ns?'failure':'')+'"'+attrs+(here.length?'':' disabled')+'>'+esc(reason)+'</button>'
+        continue
+      }
+      let other=metric==='ns'?(archived?'reference':fmt(s.ratio,s.ratio<10?2:1)+'×'):ns(s.ns)
+      html+='<button class="'+cls+'cell"'+attrs+' title="Inspect '+esc(r.label)+' · '+data.cases[id].title+' · '+s.count+' sample(s)"><span class="pair">'+display(val)+'<span class="extra">'+other+'</span></span><div class="track"><div class="fill" style="--len:'+width(val).toFixed(3)+'%"></div></div></button>'
+    }
+    html+='</div>'
+  }
+  let repetitions=new Set(rows.filter(r=>r.label!=='Stock Lean').flatMap(r=>cases.map(id=>scores(r.byCase[id]||[],id).count)))
+  const samples=repetitions.size===1&&![0,1].includes([...repetitions][0])?' · '+[...repetitions][0]+' per cell':''
+  const count=data.lanes[lane].filter(r=>r.ns).length
+  const excluded=data.lanes[lane].length-count
+  const max=fmt(high/base,1)
+  const units={rss:' GB',ratio:'×',ns:' s'}[metric]
+  html+='<div class="bottom"><span><b>'+count+' successful runs</b>'+samples+(excluded?' · '+excluded+' excluded':'')+' · Select a value for details</span><span>'+(state.log?'Log':'Linear')+' scale · '+(state.log?fmt(low/base,2):'0')+units+' to '+max+units+'</span></div></section>'
+  html+='<p class="footnote">'+(lane==='matched'?esc(data.conditions):'The host was shared. These are observed process times, with no adjustment for concurrent work.')+' Ratios use the median wall time for each checker. Worker counts can differ.</p>'
+  root.innerHTML=html
+}
+function detail(title,body){
+  $('#title').textContent=title
+  $('#body').innerHTML=body
+  if(!dlg.open)dlg.showModal()
+  dlg.scrollTop=0
+}
+function caseInfo(id){
+  const b=data.cases[id]
+  return '<h3>'+readout(id)+'</h3><dl>'+kv('NDJSON bytes',fmt(b.bytes,0))+kv('Stock Lean declarations',fmt(b.declarations,0))+kv('Export records',fmt(b.records,0))+kv('Earlier stock wall time',ns(b.stock))+'</dl><p>Source SHA-256</p>'+code(b.sha256)
+}
+function inspectCell(index,id){
+  const r=groups()[index], inputs=r.byCase[id], s=scores(inputs,id)
+  let text='<p>'+esc(readout(id))+' · '+r.threads+' requested worker'+(r.threads===1?'':'s')+'</p>'
+  if(s.ns) text+='<div class="stat"><b>'+fmt(s.ns/1e9,4)+' s median</b><b>'+fmt(s.ratio,2)+'× vs stock</b>'+s.count+' successful</div>'
+  for(const [i,x] of inputs.entries()){
+    let content=x.status?'<b class="failure">'+esc(x.status)+' · excluded</b>':'<b>Sample '+(i+1)+' · '+fmt(x.ns/1e9,4)+' s</b>'
+    if(x.evidence) content+='<p>'+esc(x.evidence)+'</p>'
+    content+='<dl>'
+    if(x.order!==undefined)content+=kv('Order in receipt',x.order)
+    if(x.rss)content+=kv('Peak RSS',fmt(x.rss/1e9,3)+' GB')
+    if(Array.isArray(x.cpu?.[0]))content+=kv('User + system CPU',x.cpu[0].join(' + ')+' s')
+    if(x.load?.length)content+=kv('Host load · 1 / 5 / 15 min',x.load.map(v=>fmt(v,1)).join(' / '))
+    if(x.parseIndexNs)content+=kv('Parse and index',ns(x.parseIndexNs))
+    if(x.verifyNs||x.checkNs)content+=kv('Verification',ns(x.verifyNs||x.checkNs))
+    if(x.settings)for(const [k,v] of entries(x.settings))content+=kv(k,v)
+    content+='</dl>'
+    if(x.binary)content+='<p>Checker binary SHA-256</p>'+code(x.binary)
+    if(x.revision)content+='<p>Project revision</p>'+code(x.revision)
+    text+='<div class="detail">'+content+fingerprint(x.file)+'</div>'
+  }
+  detail(r.label,text+caseInfo(id))
+}
+function secondary(){
+  const mode=state.tab
+  const title=mode==='warm'?'Resident proof checks':mode==='image'?'Packed shadow replay':'Comparing .olean modules'
+  const blurb={
+    warm:'HyperLean verifies the full base once, then accepts small theorem extensions over a local Unix socket. Rates below count all distinct requests, including the two deliberate failures.',
+    image:'These experimental native runs use a previously prepared image and scheduling hints. A clean shadow run does not authorize a proof.',
+    module:'Converted .olean inputs have separate digests. Only trials that completed with a clean verdict display elapsed time. Conversion took place before timing.'
+  }[mode]
+  let html=heading(title,blurb,mode==='warm'?'Warm worker':mode==='image'?'Shadow only':'Separate trial')
+  if(mode==='module'){
+    const kinds=[...new Set(data.modules.map(r=>r.kind))]
+    html+='<div class="tools"><div class="seg">'+kinds.map(k=>chip('carrier',k,({single:'Original',split:'Split',paired:'Slices',restored:'Regenerated'})[k],state.carrier===k)).join('')+'</div></div>'
+  }
+  html+='<section class="surface spread">'
+  for(let id of cases){
+    let row=mode==='warm'?data.warm[id]:mode==='image'?data.images[id]?.[0]:data.modules.find(m=>m.case===id&&m.kind===state.carrier)
+    let body=''
+    if(!row)body='<p class="note">No receipt available</p>'
+    else if(mode==='warm'){
+      body='<div class="big">'+fmt(row.distinctRequests*1e9/row.socketBatchNs,0)+'<small> checks/s</small></div>'
+      body+='<dl>'+kv('Setup · full base',ns(row.setupNs))+kv('Socket batch',fmt(row.socketBatchNs/1e6,2)+' ms')+kv('Distinct checks',fmt(row.distinctRequests,0))+kv('Accepted / refused',fmt(row.distinctRequests-row.refused.length,0)+' / '+row.refused.length)+kv('Clients / workers',row.agents+' / '+row.workerThreads)+'</dl>'
+    }else if(mode==='image'){
+      let charge=row.preparationNs+row.attestNs+row.hintPreparationNs
+      body='<div class="big">'+fmt(row.wallNs/1e9,2)+'<small>s per run</small></div>'
+      body+='<dl>'+kv('Authenticated input',ns(row.inputNs))+kv('Replay and audit',ns(row.replayNs))+kv('One-time preparation',ns(charge))+kv('First use with setup',ns(charge+row.wallNs))+kv('Threads',row.threads)+'</dl>'
+    }else if(row.kind==='paired'){
+      body='<div class="big">'+fmt(med(row.ratios),2)+'<small>× HyperLean gain</small></div><dl>'+kv('HyperLean',ns(med(row.timesH)))+kv('FrankenLean',ns(med(row.timesF)))+kv('Declarations',fmt(row.declarations,0))+kv('Pairs, one worker',row.ratios.length)+'</dl>'
+    }else if(row.kind==='restored'){
+      body='<div class="big">'+(row.hyperNs?ns(row.hyperNs):'—')+'<small> HyperLean</small></div><dl>'+kv('FrankenLean',row.clean?ns(row.wallNs):row.class||'Pending')+kv('Declarations',fmt(row.declarations,0))+kv('Modules',row.blocks)+kv('Workers requested',row.workers)+'</dl>'
+    }else if(row.clean){
+      body='<div class="big">'+fmt(row.wallNs/1e9,2)+'<small>s</small></div><dl>'+kv('Declarations',fmt(row.declarations,0))+kv('Workers',row.workers||'Unreported')+kv('Result','Complete')+'</dl>'
+    }else{
+      body='<h3 class="failure" style="margin-top:20px">No verified time</h3><dl>'+kv('Status',row.class||'Incomplete')+kv('Exit',row.exit??'Unknown')+'</dl>'
+    }
+    if(row) body+='<button class="inspect" data-action="inspect" data-key="'+id+'">Inspect receipt ↗</button>'
+    html+='<article><h3>'+readout(id)+'</h3>'+body+'</article>'
+  }
+  html+='</section><p class="footnote">'+({
+    warm:'Each batch sends 1,024 new Nat equality proofs. Candidates 259 and 781 are intentionally wrong. Setup is outside the socket timer. Separately, 32 simultaneous identical requests shared one execution. Neither figure is a whole-development replay rate.',
+    image:'Preparation includes image creation, strict readback and hint reconstruction. First use excludes compilation and the prior collection of the scheduling trace. The implementation uses provisional insertions. Trials ran alongside other large jobs.',
+    module:'Original and split inputs preserve the exported declarations. Slices and regenerated chains use stock-regenerated recursor binder metadata. Theorem proofs are unchanged. Slice gains are medians of paired single-worker ratios. Full chains have single runs on a busy host. Preparation excluded. Only complete checks earn times.'
+  }[mode])+'</p>'
+  root.innerHTML=html
+}
+function inspectOther(id){
+  let html=''
+  if(state.tab==='warm'){
+    const x=data.warm[id]
+    html='<dl>'+kv('Setup',ns(x.setupNs))+kv('Parse and index',ns(x.parseIndexNs))+kv('Verification',ns(x.verifyNs))+kv('Refused indices',x.refused.join(', '))+kv('Identical requests merged',x.sharedSameRequest)+kv('Identical requests executed',x.singleFlightChecks)+'</dl><p>Worker binary SHA-256</p>'+code(x.workerHash)+fingerprint(x.file)+caseInfo(id)
+  }else if(state.tab==='image'){
+    for(const x of data.images[id]){
+      html+='<dl>'+kv('Process time',ns(x.processNs))+kv('Verification jobs',fmt(x.jobs,0))+kv('Image preparation',ns(x.preparationNs))+kv('Strict readback',ns(x.attestNs))+kv('Scheduling hints',ns(x.hintPreparationNs))+'</dl><p>Image SHA-256</p>'+code(x.imageSHA256)+'<p>Binary SHA-256</p>'+code(x.binarySHA256)+fingerprint(x.file)
+    }
+    html+=caseInfo(id)
+  }else{
+    const x=data.modules.find(m=>m.case===id&&m.kind===state.carrier)
+    html='<dl>'+kv('Outcome',x.clean?'Completed':x.class||'No verified result')+kv('Policy',x.policy||'Unreported')+kv('Workers',x.workers??'Unreported')+kv('Modules',x.blocks??1)+kv('Exit',x.exit??'Unknown')+kv('K2 checked',x.k2Checked??'Unreported')+'</dl>'
+    if(x.input) html+='<p>'+(x.blocks>1?'Module manifest':'Carrier')+' SHA-256</p>'+code(x.input)
+    if(x.binary) html+='<p>FrankenLean SHA-256</p>'+code(x.binary)
+    if(x.other) html+='<p>HyperLean SHA-256</p>'+code(x.other)
+    if(x.revision) html+='<p>Project revision</p>'+code(x.revision)
+    html+=fingerprint(x.file)
+  }
+  detail(readout(id),html)
+}
+function method(){
+  detail('What the clocks include',
+    '<h3>Full replay</h3><p>'+esc(data.conditions||'Comparisons use the same pinned NDJSON input within each column.')+'</p>'+
+    '<p>The reference is Lean 4.36.0, single-thread ordered kernel replay with parsing, policy and audit. Archive times come from earlier processes. A ratio against that measurement compares entire configurations, including parallelism. It cannot isolate a kernel change.</p>'+
+    '<h3>Reading the matrix</h3><p>Select a cell to see sample times, settings, binary identity and input digest. All columns use the same scale. The logarithmic view gives equal distance to equal time ratios. Elapsed time uses decimal seconds. Peak resident memory uses decimal GB. The reference has no archived peak memory here.</p>'+
+    '<p>Some checkers count generated constructors and recursors separately. Record and declaration counts can differ on exactly the same bytes. The local slean PGO build used profile-guided optimization trained on regenerated Init and Std exports.</p>'+
+    '<h3>Acceptance and exclusions</h3><p>Matched runs use the source harness’s acceptance checks. For earlier alien and lean-jl trials the evidence is a successful exit and positive and negative controls. A nonzero exit or unconfirmed result contributes no time or ratio. A missing cell means there was no matching sample.</p>'+
+    '<h3>Different workloads</h3><p>Resident timings cover new theorem requests against an already checked base. Packed runs use authenticated images with a speculative scheduler. Neither is part of the fresh-process ranking.</p>')
+}
+function csv(){
+  const rows=[['cohort','input','sha256','checker','threads','sample','wall_seconds','stock_seconds','peak_rss_bytes','receipt','binary_sha256']]
+  for(const [lane,list] of entries(data.lanes)){
+    for(const item of list)if(item.ns){
+      const c=data.cases[item.case]
+      rows.push([lane,item.case,c.sha256,item.label,item.threads,item.order??'',item.ns/1e9,c.stock/1e9,item.rss||'',item.file,item.binary])
+    }
+  }
+  const lines=rows.map(row=>row.map(x=>'"'+String(x).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+  const url=URL.createObjectURL(new Blob([lines],{type:'text/csv;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.href=url
+  a.download='hyperlean-full-replay.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function render(){
+  $('#nav').innerHTML=entries(tabs).map(([id,label])=>chip('tab',id,label,id===state.tab)).join('')
+  if(state.tab==='raw')raw()
+  else secondary()
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action]')
+  if(!b)return
+  let action=b.dataset.action, id=b.dataset.key
+  if(action==='method')return method()
+  if(action==='csv')return csv()
+  if(action==='inspect')return inspectOther(id)
+  if(action==='cell')return inspectCell(Number(id),b.dataset.case)
+  if(action==='case')return detail('Input identity',caseInfo(id)+fingerprint(data.cases[id].file))
+  if(action==='sources')return detail('Inputs and receipts',cases.map(caseInfo).join('')+'<h3>Source files</h3>'+entries(data.receipts).map(([file,sha])=>'<p>'+esc(file)+'</p>'+code(sha)).join(''))
+  state[action]=id
+  render()
+  document.querySelector('[data-action="'+action+'"][data-key="'+id+'"]')?.focus({preventScroll:true})
+})
+root.addEventListener('change',e=>{
+  state[e.target.id]=e.target.type==='checkbox'?e.target.checked:e.target.value
+  const id=e.target.id
+  raw()
+  document.getElementById(id)?.focus({preventScroll:true})
+})
+$('#close').onclick=()=>dlg.close()
+dlg.addEventListener('click',e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}})
+$('#intro').textContent='Three complete Lean exports · '+fmt(Object.values(data.cases).reduce((sum,c)=>sum+c.bytes,0)/1e9,2)+' GB · SHA-256 matched per input'
+$('#stamp').textContent='HyperLean   /   M4 Max   /   '+entries(data.receipts).length+' local receipts   /   Offline report'
+drawOrbit()
+render()
+</script>
+</body>
+</html>

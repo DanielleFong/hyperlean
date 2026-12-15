@@ -1,0 +1,17 @@
+{
+  "source": "f4094fdd0b9a04986b198dfec1e21563ac89af87b775c646f7ad4091180081a5",
+  "bytes": 1673830557,
+  "checker": "leaner",
+  "binary": "c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7",
+  "revision": "73098b0e1685e8f178775e0c2ae681f750b53b05",
+  "leanThreads": 1,
+  "rayonThreads": 1,
+  "clean": true,
+  "run": {
+    "exit": 0,
+    "timeout": false,
+    "wallNs": 384911348584,
+    "stdout": "Lean default kernel accepts the solution\n",
+    "stderr": ""
+  }
+}

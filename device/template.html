@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperlean · Substitution lab</title>
+<style>
+body{max-width:920px;padding:0 5%;margin:auto;background:#f9f6ee;color:#201d30;font:17px/1.5 system-ui}
+header{font-weight:900;border-bottom:2px solid;padding:22px 0}
+h1{font-size:clamp(35px,6vw,68px);letter-spacing:-.04em;line-height:1.05;margin:.6em 0 .3em;font-weight:900}
+em{font-style:normal;color:#5144da}p{max-width:68ch}
+button{padding:13px 17px;font:700 15px system-ui;background:#201d30;color:white;border:0;margin:5px 6px 5px 0;cursor:pointer}
+button:hover{background:#5144da}button:disabled{opacity:.5}
+#status{background:#eae7fb;border-left:4px solid #5144da;font-weight:600;padding:14px 18px;max-width:none}
+table{border-collapse:collapse;width:100%;font:15px ui-monospace,monospace}
+td,th{padding:12px 6px;text-align:right;border-bottom:1px solid #cbc6bd}
+td:first-child,th:first-child{text-align:left}
+th{font:650 14px system-ui}section{overflow:auto}small{color:#585361;display:block;padding:16px 0}
+footer{border-top:1px solid;margin-top:30px;padding:16px 0;font-size:14px}
+@media(max-width:580px){body{font-size:15px}h1{font-size:35px}table{font-size:11px;table-layout:fixed}th{font-size:11px}td,th{padding:10px 2px;overflow-wrap:anywhere}th:first-child{width:24%}th:nth-child(2),th:nth-child(3){width:10%}button{padding:11px 12px}}@media(max-width:340px){td,th{font-size:10px}}
+</style></head>
+<body><header>Hyperlean<em> / device</em></header>
+<h1>Substitute <em>under binders.</em></h1>
+<p>Run a substitution pass over four fixed Lean proof slices. Each producer proposes which variables to replace, how far to lift the argument, and which outer indices to decrement.</p>
+<button id="wasm">Run WASM</button><button id="gpu">Run WebGPU</button><button hidden id="save">Save proposals ↓</button>
+<p id="status" role="status">Choose a producer. All inputs run locally.</p>
+<section><table><thead><tr><th>Slice</th><th>β</th><th>ζ</th><th>Fallback</th><th>Produce ms</th><th>Check ms</th></tr></thead><tbody id="rows"></tbody></table></section>
+<small>Median of five resident passes. GPU includes readback. The CPU independently checks every proposed edit against the embedded graph.</small>
+<details><summary>How to read a proposal</summary><p>β applies a lambda. ζ substitutes a let value. An edit with the high bit set inserts the argument under the indicated number of binders. Other edits give the new outer index. A zero visit count requests fallback for that site.</p><p>Only binding structure travels in this file. The separate native validator reads the pinned exports and compares the reconstructed terms with Lean’s own substitution operation.</p></details>
+<footer>This experiment proposes local reductions. It gives no proof verdict. The kernel still checks the original declarations.</footer>
+<script>/*script*/</script></body></html>

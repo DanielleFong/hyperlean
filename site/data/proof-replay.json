@@ -1,0 +1,46 @@
+{
+  "slean": {
+    "session": {
+      "wallNs": 3423655458,
+      "exit": 0,
+      "peakRSS": 1067483136,
+      "message": "accepted 34598 declarations\n        3.41",
+      "cpu": [
+        [
+          "8.38",
+          "0.36"
+        ]
+      ],
+      "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+      "source": "f226d4db0374cc8864d62be83490098cb5004eb8fc66946ae4d2daa43097cce4"
+    },
+    "session-corrupt": {
+      "wallNs": 2866322500,
+      "exit": 1,
+      "peakRSS": 1033322496,
+      "message": "rejected: declaration #34597 HyperLean.session_sound: declaration type mismatch, 'HyperLean.session_sound'\n        2.86",
+      "cpu": [
+        [
+          "5.88",
+          "0.31"
+        ]
+      ],
+      "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719",
+      "source": "153bdefee32e0cdf74277db9d7671678afd686c2ccfbc1fa5e747289f32493b4"
+    }
+  },
+  "release": {
+    "session": {
+      "exit": 0,
+      "message": "Lean default kernel accepts the solution",
+      "binary": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "source": "f226d4db0374cc8864d62be83490098cb5004eb8fc66946ae4d2daa43097cce4"
+    },
+    "session-corrupt": {
+      "exit": 1,
+      "message": "Lean default kernel rejects the solution: while replaying declaration 'HyperLean.session_sound':\n(kernel) declaration type mismatch, 'HyperLean.session_sound' has type\n  Prop\nbut it is expected to have type\n  \u2200 (V : Type w) [inst : ConLeche.SetTheory V] (session : HyperLean.Session),\n    Exists fun xs =>\n      And (HyperLean.Valid xs session.index)\n        (And (HyperLean.HasModel V xs)\n          (\u2200 (b : ByteArray),\n            Eq (session.test b) Bool.true \u2192\n              Exists fun p =>\n                And (Eq (ConLeche.Frontend.parseChunks (List.cons b List.nil)) (Except.ok p))\n                  (And (Eq p.decls.isEmpty Bool.false) (HyperLean.HasModel V (HAppend.hAppend xs p.decls.toList)",
+      "binary": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "source": "153bdefee32e0cdf74277db9d7671678afd686c2ccfbc1fa5e747289f32493b4"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "checkedEquivalence": true,
+  "before": {
+    "app": {
+      "arg": 15,
+      "fn": 37
+    },
+    "ie": 38
+  },
+  "after": {
+    "app": {
+      "arg": 6,
+      "fn": 37
+    },
+    "ie": 38
+  },
+  "zetaOnly": {
+    "sha256": "a0ac2faae4fdd05785946feaefdfd7c4c62af62b153b6f1ead875c6b786d4844",
+    "bytes": 3406,
+    "checks": {
+      "stock": {
+        "exit": 1,
+        "message": "Lean default kernel rejects the solution: Invalid recursor Bare.rec"
+      },
+      "conRon": {
+        "exit": 0,
+        "message": "con-ron: accepted 1 declarations (--verified)"
+      },
+      "gate": {
+        "exit": 0,
+        "message": "{\"admitted\": true, \"bytes\": 3406, \"outcome\": \"admitted\", \"records\": 1}"
+      },
+      "nanoda": {
+        "exit": 0,
+        "message": ""
+      }
+    }
+  }
+}

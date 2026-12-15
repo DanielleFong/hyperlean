@@ -1,0 +1,54 @@
+{
+  "sourceIsolation": {
+    "compared": 104,
+    "changed": [
+      "src/fast.rs"
+    ],
+    "sourceSHA256": "028eff4d76aa9347121becea33b4dec7a3be22eaa3f9b1efff1e89e54e1b3eaa",
+    "patchedSHA256": "5bb267567285fd1fc58b2e64117b7557804c24184593c74b60f38eead0ebd9dd",
+    "profileSHA256": "fbf9f37d0cbbe8ec0953b2236e6042adb41c6bd97e7b6f3f78cc6db361809933"
+  },
+  "pilots": [
+    "comm",
+    "openai-stress",
+    "anthropic-stress",
+    "alpoge-stress"
+  ],
+  "plans": {
+    "alpoge": {
+      "windows": 353,
+      "singletons": 3,
+      "budgetNs": 236229165,
+      "maxObservationNs": 281842958,
+      "largestClaimShare": 0.005326300366120451
+    },
+    "openai": {
+      "windows": 312,
+      "singletons": 1,
+      "budgetNs": 134831625,
+      "maxObservationNs": 372548042,
+      "largestClaimShare": 0.012335094952648175
+    },
+    "anthropic": {
+      "windows": 450,
+      "singletons": 4,
+      "budgetNs": 509308906,
+      "maxObservationNs": 738156333,
+      "largestClaimShare": 0.0064702201962315315
+    }
+  },
+  "files": {
+    "bench.py": "c6dbd6ceb6666e15a773cc93d2c2573a4f753152b70420fbe6f34b6cd28561f5",
+    "build.sh": "ce21fcdff7fd1254136c1ad96a5b23137c4d025b459cbb458b7c707d07da7ce4",
+    "controls.json": "a125d0a8a2e0da147f7585dcc19b840e7677b5ad6cc72b01e1057e9c4f3ca030",
+    "controls.py": "a628a7de7f13ce5b82a51c5d5bebfe92ea2a98a1eb15af536d90ea3c99487d87",
+    "full.json": "fcd6290dbfe602bcd71d49a2afe81c894f69c9628d35c97c219ef9c434c5dcf1",
+    "knobs.json": "fc406811916aebac09d93e21e48e9d86782ee606a690fa07353feabdfd9db21f",
+    "knobs.py": "209d779b7085d1c9dd6e2f048a6e30eac645bc9449587c9657f8e28516628f38",
+    "patch.py": "1984aee81c623ecc164babcc15f755d1aec062b99816332394a89b78b1e5f210",
+    "prepare.sh": "36775bbcb32f7a11168161dd862a42b577a6992f73c91f019ae7aaee8bbdbc1a",
+    "run.py": "9f7603c41ee2e926e8d86e65b69dc68720eb29305ecb5470e60decd613861c68",
+    "schedule.rs": "82b4b02e5afc0e3be430010ccf7fb650c551bd2211d0447adc9b4e8b4aa50dca",
+    "verify.py": "04263929410ffe1a864a9944c3eefeb32a081847fea4a8c364ea770c5d84fbfd"
+  }
+}

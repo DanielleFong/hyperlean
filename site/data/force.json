@@ -1,0 +1,34 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "header": "b7be267f47e4e5b92f57f3c78c704be9177f6a15b4f51218e91a1306de99ec69",
+  "nativeAst": {
+    "evaluate": "79d0c1210ba54de33aa3fabd7cc717970aa85ebb652430f6a45d1bac662a8d9b",
+    "make": "031bf218250ec5a57890805baaf9536ae4baad445a3d3c647a5086ce7cad50e0",
+    "allocate": "9d398739a7efe5648236aa216724254c2bd04de13e1d1c7487093edea84e3e2e",
+    "used": "768f61c4a4b584208be77b409c5a2e4790d087f340b3e5ea66ce019d12c66fa7",
+    "bytes": "4c26ef395022a938afd6405be510910d02d0318412cf2637166af23090d8fe82",
+    "cursor": "1963e01ce1760f18a9f901f99d2283af2ea43f2e08d2a44e3676c79f49c3086e",
+    "force": "c00138e426dc893cc50ebcfc60a85a315d9e4a5e492af7d2d747f5db92960c5a",
+    "delay": "f9e7d7874f67027098df6cf6c62b89d11663fe7ff07faeadbc4175f290a1af77",
+    "cached": "b030de512be09d83a7c651e02a3e372603dd3353bbe067f49c6ebc86e82f4c2c",
+    "Apply": "ed4681b2367d30b60b089c718fecfc9c115d896fbab5a963d93a6450bf3c5ab3",
+    "calls": "c2822b37f76e07f75744aa977655914ee687afb9dbdbbacf6c8487b51b520b7c"
+  },
+  "releaseObject": "118050373c6024197d44dfad82f6df450a2431593c9a00ee49ebee176485a584",
+  "driver": "1edc2187d82d1c8dfd9862a03e4b73d671f3cf1119d85482ee4bad15b134994d",
+  "probe": "3ca48a757aa529e211c847964912202ec21a4bf47c530801f6a175547e4e2677",
+  "tests": [
+    "let-0-reuse",
+    "let-1-reuse",
+    "let-2-reuse",
+    "let-8-reuse",
+    "let-64-reuse",
+    "let-256-reuse",
+    "let-383-reuse",
+    "depth-384-no-write",
+    "unsupported-no-write",
+    "callback-throw-preserves-children",
+    "succ-reused",
+    "beta-resume"
+  ]
+}

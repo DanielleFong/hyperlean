@@ -1,0 +1,152 @@
+{
+  "Bare": {
+    "sha256": "5c1b6b1d98ae026223111280286e3e7599e52d5edce628399cc83fee5ef5eabd",
+    "rows": {
+      "alien": {
+        "wallNs": 57185958,
+        "exit": 0,
+        "peakRSS": 156123136,
+        "message": "imported 1 declarations (6 exprs in table) in 0.00s\nchecked 1 declarations (3 constants), 0 failed; import 0.00s, check 0.00s",
+        "cpu": [
+          [
+            "0.01",
+            "0.02"
+          ]
+        ],
+        "binary": "bbab8ad9bd4641201acfd6ab21cbe550bcb4743712485865e6f6c4bc2bd7623a"
+      },
+      "lean-jl": {
+        "wallNs": 1499495583,
+        "exit": 0,
+        "peakRSS": 276447232,
+        "message": "1.48",
+        "cpu": [
+          [
+            "0.68",
+            "0.56"
+          ]
+        ],
+        "binary": "81f22191668e32ddc48010024e33dbcc4e17d5e39e332f81959b179e430fa94f"
+      },
+      "nano-lean": {
+        "wallNs": 19365958,
+        "exit": 0,
+        "peakRSS": 4784128,
+        "message": "ok 3 declarations, 0 cached, 0 failed in 570.88\u00b5s",
+        "cpu": [
+          [
+            "0.00",
+            "0.00"
+          ]
+        ],
+        "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714"
+      },
+      "slean": {
+        "wallNs": 22569291,
+        "exit": 0,
+        "peakRSS": 10190848,
+        "message": "accepted 1 declarations\n        0.01",
+        "cpu": [
+          [
+            "0.00",
+            "0.00"
+          ]
+        ],
+        "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+      },
+      "leaner": {
+        "exit": 0,
+        "timeout": false,
+        "wallNs": 175529250,
+        "stdout": "Lean default kernel accepts the solution\n",
+        "stderr": "",
+        "binary": "c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7"
+      },
+      "HyperLean": {
+        "exit": 0,
+        "msg": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":461750,\"prepared\":6,\"records\":1,\"status\":\"ready\",\"verifyNs\":2820625}",
+        "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557"
+      },
+      "stock": {
+        "exit": 0,
+        "msg": "Lean default kernel accepts the solution",
+        "binary": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+      }
+    }
+  },
+  "contracted": {
+    "sha256": "a0ac2faae4fdd05785946feaefdfd7c4c62af62b153b6f1ead875c6b786d4844",
+    "rows": {
+      "alien": {
+        "wallNs": 51591708,
+        "exit": 0,
+        "peakRSS": 156155904,
+        "message": "imported 1 declarations (6 exprs in table) in 0.00s\nchecked 1 declarations (3 constants), 0 failed; import 0.00s, check 0.00s",
+        "cpu": [
+          [
+            "0.01",
+            "0.02"
+          ]
+        ],
+        "binary": "bbab8ad9bd4641201acfd6ab21cbe550bcb4743712485865e6f6c4bc2bd7623a"
+      },
+      "lean-jl": {
+        "wallNs": 822798459,
+        "exit": 0,
+        "peakRSS": 276512768,
+        "message": "0.81",
+        "cpu": [
+          [
+            "0.63",
+            "0.38"
+          ]
+        ],
+        "binary": "81f22191668e32ddc48010024e33dbcc4e17d5e39e332f81959b179e430fa94f"
+      },
+      "nano-lean": {
+        "wallNs": 18719208,
+        "exit": 0,
+        "peakRSS": 5029888,
+        "message": "ok 3 declarations, 0 cached, 0 failed in 394.42\u00b5s",
+        "cpu": [
+          [
+            "0.00",
+            "0.00"
+          ]
+        ],
+        "binary": "0d8114b08c9e47fc5d8689745e08d5d6f75bd48805f89404ad9ed2c4c8ff6714"
+      },
+      "slean": {
+        "wallNs": 21548084,
+        "exit": 1,
+        "peakRSS": 7241728,
+        "message": "rejected: declaration #0 Bare: the exported 'Bare.rec' differs from the one the kernel generates\n        0.01",
+        "cpu": [
+          [
+            "0.00",
+            "0.00"
+          ]
+        ],
+        "binary": "02e3fb5497852ed3e9ef9a4a3a2e0a660f6bd032150c497bc5995d03c1527719"
+      },
+      "leaner": {
+        "exit": 1,
+        "timeout": false,
+        "wallNs": 57977625,
+        "stdout": "Lean default kernel rejects the solution: Invalid recursor Bare.rec\n",
+        "stderr": "",
+        "binary": "c44f3624023443c9644eb4e1fbe91aca4d2c7af38cef4df0e5050a6134754ab7"
+      },
+      "HyperLean": {
+        "exit": 0,
+        "msg": "{\"handle\":0,\"ok\":true,\"parseIndexNs\":250125,\"prepared\":6,\"records\":1,\"status\":\"ready\",\"verifyNs\":969916}",
+        "binary": "39fd2c89d36089ffc9e1d54ad81957a574d28981172e125654df9f7d3f31b557"
+      },
+      "stock": {
+        "exit": 1,
+        "msg": "Lean default kernel rejects the solution: Invalid recursor Bare.rec",
+        "binary": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+      }
+    }
+  }
+}

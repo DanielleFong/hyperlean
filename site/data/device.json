@@ -1,0 +1,166 @@
+[
+  {
+    "name": "abc",
+    "sourceSha256": "6c0c0c5bce69a8e12fc407faefcfc8c3ab6a4f7ffacdf4c7ae3c80696cdcb792",
+    "declarations": 4295,
+    "lean": "4.36.0",
+    "parseNs": 253822125,
+    "replayNs": 522867542,
+    "verified": {
+      "wasm": {
+        "result": {
+          "closedCompared": 17,
+          "closedFromDevice": 17,
+          "exact": 414,
+          "fallback": 18
+        },
+        "validatorNs": 12318625,
+        "sha256": "d48bf6795eb0f7cb8786acb9456fba0a2980b00a960d42db0869a6813a1a5bbb"
+      },
+      "gpu": {
+        "result": {
+          "closedCompared": 17,
+          "closedFromDevice": 17,
+          "exact": 414,
+          "fallback": 18
+        },
+        "validatorNs": 11169583,
+        "sha256": "d48bf6795eb0f7cb8786acb9456fba0a2980b00a960d42db0869a6813a1a5bbb"
+      }
+    },
+    "poison": {
+      "lift": "wrong edit",
+      "shift": "wrong edit",
+      "omit": "missing proposal",
+      "duplicate": "extra proposal",
+      "reorder": "wrong id or length",
+      "skip": "wrong visit or edit count",
+      "fake_success": "wrong edit",
+      "truncate": "wrong edit",
+      "visits": "wrong visit or edit count"
+    }
+  },
+  {
+    "name": "roth",
+    "sourceSha256": "4ae623532169ba57d7f14b2545b0c2f93919a0860cf94de002581593d2dd3b2f",
+    "declarations": 2071,
+    "lean": "4.36.0",
+    "parseNs": 128017958,
+    "replayNs": 206064542,
+    "verified": {
+      "wasm": {
+        "result": {
+          "closedCompared": 6,
+          "closedFromDevice": 6,
+          "exact": 215,
+          "fallback": 5
+        },
+        "validatorNs": 6370375,
+        "sha256": "f322629ab46579b66cf721780820ae2be44a9212885f9ca4627a8814e728763c"
+      },
+      "gpu": {
+        "result": {
+          "closedCompared": 6,
+          "closedFromDevice": 6,
+          "exact": 215,
+          "fallback": 5
+        },
+        "validatorNs": 6047958,
+        "sha256": "f322629ab46579b66cf721780820ae2be44a9212885f9ca4627a8814e728763c"
+      }
+    },
+    "poison": {
+      "lift": "wrong edit",
+      "shift": "wrong edit",
+      "omit": "missing proposal",
+      "duplicate": "extra proposal",
+      "reorder": "wrong id or length",
+      "skip": "wrong visit or edit count",
+      "fake_success": "wrong edit",
+      "truncate": "wrong edit",
+      "visits": "wrong visit or edit count"
+    }
+  },
+  {
+    "name": "anthropic-sphere",
+    "sourceSha256": "757bd0760f11bdade75f671b3460252bbce1b8a45aa5101ca6bf560db9b9b293",
+    "declarations": 2197,
+    "lean": "4.36.0",
+    "parseNs": 183020625,
+    "replayNs": 289817792,
+    "verified": {
+      "wasm": {
+        "result": {
+          "closedCompared": 8,
+          "closedFromDevice": 8,
+          "exact": 227,
+          "fallback": 10
+        },
+        "validatorNs": 8459166,
+        "sha256": "657a4fda87bb4c7c8a0670e0723725191a4d1047675f6ffd9ac00dfbe2648d8e"
+      },
+      "gpu": {
+        "result": {
+          "closedCompared": 8,
+          "closedFromDevice": 8,
+          "exact": 227,
+          "fallback": 10
+        },
+        "validatorNs": 8073958,
+        "sha256": "657a4fda87bb4c7c8a0670e0723725191a4d1047675f6ffd9ac00dfbe2648d8e"
+      }
+    },
+    "poison": {
+      "lift": "wrong edit",
+      "shift": "wrong edit",
+      "omit": "missing proposal",
+      "duplicate": "extra proposal",
+      "reorder": "wrong id or length",
+      "skip": "wrong visit or edit count",
+      "fake_success": "wrong edit",
+      "truncate": "wrong edit",
+      "visits": "wrong visit or edit count"
+    }
+  },
+  {
+    "name": "four-sphere",
+    "sourceSha256": "bd0388be5b3f43d4a0e92917a6d23c40fa02c8b7e61552c260b51f74e3b6b40e",
+    "declarations": 3550,
+    "lean": "4.36.0",
+    "parseNs": 228292875,
+    "replayNs": 446555083,
+    "verified": {
+      "wasm": {
+        "result": {
+          "closedCompared": 5,
+          "closedFromDevice": 5,
+          "exact": 347,
+          "fallback": 134
+        },
+        "validatorNs": 46799791,
+        "sha256": "fc4bc3307e076d2fae66a77671d235dcf610f2b567a4c0551d5966a6bc55eaf7"
+      },
+      "gpu": {
+        "result": {
+          "closedCompared": 5,
+          "closedFromDevice": 5,
+          "exact": 347,
+          "fallback": 134
+        },
+        "validatorNs": 47997459,
+        "sha256": "fc4bc3307e076d2fae66a77671d235dcf610f2b567a4c0551d5966a6bc55eaf7"
+      }
+    },
+    "poison": {
+      "lift": "wrong edit",
+      "shift": "wrong edit",
+      "omit": "missing proposal",
+      "duplicate": "extra proposal",
+      "reorder": "wrong id or length",
+      "skip": "wrong visit or edit count",
+      "fake_success": "wrong edit",
+      "truncate": "wrong edit",
+      "visits": "wrong visit or edit count"
+    }
+  }
+]

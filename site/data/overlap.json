@@ -1,0 +1,655 @@
+{
+  "lean": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "binarySHA256": "291862ad5e8da989abd4373004abc0402ea21eeae448d9c16d0f01b2239b1b7a",
+  "carrierPins": {
+    "openai": [
+      1050340368,
+      "077a9416bf6b07ff01ac6c086cfb9b950dc52d5a82bc98ef5b91ff61699e563d",
+      134819
+    ],
+    "alpoge": [
+      1254051000,
+      "547dd147a3d613ac04babb3d828e7360fdd73edf7db95b8bbe7ac0f09c101b4a",
+      135570
+    ],
+    "anthropic": [
+      2814349600,
+      "a979e596032a4d40b57b229053def42a869f1598eb4609fc447e8a51534df376",
+      194969
+    ]
+  },
+  "tracePins": {
+    "openai": "860a1bd8f870c9e3a4f525048dcd57357d15dac5c4361bb4185fd22ab1c0078d",
+    "alpoge": "3eb1c1f42a35f65d83dfcb2a7d9b641d89a29f8add4801fa264005d4b53c989b",
+    "anthropic": "35ef860a82d077cc9d3b4322eecf9887d28cf321c99d633e91f419a78a8e692c"
+  },
+  "controls": {
+    "valid": 52,
+    "sameNameSameStatement": 52,
+    "changedProofRemaining": 51
+  },
+  "wallNs": 31588983458,
+  "loadNs": 8357420333,
+  "compareNs": 22729805458,
+  "comparisons": [
+    {
+      "group": [
+        "openai",
+        "alpoge"
+      ],
+      "names": 63914,
+      "signature": 58393,
+      "ordinary": 63914,
+      "exact": 53096,
+      "closed": 1275,
+      "directExclusions": 36640,
+      "blockers": [
+        {
+          "grade": 1,
+          "name": "DFunLike.coe",
+          "ordinary": true,
+          "users": 6667
+        },
+        {
+          "grade": 1,
+          "name": "And",
+          "ordinary": true,
+          "users": 5091
+        },
+        {
+          "grade": 1,
+          "name": "Iff",
+          "ordinary": true,
+          "users": 4321
+        },
+        {
+          "grade": 1,
+          "name": "Not",
+          "ordinary": true,
+          "users": 3668
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid",
+          "ordinary": true,
+          "users": 3212
+        },
+        {
+          "grade": 1,
+          "name": "Prod",
+          "ordinary": true,
+          "users": 2818
+        },
+        {
+          "grade": 1,
+          "name": "Preorder",
+          "ordinary": true,
+          "users": 1947
+        },
+        {
+          "grade": 2,
+          "name": "Exists.casesOn",
+          "ordinary": true,
+          "users": 1914
+        },
+        {
+          "grade": 1,
+          "name": "AddCommGroup",
+          "ordinary": true,
+          "users": 1890
+        },
+        {
+          "grade": 1,
+          "name": "LinearOrder",
+          "ordinary": true,
+          "users": 1807
+        }
+      ],
+      "examples": [
+        "Function.Embedding.mk.congr_simp",
+        "Relation.TransGen.tail'",
+        "Subrel.instIsTransSubtype",
+        "Function.IsFixedPt.to_leftInverse",
+        "Function.Commute.symm"
+      ],
+      "commonReplay": {
+        "completed": true,
+        "count": 1275,
+        "ns": 91020209
+      },
+      "coverage": {
+        "alpoge": {
+          "total": {
+            "theorems": 107609,
+            "pilotTicks": 2334002187
+          },
+          "name": {
+            "theorems": 48801,
+            "pilotTicks": 402475230
+          },
+          "signature": {
+            "theorems": 44361,
+            "pilotTicks": 332593077
+          },
+          "exact": {
+            "theorems": 39571,
+            "pilotTicks": 234661589
+          },
+          "closed": {
+            "theorems": 300,
+            "pilotTicks": 237165
+          }
+        },
+        "openai": {
+          "total": {
+            "theorems": 104525,
+            "pilotTicks": 3499010474
+          },
+          "name": {
+            "theorems": 48801,
+            "pilotTicks": 402474413
+          },
+          "signature": {
+            "theorems": 44361,
+            "pilotTicks": 332591173
+          },
+          "exact": {
+            "theorems": 39571,
+            "pilotTicks": 234661691
+          },
+          "closed": {
+            "theorems": 300,
+            "pilotTicks": 237165
+          }
+        }
+      }
+    },
+    {
+      "group": [
+        "openai",
+        "anthropic"
+      ],
+      "names": 71524,
+      "signature": 54466,
+      "ordinary": 57023,
+      "exact": 49177,
+      "closed": 12521,
+      "directExclusions": 26974,
+      "blockers": [
+        {
+          "grade": 1,
+          "name": "AddMonoid.toAddZeroClass",
+          "ordinary": false,
+          "users": 4373
+        },
+        {
+          "grade": 1,
+          "name": "AddZeroClass.toAddZero",
+          "ordinary": false,
+          "users": 4319
+        },
+        {
+          "grade": 2,
+          "name": "Semiring.toNonAssocSemiring",
+          "ordinary": false,
+          "users": 3461
+        },
+        {
+          "grade": 1,
+          "name": "Module",
+          "ordinary": true,
+          "users": 3175
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid",
+          "ordinary": false,
+          "users": 2803
+        },
+        {
+          "grade": 1,
+          "name": "AddGroup.toSubNegMonoid",
+          "ordinary": false,
+          "users": 2443
+        },
+        {
+          "grade": 1,
+          "name": "MeasurableSpace",
+          "ordinary": false,
+          "users": 2427
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid.toAddMonoid",
+          "ordinary": false,
+          "users": 2412
+        },
+        {
+          "grade": 2,
+          "name": "ENNReal",
+          "ordinary": false,
+          "users": 2248
+        },
+        {
+          "grade": 1,
+          "name": "MulOneClass.toMulOne",
+          "ordinary": false,
+          "users": 2128
+        }
+      ],
+      "examples": [
+        "String.mk._proof_1",
+        "Prod.eq_iff_fst_eq_snd_eq",
+        "IsIdempotentElem.eq",
+        "Even.mul_right._simp_1",
+        "Even.mul_right"
+      ],
+      "commonReplay": {
+        "completed": true,
+        "count": 12521,
+        "ns": 1348617667
+      },
+      "coverage": {
+        "anthropic": {
+          "total": {
+            "theorems": 158393,
+            "pilotTicks": 11479562347
+          },
+          "name": {
+            "theorems": 55314,
+            "pilotTicks": 576395450
+          },
+          "signature": {
+            "theorems": 41154,
+            "pilotTicks": 263852423
+          },
+          "exact": {
+            "theorems": 36742,
+            "pilotTicks": 169848096
+          },
+          "closed": {
+            "theorems": 7039,
+            "pilotTicks": 7116630
+          }
+        },
+        "openai": {
+          "total": {
+            "theorems": 104525,
+            "pilotTicks": 3499010474
+          },
+          "name": {
+            "theorems": 55315,
+            "pilotTicks": 567738836
+          },
+          "signature": {
+            "theorems": 41154,
+            "pilotTicks": 262542816
+          },
+          "exact": {
+            "theorems": 36742,
+            "pilotTicks": 168958746
+          },
+          "closed": {
+            "theorems": 7039,
+            "pilotTicks": 7116630
+          }
+        }
+      }
+    },
+    {
+      "group": [
+        "alpoge",
+        "anthropic"
+      ],
+      "names": 72123,
+      "signature": 52052,
+      "ordinary": 58310,
+      "exact": 44134,
+      "closed": 1166,
+      "directExclusions": 34337,
+      "blockers": [
+        {
+          "grade": 1,
+          "name": "DFunLike.coe",
+          "ordinary": true,
+          "users": 5693
+        },
+        {
+          "grade": 2,
+          "name": "Semiring.toNonAssocSemiring",
+          "ordinary": false,
+          "users": 4366
+        },
+        {
+          "grade": 1,
+          "name": "AddMonoid.toAddZeroClass",
+          "ordinary": false,
+          "users": 4223
+        },
+        {
+          "grade": 1,
+          "name": "AddZeroClass.toAddZero",
+          "ordinary": false,
+          "users": 4102
+        },
+        {
+          "grade": 1,
+          "name": "And",
+          "ordinary": true,
+          "users": 4070
+        },
+        {
+          "grade": 1,
+          "name": "Iff",
+          "ordinary": true,
+          "users": 3740
+        },
+        {
+          "grade": 1,
+          "name": "Module",
+          "ordinary": true,
+          "users": 3296
+        },
+        {
+          "grade": 1,
+          "name": "Not",
+          "ordinary": true,
+          "users": 2756
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid.toAddMonoid",
+          "ordinary": false,
+          "users": 2721
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid",
+          "ordinary": false,
+          "users": 2561
+        }
+      ],
+      "examples": [
+        "Option.casesOn'_none_coe",
+        "instSubsingletonEmpty",
+        "Function.Embedding.mk.congr_simp",
+        "Lean.Meta.FastIsEmpty.inst",
+        "Function.comp.eq_1"
+      ],
+      "commonReplay": {
+        "completed": true,
+        "count": 1166,
+        "ns": 145751959
+      },
+      "coverage": {
+        "alpoge": {
+          "total": {
+            "theorems": 107609,
+            "pilotTicks": 2334002187
+          },
+          "name": {
+            "theorems": 55526,
+            "pilotTicks": 592834923
+          },
+          "signature": {
+            "theorems": 39108,
+            "pilotTicks": 331476389
+          },
+          "exact": {
+            "theorems": 32514,
+            "pilotTicks": 200538317
+          },
+          "closed": {
+            "theorems": 258,
+            "pilotTicks": 209457
+          }
+        },
+        "anthropic": {
+          "total": {
+            "theorems": 158393,
+            "pilotTicks": 11479562347
+          },
+          "name": {
+            "theorems": 55525,
+            "pilotTicks": 597165862
+          },
+          "signature": {
+            "theorems": 39108,
+            "pilotTicks": 332770564
+          },
+          "exact": {
+            "theorems": 32514,
+            "pilotTicks": 201246209
+          },
+          "closed": {
+            "theorems": 258,
+            "pilotTicks": 209457
+          }
+        }
+      }
+    },
+    {
+      "group": [
+        "openai",
+        "alpoge",
+        "anthropic"
+      ],
+      "names": 61338,
+      "signature": 44084,
+      "ordinary": 49802,
+      "exact": 37421,
+      "closed": 1136,
+      "directExclusions": 28392,
+      "blockers": [
+        {
+          "grade": 1,
+          "name": "DFunLike.coe",
+          "ordinary": true,
+          "users": 3911
+        },
+        {
+          "grade": 1,
+          "name": "And",
+          "ordinary": true,
+          "users": 3492
+        },
+        {
+          "grade": 1,
+          "name": "Iff",
+          "ordinary": true,
+          "users": 3233
+        },
+        {
+          "grade": 1,
+          "name": "AddMonoid.toAddZeroClass",
+          "ordinary": false,
+          "users": 3063
+        },
+        {
+          "grade": 1,
+          "name": "AddZeroClass.toAddZero",
+          "ordinary": false,
+          "users": 3035
+        },
+        {
+          "grade": 1,
+          "name": "Not",
+          "ordinary": true,
+          "users": 2374
+        },
+        {
+          "grade": 2,
+          "name": "Semiring.toNonAssocSemiring",
+          "ordinary": false,
+          "users": 2369
+        },
+        {
+          "grade": 1,
+          "name": "Module",
+          "ordinary": true,
+          "users": 2065
+        },
+        {
+          "grade": 1,
+          "name": "Prod",
+          "ordinary": true,
+          "users": 1934
+        },
+        {
+          "grade": 1,
+          "name": "AddCommMonoid",
+          "ordinary": false,
+          "users": 1827
+        }
+      ],
+      "examples": [
+        "Function.Embedding.mk.congr_simp",
+        "Subrel.instIsTransSubtype",
+        "Function.IsFixedPt.to_leftInverse",
+        "Function.Commute.symm",
+        "Function.IsFixedPt.map"
+      ],
+      "commonReplay": {
+        "completed": true,
+        "count": 1136,
+        "ns": 105037042
+      },
+      "coverage": {
+        "alpoge": {
+          "total": {
+            "theorems": 107609,
+            "pilotTicks": 2334002187
+          },
+          "name": {
+            "theorems": 46794,
+            "pilotTicks": 386493809
+          },
+          "signature": {
+            "theorems": 32770,
+            "pilotTicks": 178681828
+          },
+          "exact": {
+            "theorems": 27200,
+            "pilotTicks": 102647544
+          },
+          "closed": {
+            "theorems": 254,
+            "pilotTicks": 203827
+          }
+        },
+        "anthropic": {
+          "total": {
+            "theorems": 158393,
+            "pilotTicks": 11479562347
+          },
+          "name": {
+            "theorems": 46793,
+            "pilotTicks": 392049137
+          },
+          "signature": {
+            "theorems": 32770,
+            "pilotTicks": 179561244
+          },
+          "exact": {
+            "theorems": 27200,
+            "pilotTicks": 103128002
+          },
+          "closed": {
+            "theorems": 254,
+            "pilotTicks": 203827
+          }
+        },
+        "openai": {
+          "total": {
+            "theorems": 104525,
+            "pilotTicks": 3499010474
+          },
+          "name": {
+            "theorems": 46794,
+            "pilotTicks": 386493028
+          },
+          "signature": {
+            "theorems": 32770,
+            "pilotTicks": 178680594
+          },
+          "exact": {
+            "theorems": 27200,
+            "pilotTicks": 102647610
+          },
+          "closed": {
+            "theorems": 254,
+            "pilotTicks": 203827
+          }
+        }
+      }
+    }
+  ],
+  "withEitherPeer": {
+    "openai": {
+      "total": {
+        "theorems": 104525,
+        "pilotTicks": 3499010474
+      },
+      "name": {
+        "theorems": 57322,
+        "pilotTicks": 583720221
+      },
+      "signature": {
+        "theorems": 52745,
+        "pilotTicks": 416453395
+      },
+      "exact": {
+        "theorems": 49113,
+        "pilotTicks": 300972827
+      },
+      "closed": {
+        "theorems": 7085,
+        "pilotTicks": 7149968
+      }
+    },
+    "alpoge": {
+      "total": {
+        "theorems": 107609,
+        "pilotTicks": 2334002187
+      },
+      "name": {
+        "theorems": 57533,
+        "pilotTicks": 608816344
+      },
+      "signature": {
+        "theorems": 50699,
+        "pilotTicks": 485387638
+      },
+      "exact": {
+        "theorems": 44885,
+        "pilotTicks": 332552362
+      },
+      "closed": {
+        "theorems": 304,
+        "pilotTicks": 242795
+      }
+    },
+    "anthropic": {
+      "total": {
+        "theorems": 158393,
+        "pilotTicks": 11479562347
+      },
+      "name": {
+        "theorems": 64046,
+        "pilotTicks": 781512175
+      },
+      "signature": {
+        "theorems": 47492,
+        "pilotTicks": 417061743
+      },
+      "exact": {
+        "theorems": 42056,
+        "pilotTicks": 267966303
+      },
+      "closed": {
+        "theorems": 7043,
+        "pilotTicks": 7122260
+      }
+    }
+  }
+}
